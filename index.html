@@ -261,6 +261,8 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   <script>
 // If the app cannot open, this says so instead of leaving the loading message on screen.
 (function () {
+  // Claddy's AI only works on a secure (https) address.
+  if (location.protocol === 'http:' && /\.github\.io$/i.test(location.hostname)) return location.replace('https' + location.href.slice(4));
   var why = '';
   function stuck() { return document.querySelector('#app > .booting'); }
   function tell() {
@@ -2872,6 +2874,36 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   });
 
   // js/online/ai.js
+  async function look() {
+    if (embedded) {
+      gpu = false;
+      return;
+    }
+    if (!navigator.gpu) {
+      gpu = false;
+      why = "browser";
+      return;
+    }
+    for (const o of [void 0, { powerPreference: "low-power" }, { powerPreference: "high-performance" }]) {
+      try {
+        const a = await Promise.race([navigator.gpu.requestAdapter(o), new Promise((r) => setTimeout(r, 4e3))]);
+        if (a) {
+          gpu = true;
+          why = "";
+          f16 = !!a.features?.has("shader-f16");
+          return;
+        }
+      } catch {
+      }
+    }
+    gpu = false;
+    why = "busy";
+  }
+  async function recheck() {
+    await looking;
+    if (gpu === false && !embedded) await (looking = look());
+    return gpu === true;
+  }
   function listModels() {
     const s = server();
     if (s && !embedded) return [{ id: "server", name: "Claddy AI (My server)", about: "Runs on your own AI server.", ready: true, kind: "server", model: s.model }];
@@ -2889,7 +2921,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   async function start(id, onProgress = () => {
   }) {
-    await aiCheck;
+    await recheck();
     if (deviceProblem()) throw new AppError(503, deviceProblem(), "ai_not_configured");
     report = onProgress;
     if (loading) await loading.catch(() => {
@@ -2897,7 +2929,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     if (loaded === id) return engine;
     loading = (async () => {
       const cfg = await setup();
-      if (!engine) engine = new lib.WebWorkerMLCEngine(new Worker(new URL("./engine-worker.js", document.baseURI), { type: "module" }), { ...cfg, initProgressCallback: (p) => report({ share: p.progress || 0, text: /fetching|loading model from cache|cache/i.test(p.text) ? /from cache/i.test(p.text) ? "Waking Claddy up" : "Downloading" : "Getting ready" }) });
+      if (!engine) worker = new Worker(new URL("./engine-worker.js", document.baseURI), { type: "module" }), engine = new lib.WebWorkerMLCEngine(worker, { ...cfg, initProgressCallback: (p) => report({ share: p.progress || 0, text: /fetching|loading model from cache|cache/i.test(p.text) ? /from cache/i.test(p.text) ? "Waking Claddy up" : "Downloading" : "Getting ready" }) });
       loaded = "";
       await engine.reload(fileId(id), { context_window_size: DEVICE[id].window });
       loaded = id;
@@ -2908,6 +2940,8 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       return await loading;
     } catch (e) {
       console.error("[ai]", e);
+      worker?.terminate();
+      worker = null;
       engine = null;
       loaded = "";
       const m = String(e?.message || e);
@@ -3014,6 +3048,11 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
         if (signal?.aborted) throw new DOMException("Stopped", "AbortError");
         console.error("[ai]", x2);
         loaded = "";
+        if (/device|gpu|lost|dispos|adapter/i.test(String(x2?.message || x2))) {
+          worker?.terminate();
+          worker = null;
+          engine = null;
+        }
         throw new AppError(502, /context|token/i.test(String(x2?.message)) ? "That is too long for the AI on this device. Try something shorter." : "Claddy's AI stopped unexpectedly. Try again, or choose a smaller model.", "ai_error");
       } finally {
         signal?.removeEventListener("abort", stop);
@@ -3074,7 +3113,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     if (!d?.b64_json) throw new AppError(502, "Your picture server did not return a picture.");
     return new Blob([Uint8Array.from(atob(d.b64_json), (c) => c.charCodeAt(0))], { type: "image/png" });
   }
-  var DEVICE, gpu, f16, aiCheck, installed, server, setServer, deviceProblem, hasAI, lib, engine, loaded, loading, report, line, fileId, text, ask;
+  var DEVICE, gpu, f16, why, worker, looking, aiCheck, installed, server, setServer, deviceProblem, hasAI, lib, engine, loaded, loading, report, line, fileId, text, ask;
   var init_ai = __esm({
     "js/online/ai.js"() {
       init_config();
@@ -3088,19 +3127,14 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       };
       gpu = null;
       f16 = false;
-      aiCheck = (async () => {
-        try {
-          const a = !embedded && await Promise.race([navigator.gpu?.requestAdapter(), new Promise((r) => setTimeout(r, 4e3))]);
-          gpu = !!a;
-          f16 = !!a?.features?.has("shader-f16");
-        } catch {
-          gpu = false;
-        }
-      })();
+      why = "";
+      worker = null;
+      looking = null;
+      aiCheck = looking = look();
       installed = () => T.meta.get("installed") || {};
       server = () => CONFIG.aiServer ? { base: CONFIG.aiServer, model: CONFIG.aiServerModel, owner: true } : T.meta.get("server") || null;
       setServer = (s) => put("meta", "server", s);
-      deviceProblem = () => embedded ? "Claddy's AI cannot run inside this preview page, because claude.ai blocks the download it needs. It runs once Claddy AI is on your own web address." : gpu === false ? "This browser cannot run Claddy's AI on this device. Use the latest Chrome or Edge on a computer, or connect your own AI server in Settings." : "";
+      deviceProblem = () => embedded ? "Claddy's AI cannot run inside this preview page, because claude.ai blocks the download it needs. It runs once Claddy AI is on your own web address." : gpu === false ? why === "busy" ? "Claddy cannot reach this device's graphics chip right now. Close any other Claddy tabs, then press Check again. If that does not help, close the whole browser and open it again, or restart the computer. In the browser's Settings, under System, graphics acceleration must be on. Some older devices cannot run Claddy. Your chats and projects are safe." : "This browser does not have what Claddy's AI needs. Use the latest Chrome or Edge on a computer, or connect your own AI server in Settings." : "";
       hasAI = () => listModels().some((m) => m.ready);
       lib = null;
       engine = null;
@@ -4919,8 +4953,9 @@ ${t}
     }
     await saved();
     s.send("start", { conversationId: v.id, title: v.title });
+    if (!server()) await recheck();
     const model = pick(b.model), small = model.kind === "device", messages = await history2(v.id), question = msgs(v.id).findLast((m) => m.role === "user")?.content || "";
-    let out = "", sources = [], undo = null, parser = null, parser_step = null, look = null, fresh = false, system = (small ? SMALL_CHAT_PROMPT : CHAT_PROMPT)(profile().name === "Guest" ? "" : profile().name) + personal();
+    let out = "", sources = [], undo = null, parser = null, parser_step = null, look2 = null, fresh = false, system = (small ? SMALL_CHAT_PROMPT : CHAT_PROMPT)(profile().name === "Guest" ? "" : profile().name) + personal();
     const changed = [], problems = [];
     if (b.webSearch) sources = await withSearch(messages, question, s);
     const onText = (t) => {
@@ -5003,16 +5038,16 @@ ${before ? `Said earlier: ${before}
       } catch (e) {
         error = e;
       }
-      look = !error && !signal.aborted && addLook(page2, got);
-      if (look) {
+      look2 = !error && !signal.aborted && addLook(page2, got);
+      if (look2) {
         parser_step(lookPage, (q) => {
-          write2(p.id, q, B(look.html));
+          write2(p.id, q, B(look2.html));
           return "updated";
         });
-        problems.push(`Look changed for: ${look.names.join(", ")}.`);
+        problems.push(`Look changed for: ${look2.names.join(", ")}.`);
       }
     }
-    if (!look && !error && !signal.aborted) try {
+    if (!look2 && !error && !signal.aborted) try {
       r = await ask({ model, system, messages, signal, examples: !small ? [] : !p ? CHAT_EXAMPLES : [], maxTokens: p ? 4500 : 1500, onText: (t) => parser ? parser.push(t) : onText(t), onStatus: (t) => s.send("status", { text: t }) });
     } catch (e) {
       error = e;
@@ -5043,6 +5078,7 @@ ${before ? `Said earlier: ${before}
     if (error) throw error;
   }
   async function assist(b, s, signal) {
+    if (!server()) await recheck();
     if (!Object.hasOwn(ASSIST, b.mode)) fail(400, "Unknown tool.");
     const input = String(b.input || "").trim() || fail(400, "Add some text first."), model = pick(b.model);
     const r = await ask({ model, system: ASSIST[b.mode] + (["writing", "document"].includes(b.mode) ? personal() : ""), messages: [{ role: "user", content: [...await attachments(b.attachments || []), { type: "text", text: input }] }], maxTokens: 3500, signal, onText: (t) => s.send("text", { text: t }), onStatus: (t) => s.send("status", { text: t }) });
@@ -5051,6 +5087,7 @@ ${before ? `Said earlier: ${before}
   async function runAgent(id, b, s, signal) {
     const it = own("items", id, "agent"), a = it.data, goal = String(b.input || "").trim() || fail(400, "Tell the agent what to do first."), list2 = (a.steps || []).filter(Boolean).slice(0, 10);
     if (!list2.length) list2.push("Complete the task.");
+    if (!server()) await recheck();
     const model = pick(a.model || b.model), v = newConv(`${it.title}: ${goal}`, model.id);
     addMsg(v.id, "user", goal);
     s.send("start", { conversationId: v.id });
@@ -5693,6 +5730,17 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     const { name, data } = await api("GET", path);
     await saveBlob(data instanceof Blob ? data : new Blob([data], { type: mimeOf(name) }), name);
   }
+  function checkAgain(problem) {
+    const say = h("p", { class: "small soft", role: "status" }, problem), box = h("div", { class: "stack tightg" }, say, h("div", { class: "row tight" }, !store.me.embedded && btn("Check again", "retry", busy(async () => {
+      say.textContent = "Checking…";
+      const ok = await recheck(), me3 = await api("GET", "/me");
+      setMe(me3);
+      if (ok && me3.services.ai) box.replaceChildren(h("p", {}, h("strong", {}, "Claddy is awake! Say hello.")));
+      else if (ok) box.replaceChildren(brainBox());
+      else say.textContent = me3.aiProblem;
+    }), "small go"), h("a", { href: "#/models" }, "See your options")));
+    return box;
+  }
   function autosave(saveFn) {
     const el = h("span", { class: "soft small", role: "status" }, "Saved");
     let dirty = false, running = null, t;
@@ -5763,6 +5811,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     "js/ui.js"() {
       init_nav();
       init_api();
+      init_ai();
       init_brain();
       init_common();
       init_env();
@@ -5854,7 +5903,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       needsAI = () => {
         const m = store.me;
         if (!m || m.services.ai) return null;
-        return h("div", { class: "notice" }, icon("info"), h("div", {}, h("strong", {}, m.aiProblem ? "Claddy's AI cannot run here." : "Claddy needs one download before it can talk."), m.aiProblem ? h("p", { class: "small soft" }, m.aiProblem, " ", h("a", { href: "#/models" }, "See your options")) : brainBox()));
+        return h("div", { class: "notice" }, icon("info"), h("div", {}, h("strong", {}, m.aiProblem ? m.embedded ? "Claddy's AI cannot run here." : "Claddy cannot wake up yet." : "Claddy needs one download before it can talk."), m.aiProblem ? checkAgain(m.aiProblem) : brainBox()));
       };
     }
   });
@@ -8468,7 +8517,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 5"),
+      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 6"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -8857,12 +8906,12 @@ Request: ${t}` : t));
     const list2 = h("div", { class: "cards big" }), runP = h("section", { class: "panel stack", hidden: true });
     let ctl = null;
     function edit(t) {
-      const d = t?.data || {}, n = h("input", { value: t?.title || "", required: true, maxlength: 80, placeholder: "For example: Menu writer" }), a = h("input", { value: d.about || "", maxlength: 160, placeholder: "What does it do?" }), p = h("textarea", { rows: 8, value: d.prompt || "", required: true, placeholder: "Write a menu description for {{Dish}} that mentions {{Ingredients}}." }), found = h("p", { class: "soft small" }), look = () => {
+      const d = t?.data || {}, n = h("input", { value: t?.title || "", required: true, maxlength: 80, placeholder: "For example: Menu writer" }), a = h("input", { value: d.about || "", maxlength: 160, placeholder: "What does it do?" }), p = h("textarea", { rows: 8, value: d.prompt || "", required: true, placeholder: "Write a menu description for {{Dish}} that mentions {{Ingredients}}." }), found = h("p", { class: "soft small" }), look2 = () => {
         const f = names(p.value);
         found.textContent = f.length ? `Boxes people will fill in: ${f.join(", ")}` : "No boxes yet. Add one by writing {{its name}}.";
       };
-      p.oninput = look;
-      look();
+      p.oninput = look2;
+      look2();
       const dlg = modal(t ? "Edit tool" : "New tool", h("form", { class: "stack", onsubmit: (e) => {
         e.preventDefault();
         busy(async () => {
