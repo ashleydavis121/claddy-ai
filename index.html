@@ -415,20 +415,20 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     mod
   ));
 
-  // ../claddy-online/js/online/env.js
+  // js/online/env.js
   var embedded, memo, feature;
   var init_env = __esm({
-    "../claddy-online/js/online/env.js"() {
+    "js/online/env.js"() {
       embedded = !!window.CLADDY_PREVIEW || typeof window.claude?.use === "function";
       memo = {};
       feature = (name) => memo[name] ||= embedded && window.claude?.use ? Promise.resolve(window.claude.use(name)).catch(() => null) : Promise.resolve(null);
     }
   });
 
-  // ../claddy-online/js/nav.js
+  // js/nav.js
   var KEY, listeners, here, keep, tell, nav;
   var init_nav = __esm({
-    "../claddy-online/js/nav.js"() {
+    "js/nav.js"() {
       init_env();
       KEY = "claddy-page";
       listeners = [];
@@ -478,10 +478,10 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // ../claddy-online/js/config.js
+  // js/config.js
   var CONFIG;
   var init_config = __esm({
-    "../claddy-online/js/config.js"() {
+    "js/config.js"() {
       CONFIG = {
         // Leave empty: Claddy's AI runs on each visitor's own device (free, private, no accounts).
         // Or put the address of YOUR OWN AI server so every visitor uses it, for example 'https://ai.example.com/v1'.
@@ -503,10 +503,10 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // ../claddy-online/js/vendor/buffer.js
+  // js/vendor/buffer.js
   var __create2, __defProp2, __getOwnPropDesc2, __getOwnPropNames2, __getProtoOf2, __hasOwnProp2, __commonJS, __copyProps2, __toESM2, require_base64_js, require_ieee754, require_buffer, import_buffer, export_Buffer;
   var init_buffer = __esm({
-    "../claddy-online/js/vendor/buffer.js"() {
+    "js/vendor/buffer.js"() {
       __create2 = Object.create;
       __defProp2 = Object.defineProperty;
       __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -2311,7 +2311,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // ../claddy-online/js/shared/formula.js
+  // js/shared/formula.js
   function tokenize(src) {
     const re = /\s*(?:(\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|\.\d+)|"((?:[^"]|"")*)"|(\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?)(?![\w(])|([A-Za-z_][\w.]*)|(<=|>=|<>|[-+*/^&=<>(),%;]))/y;
     const out = [];
@@ -2568,7 +2568,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   var colName, colIndex, FormulaError, err, num, txt, nums, crit, round, FN, FUNCTIONS, toCsv;
   var init_formula = __esm({
-    "../claddy-online/js/shared/formula.js"() {
+    "js/shared/formula.js"() {
       colName = (n) => {
         let s = "";
         for (n++; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s;
@@ -2654,10 +2654,10 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // ../claddy-online/js/online/common.js
+  // js/online/common.js
   var AppError, fail, O, MIME, extOf, mimeOf, safeFileName, uid;
   var init_common = __esm({
-    "../claddy-online/js/online/common.js"() {
+    "js/online/common.js"() {
       AppError = class extends Error {
         constructor(status, message, code) {
           super(message);
@@ -2716,7 +2716,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // ../claddy-online/js/online/store.js
+  // js/online/store.js
   async function load() {
     try {
       const steps2 = (async () => {
@@ -2802,7 +2802,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   var TABLES, T, blobs, durable, db, queue, writing, lastError, me, bc, open, readAll, put, del, putBlob, last, now;
   var init_store = __esm({
-    "../claddy-online/js/online/store.js"() {
+    "js/online/store.js"() {
       init_common();
       TABLES = ["projects", "files", "versions", "conversations", "messages", "items", "uploads", "meta"];
       T = Object.fromEntries(TABLES.map((t) => [t, /* @__PURE__ */ new Map()]));
@@ -2871,7 +2871,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // ../claddy-online/js/online/ai.js
+  // js/online/ai.js
   function listModels() {
     const s = server();
     if (s && !embedded) return [{ id: "server", name: "Claddy AI (My server)", about: "Runs on your own AI server.", ready: true, kind: "server", model: s.model }];
@@ -3076,7 +3076,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   var DEVICE, gpu, f16, aiCheck, installed, server, setServer, deviceProblem, hasAI, lib, engine, loaded, loading, report, line, fileId, text, ask;
   var init_ai = __esm({
-    "../claddy-online/js/online/ai.js"() {
+    "js/online/ai.js"() {
       init_config();
       init_common();
       init_env();
@@ -3120,7 +3120,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // ../claddy-online/js/online/build.js
+  // js/online/build.js
   function cleanPath(p) {
     const s = String(p || "").trim().replace(/\\/g, "/").replace(/^(\.?\/)+/, "").replace(/\/{2,}/g, "/");
     if (!s || s.length > 200 || s.endsWith("/") || /[\u0000-\u001f<>:"|?*#%]/.test(s) || s.split("/").some((x2) => x2 === ".." || x2 === "." || !x2.trim())) fail(400, `"${String(p).slice(0, 80)}" is not a usable file name.`);
@@ -3139,9 +3139,46 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
 </html>
 `;
   }
-  var TEXT_EXT, isText, BUILD_PROMPT, BlockParser, SMALL_BUILD_PROMPT, BUILD_EXAMPLES, JUST_CODE;
+  function addLook(html, answer) {
+    const css = (answer.match(/```\w*\s*\n([\s\S]*?)(?:```|$)/)?.[1] ?? answer).replace(/<\/?style[^>]*>/gi, "").replace(/\/\*[\s\S]*?\*\//g, ""), doc = new DOMParser().parseFromString(html, "text/html"), sheet = new CSSStyleSheet(), names2 = [], rules = [];
+    try {
+      sheet.replaceSync(css);
+    } catch {
+      return null;
+    }
+    for (const r of sheet.cssRules) {
+      if (!(r instanceof CSSStyleRule) || !r.style.length) continue;
+      const plain2 = r.selectorText.replace(/::?(hover|focus|active|before|after|visited|focus-visible)\b/g, "");
+      try {
+        if (!doc.querySelector(plain2 || "*")) continue;
+      } catch {
+        continue;
+      }
+      const body = [...r.style].map((k) => `${k}: ${r.style.getPropertyValue(k)} !important;`).filter((x2) => !/url\(|</i.test(x2)).join(" ");
+      if (!body) continue;
+      rules.push(`${r.selectorText} { ${body} }`);
+      names2.push(r.selectorText);
+    }
+    if (!rules.length) return null;
+    const add = rules.filter((r) => !html.includes(r));
+    if (!add.length) return null;
+    const old = html.match(/<style id="claddy-look">\n?([\s\S]*?)<\/style>/i);
+    let out;
+    if (old) out = html.replace(old[0], () => `<style id="claddy-look">
+${old[1]}${add.join("\n")}
+</style>`);
+    else {
+      const tag = `<style id="claddy-look">
+${add.join("\n")}
+</style>
+`;
+      out = /<\/head>/i.test(html) ? html.replace(/<\/head>/i, (m) => tag + m) : /<body[^>]*>/i.test(html) ? html.replace(/<body[^>]*>/i, (m) => m + "\n" + tag) : tag + html;
+    }
+    return { html: out, names: names2 };
+  }
+  var TEXT_EXT, isText, BUILD_PROMPT, BlockParser, SMALL_BUILD_PROMPT, ABOUT_THIS, LOOK_PROMPT, JUST_CODE;
   var init_build = __esm({
-    "../claddy-online/js/online/build.js"() {
+    "js/online/build.js"() {
       init_common();
       TEXT_EXT = /* @__PURE__ */ new Set(["html", "htm", "css", "js", "mjs", "json", "txt", "md", "svg", "xml", "csv", "webmanifest", "ts", "jsx", "tsx", "py", "yml", "yaml", ""]);
       isText = (p) => TEXT_EXT.has(extOf(p));
@@ -3244,30 +3281,13 @@ Rules:
 3. Put the CSS in a <style> tag and any JavaScript in a <script> tag. No outside links or pictures.
 4. Make it colourful and complete: a header, two or three sections with real words, and a footer.
 5. When changing a page, write the whole page again with the change made.`;
-      BUILD_EXAMPLES = [{ role: "user", content: "Build a page for my bakery" }, { role: "assistant", content: `Here is a warm page for your bakery!
-FILE: index.html
-\`\`\`html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our Bakery</title>
-<style>
-body { margin: 0; font-family: sans-serif; background: #fff8f0; color: #3b2415; }
-header { background: #c8553d; color: white; padding: 60px 20px; text-align: center; }
-section { max-width: 800px; margin: 30px auto; padding: 0 20px; }
-footer { background: #3b2415; color: white; text-align: center; padding: 20px; }
-</style>
-</head>
-<body>
-<header><h1>Our Bakery</h1><p>Fresh bread, baked every morning</p></header>
-<section><h2>What we bake</h2><p>Crusty loaves, soft rolls and birthday cakes.</p></section>
-<section><h2>Visit us</h2><p>Come in and say hello.</p></section>
-<footer>Thank you for visiting</footer>
-</body>
-</html>
-\`\`\`` }];
+      ABOUT_THIS = (what) => `Build this page now: "${what}"
+Every heading, sentence and price must be about exactly that. Write the complete code for index.html in one html code block.`;
+      LOOK_PROMPT = `You change how a web page looks by writing CSS.
+You are given a page and a request. Reply with only one css code block holding the few rules that make the change.
+- Use tag names, classes or ids that are in the page. "Heading" means h1. "The page" means body.
+- Text colour is color. The colour behind something is background.
+- Change only what was asked for. No explanation.`;
       JUST_CODE = (what, page2) => `${page2 ? `${page2}
 ` : ""}${page2 ? "Make this change" : "Build this web page"}: ${what}
 
@@ -3275,10 +3295,10 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     }
   });
 
-  // ../claddy-online/js/online/intent.js
-  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange;
+  // js/online/intent.js
+  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange, wantsLook;
   var init_intent = __esm({
-    "../claddy-online/js/online/intent.js"() {
+    "js/online/intent.js"() {
       THING = String.raw`(web\s?-?sit\w*|web\s?-?pages?|home\s?page|landing page|web\s?-?apps?|apps?|games?|calculator|quiz|portfolio|online (?:shop|store)|(?:one|single)[- ]page\w*|html(?: page)?)`;
       MAKE = String.raw`(?:build|biuld|bulid|buld|make|mak|create|creat|design|code|generate|develop|do|start)(?:ing)?`;
       ASK = new RegExp(String.raw`\b${MAKE}\b[^.?!\n]{0,60}?\b${THING}\b`, "i");
@@ -3286,10 +3306,11 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
       TALK = new RegExp(String.raw`\b(?:how (?:do|does|can|would|should|to|much|long|did)|why|what (?:is|are|does|makes|should)|should i|tell me about|explain|(?:names?|ideas?|plan|text|words|slogans?|advice|tips?|list) (?:for|about|on))\b`, "i");
       wantsBuild = (t) => t.length < 3e3 && !TALK.test(t) && (ASK.test(t) || WANT.test(t));
       wantsChange = (t) => /\b(add|change|make|turn|put|remove|delete|move|fix|update|replace|build|create|design|write|use|give|bigger|smaller)\b/i.test(t) && !TALK.test(t);
+      wantsLook = (t) => t.length < 300 && !TALK.test(t) && !/^\W*(what|which|is|are|does|did|who|where|when)\b/i.test(t) && /\b(colou?r\w*|purple|violet|lilac|red|blue|navy|green|pink|orange|yellow|gold|silver|black|white|gr[ae]y|brown|teal|dark(er)?|light(er)?|bright(er)?|fonts?|bold|italic|underlined?|big(ger)?|large[r]?|small(er)?|background|rounded|cent(er|re)d?|spacing|shadow)\b/i.test(t) && !/\b(add|remove|delete|write|section|buttons? (that|which|to)|image|picture|photo|phone|prices?|says?|rename|include|new page|menu|form|words|text to|build|create)\b/i.test(t);
     }
   });
 
-  // ../claddy-online/js/vendor/fflate.js
+  // js/vendor/fflate.js
   function deflateSync(data, opts) {
     return dopt(data, opts || {}, 0, 0);
   }
@@ -3298,7 +3319,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
   }
   var u8, u16, i32, fleb, fdeb, clim, freb, _a, fl, revfl, _b, fd, revfd, rev, x, i, hMap, flt, i, i, i, i, fdt, i, flm, flrm, fdm, fdrm, max, bits, bits16, shft, slc, ec, err2, inflt, wbits, wbits16, hTree, ln, lc, clen, wfblk, wblk, deo, et, dflt, dopt, td, tds;
   var init_fflate = __esm({
-    "../claddy-online/js/vendor/fflate.js"() {
+    "js/vendor/fflate.js"() {
       u8 = Uint8Array;
       u16 = Uint16Array;
       i32 = Int32Array;
@@ -3971,7 +3992,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     }
   });
 
-  // ../claddy-online/js/online/zip.js
+  // js/online/zip.js
   function makeZip(entries, date = /* @__PURE__ */ new Date()) {
     const time = date.getHours() << 11 | date.getMinutes() << 5 | date.getSeconds() >> 1;
     const day = Math.max(1980, date.getFullYear()) - 1980 << 9 | date.getMonth() + 1 << 5 | date.getDate();
@@ -4034,7 +4055,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
   }
   var TABLE, crc32, inflate;
   var init_zip = __esm({
-    "../claddy-online/js/online/zip.js"() {
+    "js/online/zip.js"() {
       init_fflate();
       init_buffer();
       TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
@@ -4053,7 +4074,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     }
   });
 
-  // ../claddy-online/js/online/extract.js
+  // js/online/extract.js
   function xlsxRows(buf) {
     const z = readZip(buf), read2 = (n) => z.get(n)?.().toString("utf8") || "";
     const shared = [...read2("xl/sharedStrings.xml").matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map((m) => [...(m[1] || "").replace(/<rPh[\s\S]*?<\/rPh>/g, "").matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((t) => un(t[1])).join(""));
@@ -4127,7 +4148,7 @@ ${page2.trim()}`);
   }
   var un, TEXT, pdfLib, onePieceReader;
   var init_extract = __esm({
-    "../claddy-online/js/online/extract.js"() {
+    "js/online/extract.js"() {
       init_common();
       init_zip();
       un = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (_, h2) => String.fromCodePoint(parseInt(h2, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&amp;/g, "&");
@@ -4142,7 +4163,7 @@ ${page2.trim()}`);
     }
   });
 
-  // ../claddy-online/js/online/inline.js
+  // js/online/inline.js
   function singleHtml(read2, listAll, page2 = "index.html") {
     const warnings = [], used2 = /* @__PURE__ */ new Set([page2]);
     const load2 = (from, ref) => {
@@ -4213,7 +4234,7 @@ ${js}
   }
   var folder, joinPath;
   var init_inline = __esm({
-    "../claddy-online/js/online/inline.js"() {
+    "js/online/inline.js"() {
       init_common();
       folder = (p) => p.split("/").slice(0, -1);
       joinPath = (dir, ref) => {
@@ -4227,7 +4248,7 @@ ${js}
     }
   });
 
-  // ../claddy-online/js/online/links.js
+  // js/online/links.js
   async function pack(data, password) {
     const body = deflateSync(new TextEncoder().encode(JSON.stringify(data)), { level: 9 });
     if (!password) return "o." + url64(body);
@@ -4236,7 +4257,7 @@ ${js}
   }
   var url64, keyFrom;
   var init_links = __esm({
-    "../claddy-online/js/online/links.js"() {
+    "js/online/links.js"() {
       init_fflate();
       init_buffer();
       url64 = (u) => export_Buffer.from(u).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -4244,7 +4265,7 @@ ${js}
     }
   });
 
-  // ../claddy-online/js/online/ooxml.js
+  // js/online/ooxml.js
   function htmlBlocks(html) {
     const blocks2 = [];
     let cur = null, row = null, cell = null;
@@ -4499,7 +4520,7 @@ ${js}
   }
   var X, esc, REL, PKG, rels, types, ENT, unent, plain, htmlToText, md, htmlToMd, THEMES;
   var init_ooxml = __esm({
-    "../claddy-online/js/online/ooxml.js"() {
+    "js/online/ooxml.js"() {
       init_zip();
       init_formula();
       X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
@@ -4539,7 +4560,7 @@ ${js}
     }
   });
 
-  // ../claddy-online/js/online/preview.js
+  // js/online/preview.js
   function pageHtml(read2, list2, page2 = "index.html") {
     const r = singleHtml(read2, list2, page2);
     if (!r) return `<!doctype html><meta charset="utf-8"><body style="font:18px system-ui;display:grid;place-items:center;min-height:90vh;color:#4b3f70;text-align:center">${page2 === "index.html" ? "This project does not have an index.html page yet." : "This project has no page with that name."}`;
@@ -4548,7 +4569,7 @@ ${js}
   }
   var SANDBOX, HELPER, linkedPage;
   var init_preview = __esm({
-    "../claddy-online/js/online/preview.js"() {
+    "js/online/preview.js"() {
       init_inline();
       SANDBOX = "allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock";
       HELPER = `<script>(function(){function m(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}
@@ -4568,7 +4589,7 @@ addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a
     }
   });
 
-  // ../claddy-online/js/online/prompts.js
+  // js/online/prompts.js
   function chatHint(text2, name) {
     const has = (re) => re.test(text2), todo = [];
     const hello = has(/^\W*(hi|hiya|hello|hey|heya|yo|good (morning|afternoon|evening)|morning|evening|alright)\b/i), how = has(/\bhow('?s| is| are| r)?\s*(you|u|ya|it|things|your day|life)\b(?=\s*(doing|going|today|been|feeling|keeping|mate|friend|claddy|so far|this|\?|!|,|\.|$))/i);
@@ -4586,7 +4607,7 @@ addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a
   }
   var CHAT_PROMPT, PLAIN, ASSIST, SMALL_CHAT_PROMPT, CHAT_EXAMPLES, NOT_NAMES, nameSaid;
   var init_prompts = __esm({
-    "../claddy-online/js/online/prompts.js"() {
+    "js/online/prompts.js"() {
       CHAT_PROMPT = (userName) => `You are Claddy AI, a friendly, capable assistant with a cheerful purple dragon personality. Be warm, clear and genuinely useful, and answer first without filler. Use Markdown when it helps. Put code in fenced code blocks with the language named.
 Be honest about what you can do in this chat: you can read attached files and pictures, write and explain. You cannot send messages, make purchases, or change anything outside this chat. If the customer wants a website or app built, tell them they can press "Live Preview" at the top of the chat to have you build it with a live view beside the conversation, or you can give them a single HTML file here - it is their choice.
 Today is ${(/* @__PURE__ */ new Date()).toDateString()}.${userName ? ` The customer's name is ${userName}.` : ""}`;
@@ -4631,10 +4652,10 @@ Today is ${(/* @__PURE__ */ new Date()).toDateString()}.${userName ? ` The perso
     }
   });
 
-  // ../claddy-online/js/online/templates.js
+  // js/online/templates.js
   var TEMPLATES, FILES;
   var init_templates = __esm({
-    "../claddy-online/js/online/templates.js"() {
+    "js/online/templates.js"() {
       TEMPLATES = [
         {
           "id": "music-store",
@@ -4759,7 +4780,7 @@ showBasket();
     }
   });
 
-  // ../claddy-online/js/online/backend.js
+  // js/online/backend.js
   function write2(pid, path, data) {
     if (data.length > 25 * 1048576) fail(413, "That file is too large for a project (25 MB limit).");
     const k = fkey(pid, path), old = T.files.get(k), same = old && blobs.get(old.blob);
@@ -4899,7 +4920,7 @@ ${t}
     await saved();
     s.send("start", { conversationId: v.id, title: v.title });
     const model = pick(b.model), small = model.kind === "device", messages = await history2(v.id), question = msgs(v.id).findLast((m) => m.role === "user")?.content || "";
-    let out = "", sources = [], undo = null, parser = null, fresh = false, system = (small ? SMALL_CHAT_PROMPT : CHAT_PROMPT)(profile().name === "Guest" ? "" : profile().name) + personal();
+    let out = "", sources = [], undo = null, parser = null, parser_step = null, look = null, fresh = false, system = (small ? SMALL_CHAT_PROMPT : CHAT_PROMPT)(profile().name === "Guest" ? "" : profile().name) + personal();
     const changed = [], problems = [];
     if (b.webSearch) sources = await withSearch(messages, question, s);
     const onText = (t) => {
@@ -4936,7 +4957,17 @@ ${t}
           s.send("file", { path, action: "failed" });
         }
       };
-      const h2 = { onText, onStart: (kind, path) => s.send("working", { path }), onFile: (path, body) => step(path, (q) => {
+      const flat = (t) => t.replace(/\s+/g, " ").trim(), same = (path, body) => {
+        try {
+          const q = cleanPath(path);
+          return small && T.files.has(fkey(p.id, q)) && flat(read(p.id, q).toString("utf8")) === flat(body);
+        } catch {
+          return false;
+        }
+      };
+      if (small && fresh && !files.length && (wantsBuild(question) || !question.trim().endsWith("?")) && !chatHint(question, "")) messages.at(-1).content.push({ type: "text", text: ABOUT_THIS(question) });
+      parser_step = step;
+      const h2 = { onText, onStart: (kind, path) => s.send("working", { path }), onFile: (path, body) => same(path, body) ? s.send("file", { path, action: "failed" }) : step(path, (q) => {
         const had = T.files.has(fkey(p.id, q));
         write2(p.id, q, B(body));
         return had ? "updated" : "created";
@@ -4956,23 +4987,48 @@ You are talking to ${name}.`;
       if (hint) messages.at(-1).content.unshift({ type: "text", text: hint });
     }
     let r = { stop: "end" }, error = null;
-    try {
-      r = await ask({ model, system, messages, signal, examples: !small ? [] : !p ? CHAT_EXAMPLES : fresh ? BUILD_EXAMPLES : [], maxTokens: p ? 4500 : 1500, onText: (t) => parser ? parser.push(t) : onText(t), onStatus: (t) => s.send("status", { text: t }) });
+    const lookPage = p && small && !fresh && !files.length && wantsLook(question) && paths(p.id).find((x2) => x2 === "index.html" || /\.html?$/i.test(x2));
+    if (lookPage) {
+      const page2 = read(p.id, lookPage).toString("utf8"), said = msgs(v.id).filter((m) => m.role === "user").slice(-3).map((m) => m.content), before = said.slice(0, -1).join(" / ").slice(-300);
+      let got = "";
+      s.send("working", { path: lookPage });
+      try {
+        await ask({ model, system: LOOK_PROMPT, signal, maxTokens: 500, messages: [{ role: "user", content: [{ type: "text", text: `The page:
+${page2.slice(0, 9e3)}
+
+${before ? `Said earlier: ${before}
+` : ""}Change to make: ${question}` }] }], onText: (t) => {
+          got += t;
+        }, onStatus: (t) => s.send("status", { text: t }) });
+      } catch (e) {
+        error = e;
+      }
+      look = !error && !signal.aborted && addLook(page2, got);
+      if (look) {
+        parser_step(lookPage, (q) => {
+          write2(p.id, q, B(look.html));
+          return "updated";
+        });
+        problems.push(`Look changed for: ${look.names.join(", ")}.`);
+      }
+    }
+    if (!look && !error && !signal.aborted) try {
+      r = await ask({ model, system, messages, signal, examples: !small ? [] : !p ? CHAT_EXAMPLES : [], maxTokens: p ? 4500 : 1500, onText: (t) => parser ? parser.push(t) : onText(t), onStatus: (t) => s.send("status", { text: t }) });
     } catch (e) {
       error = e;
     }
     let cut = parser?.end();
-    const job2 = p && small && !changed.length && !cut && !error && !signal.aborted && (wantsBuild(question) || (fresh ? !question.trim().endsWith("?") && !chatHint(question, "") : wantsChange(question)));
+    const job2 = p && small && !changed.length && !cut && !error && !signal.aborted && (wantsBuild(question) || (fresh ? !question.trim().endsWith("?") && !chatHint(question, "") : wantsChange(question) || wantsLook(question)));
     if (job2) {
       s.send("status", { text: "Writing the code" });
       const again = parser.quiet(), asked = msgs(v.id).filter((m) => m.role === "user").slice(fresh ? -3 : -1).map((m) => m.content).join(". ");
       try {
-        r = await ask({ model, system: SMALL_BUILD_PROMPT, signal, examples: fresh ? BUILD_EXAMPLES : [], maxTokens: 4500, messages: [{ role: "user", content: [{ type: "text", text: JUST_CODE(asked, fresh ? "" : projectText(p.id, true)) }] }], onText: (t) => again.push(t), onStatus: (t) => s.send("status", { text: t }) });
+        r = await ask({ model, system: SMALL_BUILD_PROMPT, signal, maxTokens: 4500, messages: [{ role: "user", content: [{ type: "text", text: JUST_CODE(asked, fresh ? "" : projectText(p.id, true)) }] }], onText: (t) => again.push(t), onStatus: (t) => s.send("status", { text: t }) });
       } catch (e) {
         error = e;
       }
       cut = again.end();
-      if (!cut && !changed.length && !error && !signal.aborted) problems.push("Claddy did not write any code this time, so nothing was built. Press Try again, choose Smart or Expert in the top menu, or start from one of the ready-made designs.");
+      if (!cut && !changed.length && !error && !signal.aborted) problems.push(fresh ? "Claddy did not write any code this time, so nothing was built. Press Try again, choose Smart or Expert in the top menu, or start from one of the ready-made designs." : 'Your page has not changed, whatever Claddy says here. Press Try again, or ask for one small change, such as "make the heading purple".');
     }
     if (cut) problems.push(`${cut} was not finished, so it was not saved.${small ? " Try asking for something smaller." : ""}`);
     if (p && !error && !changed.length && small && filesOf(p.id).some((f) => f.size > 9e3)) problems.push("This project has files that are too long for the AI on this device to change. You can edit them in Code view.");
@@ -5103,7 +5159,7 @@ ${h2}
   }
   var MAX_UPLOAD, B, ready, title, own, by, newest, bytes, filesOf, fkey, read, touch, removeFile, reader, paths, project, previewPage, urls, fileOut, convOut, itemOut, msgs, chatMd, profile, quota, used, personal, note, withSearch, addMsg, newConv, steps, esc2, R, on, OK, KINDS;
   var init_backend = __esm({
-    "../claddy-online/js/online/backend.js"() {
+    "js/online/backend.js"() {
       init_config();
       init_buffer();
       init_formula();
@@ -5403,7 +5459,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // ../claddy-online/js/api.js
+  // js/api.js
   async function assist2(mode, input, { attachments: attachments2, onText, signal } = {}) {
     let out = "", note2 = "";
     const status = (d) => dispatchEvent(new CustomEvent("claddy-status", { detail: d.text }));
@@ -5429,7 +5485,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var store, listeners2, onMe, setMe, timer, refreshMe, api, putRaw, stream2;
   var init_api = __esm({
-    "../claddy-online/js/api.js"() {
+    "js/api.js"() {
       init_backend();
       store = { me: null, pending: null };
       listeners2 = /* @__PURE__ */ new Set();
@@ -5450,7 +5506,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // ../claddy-online/js/brain.js
+  // js/brain.js
   async function getBrain(id) {
     if (job) return job.done;
     job = { id, share: 0, text: "Starting" };
@@ -5504,7 +5560,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var job, watchers, onJob, tell2, tick;
   var init_brain = __esm({
-    "../claddy-online/js/brain.js"() {
+    "js/brain.js"() {
       init_api();
       init_ui();
       init_ai();
@@ -5517,7 +5573,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // ../claddy-online/js/ui.js
+  // js/ui.js
   function icon(name, cls = "") {
     const s = document.createElementNS(SVG, "svg"), u = document.createElementNS(SVG, "use");
     s.setAttribute("class", `i ${cls}`.trim());
@@ -5704,7 +5760,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var SVG, btn, iconBtn, field, select, bytes2, ago, oops, busy, confirmBox, askText, copyText, pickFiles, pickAndUpload, go, empty, debounce, needsAI;
   var init_ui = __esm({
-    "../claddy-online/js/ui.js"() {
+    "js/ui.js"() {
       init_nav();
       init_api();
       init_brain();
@@ -5803,7 +5859,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // ../claddy-online/js/pages/account.js
+  // js/pages/account.js
   var account_exports = {};
   __export(account_exports, {
     default: () => account_default
@@ -5831,13 +5887,13 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     ) };
   }
   var init_account = __esm({
-    "../claddy-online/js/pages/account.js"() {
+    "js/pages/account.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // ../claddy-online/js/markdown.js
+  // js/markdown.js
   function inline(s) {
     const keep2 = [], hold = (x2) => `${keep2.push(x2) - 1}`;
     s = s.replace(/[\u0001\u0002]/g, "").replace(/(`+)([\s\S]*?[^`])\1(?!`)/g, (_, _t, c) => hold(`<code>${esc3(c.trim())}</code>`));
@@ -5955,7 +6011,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var esc3, dedent, LIST, cells, md2, OK2;
   var init_markdown = __esm({
-    "../claddy-online/js/markdown.js"() {
+    "js/markdown.js"() {
       esc3 = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       dedent = (ls) => {
         const n = Math.min(...ls.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length));
@@ -5968,7 +6024,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // ../claddy-online/js/chatpanel.js
+  // js/chatpanel.js
   function richText(text2, { preview = true } = {}) {
     const el = h("div", { class: "md", innerHTML: md2(text2) });
     for (const c of el.querySelectorAll(".code")) {
@@ -6318,7 +6374,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var AV, EXT, stepName;
   var init_chatpanel = __esm({
-    "../claddy-online/js/chatpanel.js"() {
+    "js/chatpanel.js"() {
       init_api();
       init_ui();
       init_brain();
@@ -6333,7 +6389,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // ../claddy-online/js/pages/library.js
+  // js/pages/library.js
   var library_exports = {};
   __export(library_exports, {
     askBox: () => askBox,
@@ -6407,14 +6463,14 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   }
   var init_library = __esm({
-    "../claddy-online/js/pages/library.js"() {
+    "js/pages/library.js"() {
       init_nav();
       init_api();
       init_ui();
     }
   });
 
-  // ../claddy-online/js/pages/agents.js
+  // js/pages/agents.js
   var agents_exports = {};
   __export(agents_exports, {
     default: () => agents_default
@@ -6506,7 +6562,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var EX;
   var init_agents = __esm({
-    "../claddy-online/js/pages/agents.js"() {
+    "js/pages/agents.js"() {
       init_api();
       init_ui();
       init_chatpanel();
@@ -6519,7 +6575,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // ../claddy-online/js/pages/aitools.js
+  // js/pages/aitools.js
   var aitools_exports = {};
   __export(aitools_exports, {
     default: () => aitools_default,
@@ -6530,7 +6586,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var CARDS, toolCards;
   var init_aitools = __esm({
-    "../claddy-online/js/pages/aitools.js"() {
+    "js/pages/aitools.js"() {
       init_ui();
       CARDS = [
         ["live", "Live Preview", "eye", "#2ee66b", "Build a website or app and watch it appear"],
@@ -6556,7 +6612,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // ../claddy-online/js/pages/analysis.js
+  // js/pages/analysis.js
   var analysis_exports = {};
   __export(analysis_exports, {
     default: () => analysis_default
@@ -6636,7 +6692,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var QS;
   var init_analysis = __esm({
-    "../claddy-online/js/pages/analysis.js"() {
+    "js/pages/analysis.js"() {
       init_nav();
       init_api();
       init_ui();
@@ -6646,7 +6702,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // ../claddy-online/js/pages/chat.js
+  // js/pages/chat.js
   var chat_exports = {};
   __export(chat_exports, {
     default: () => chat_default
@@ -6724,7 +6780,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     };
   }
   var init_chat = __esm({
-    "../claddy-online/js/pages/chat.js"() {
+    "js/pages/chat.js"() {
       init_nav();
       init_api();
       init_ui();
@@ -6732,7 +6788,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // ../claddy-online/js/pages/code.js
+  // js/pages/code.js
   var code_exports = {};
   __export(code_exports, {
     default: () => code_default
@@ -6837,7 +6893,7 @@ ${safe}
   }
   var LANGS, EXT2, DO;
   var init_code = __esm({
-    "../claddy-online/js/pages/code.js"() {
+    "js/pages/code.js"() {
       init_api();
       init_ui();
       init_chatpanel();
@@ -6847,7 +6903,7 @@ ${safe}
     }
   });
 
-  // ../claddy-online/js/pages/documents.js
+  // js/pages/documents.js
   var documents_exports = {};
   __export(documents_exports, {
     default: () => documents_default
@@ -6940,7 +6996,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     };
   }
   var init_documents = __esm({
-    "../claddy-online/js/pages/documents.js"() {
+    "js/pages/documents.js"() {
       init_api();
       init_ui();
       init_env();
@@ -6949,7 +7005,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     }
   });
 
-  // ../claddy-online/js/pages/files.js
+  // js/pages/files.js
   var files_exports = {};
   __export(files_exports, {
     default: () => files_default
@@ -7007,13 +7063,13 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     }), "go")), list2) };
   }
   var init_files = __esm({
-    "../claddy-online/js/pages/files.js"() {
+    "js/pages/files.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // ../claddy-online/js/pages/history.js
+  // js/pages/history.js
   var history_exports = {};
   __export(history_exports, {
     default: () => history_default
@@ -7066,13 +7122,13 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     })), list2) };
   }
   var init_history = __esm({
-    "../claddy-online/js/pages/history.js"() {
+    "js/pages/history.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // ../claddy-online/js/pages/home.js
+  // js/pages/home.js
   var home_exports = {};
   __export(home_exports, {
     default: () => home_default
@@ -7124,7 +7180,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     };
   }
   var init_home = __esm({
-    "../claddy-online/js/pages/home.js"() {
+    "js/pages/home.js"() {
       init_api();
       init_ui();
       init_aitools();
@@ -7132,7 +7188,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     }
   });
 
-  // ../claddy-online/js/pages/images.js
+  // js/pages/images.js
   var images_exports = {};
   __export(images_exports, {
     default: () => images_default
@@ -7288,14 +7344,14 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
   }
   var SIZES;
   var init_images = __esm({
-    "../claddy-online/js/pages/images.js"() {
+    "js/pages/images.js"() {
       init_api();
       init_ui();
       SIZES = { "Square 1080 x 1080": [1080, 1080], "Wide banner 1600 x 900": [1600, 900], "Story 1080 x 1920": [1080, 1920], "Poster 1240 x 1754": [1240, 1754], "Cover 1500 x 500": [1500, 500] };
     }
   });
 
-  // ../claddy-online/js/deliver.js
+  // js/deliver.js
   async function deliver(proj) {
     let chk;
     try {
@@ -7349,7 +7405,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     ], { wide: true });
   }
   var init_deliver = __esm({
-    "../claddy-online/js/deliver.js"() {
+    "js/deliver.js"() {
       init_nav();
       init_api();
       init_ui();
@@ -7357,7 +7413,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     }
   });
 
-  // ../claddy-online/js/pages/live.js
+  // js/pages/live.js
   var live_exports = {};
   __export(live_exports, {
     default: () => live_default
@@ -7689,7 +7745,7 @@ ${problems.join("\n")}`);
   }
   var SIZES2;
   var init_live = __esm({
-    "../claddy-online/js/pages/live.js"() {
+    "js/pages/live.js"() {
       init_nav();
       init_api();
       init_app();
@@ -7703,7 +7759,7 @@ ${problems.join("\n")}`);
     }
   });
 
-  // ../claddy-online/js/pages/media.js
+  // js/pages/media.js
   var media_exports = {};
   __export(media_exports, {
     default: () => media_default
@@ -7921,7 +7977,7 @@ ${problems.join("\n")}`);
   }
   var clock;
   var init_media = __esm({
-    "../claddy-online/js/pages/media.js"() {
+    "js/pages/media.js"() {
       init_api();
       init_env();
       init_ui();
@@ -7929,7 +7985,7 @@ ${problems.join("\n")}`);
     }
   });
 
-  // ../claddy-online/js/pages/models.js
+  // js/pages/models.js
   var models_exports = {};
   __export(models_exports, {
     default: () => models_default
@@ -8001,7 +8057,7 @@ ${problems.join("\n")}`);
     } };
   }
   var init_models = __esm({
-    "../claddy-online/js/pages/models.js"() {
+    "js/pages/models.js"() {
       init_api();
       init_app();
       init_ui();
@@ -8011,7 +8067,7 @@ ${problems.join("\n")}`);
     }
   });
 
-  // ../claddy-online/js/pages/presentations.js
+  // js/pages/presentations.js
   var presentations_exports = {};
   __export(presentations_exports, {
     default: () => presentations_default
@@ -8179,7 +8235,7 @@ Return the whole presentation with this change: ${t}` : t));
   }
   var THEMES2, LAYOUTS, blank, pts;
   var init_presentations = __esm({
-    "../claddy-online/js/pages/presentations.js"() {
+    "js/pages/presentations.js"() {
       init_api();
       init_ui();
       init_library();
@@ -8190,7 +8246,7 @@ Return the whole presentation with this change: ${t}` : t));
     }
   });
 
-  // ../claddy-online/js/pages/pro.js
+  // js/pages/pro.js
   var pro_exports = {};
   __export(pro_exports, {
     default: () => pro_default
@@ -8210,13 +8266,13 @@ Return the whole presentation with this change: ${t}` : t));
     ) };
   }
   var init_pro = __esm({
-    "../claddy-online/js/pages/pro.js"() {
+    "js/pages/pro.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // ../claddy-online/js/pages/projects.js
+  // js/pages/projects.js
   var projects_exports = {};
   __export(projects_exports, {
     default: () => projects_default
@@ -8265,14 +8321,14 @@ Return the whole presentation with this change: ${t}` : t));
     return { title: "Projects", el: h("div", { class: "wrap" }, h("div", { class: "row" }, h("p", { class: "soft grow" }, "Everything is saved as you work, so you can close the browser and come back."), btn("New project", "plus", create, "go")), grid) };
   }
   var init_projects = __esm({
-    "../claddy-online/js/pages/projects.js"() {
+    "js/pages/projects.js"() {
       init_api();
       init_ui();
       init_deliver();
     }
   });
 
-  // ../claddy-online/js/pages/prompts.js
+  // js/pages/prompts.js
   var prompts_exports = {};
   __export(prompts_exports, {
     default: () => prompts_default
@@ -8329,14 +8385,14 @@ Return the whole presentation with this change: ${t}` : t));
   }
   var STARTERS;
   var init_prompts2 = __esm({
-    "../claddy-online/js/pages/prompts.js"() {
+    "js/pages/prompts.js"() {
       init_api();
       init_ui();
       STARTERS = [["Polite follow-up email", "Write a short, polite follow-up email to [name] about [topic]. I last heard from them on [date]. Keep it friendly and end with one clear question."], ["Explain simply", "Explain [topic] in plain language, using one everyday example. Then list the three things people most often get wrong about it."], ["Social media post", "Write three versions of a social media post announcing [news]. Audience: [who]. Tone: warm and confident. Under 60 words each."], ["Compare options", "Compare [option A] and [option B] for someone who cares most about [priority]. Use a table, then give your recommendation and what would change it."], ["Meeting notes to actions", "Turn these meeting notes into a list of decisions and a list of actions with an owner and due date for each. Notes: [paste notes]"]];
     }
   });
 
-  // ../claddy-online/js/pages/search.js
+  // js/pages/search.js
   var search_exports = {};
   __export(search_exports, {
     default: () => search_default
@@ -8382,14 +8438,14 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     } }, q, h("button", { class: "btn go" }, icon("search"), "Search")), store.me.embedded && h("div", { class: "notice" }, icon("info"), "Searching is blocked inside this preview page. It works once Claddy AI is on your own web address."), h("p", { class: "soft small" }, "Searches Wikipedia, which is free and needs no account."), needsAI(), ans, out), ready: () => q.focus(), destroy: () => ctl?.abort() };
   }
   var init_search = __esm({
-    "../claddy-online/js/pages/search.js"() {
+    "js/pages/search.js"() {
       init_api();
       init_ui();
       init_chatpanel();
     }
   });
 
-  // ../claddy-online/js/pages/settings.js
+  // js/pages/settings.js
   var settings_exports = {};
   __export(settings_exports, {
     default: () => settings_default
@@ -8412,7 +8468,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 4"),
+      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 5"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -8448,7 +8504,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     ) };
   }
   var init_settings = __esm({
-    "../claddy-online/js/pages/settings.js"() {
+    "js/pages/settings.js"() {
       init_api();
       init_app();
       init_ui();
@@ -8458,7 +8514,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     }
   });
 
-  // ../claddy-online/js/pages/spreadsheets.js
+  // js/pages/spreadsheets.js
   var spreadsheets_exports = {};
   __export(spreadsheets_exports, {
     default: () => spreadsheets_default
@@ -8773,7 +8829,7 @@ Request: ${t}` : t));
   }
   var str, trim;
   var init_spreadsheets = __esm({
-    "../claddy-online/js/pages/spreadsheets.js"() {
+    "js/pages/spreadsheets.js"() {
       init_api();
       init_ui();
       init_formula();
@@ -8792,7 +8848,7 @@ Request: ${t}` : t));
     }
   });
 
-  // ../claddy-online/js/pages/tools.js
+  // js/pages/tools.js
   var tools_exports = {};
   __export(tools_exports, {
     default: () => tools_default
@@ -8878,7 +8934,7 @@ Request: ${t}` : t));
   }
   var EX2, names;
   var init_tools = __esm({
-    "../claddy-online/js/pages/tools.js"() {
+    "js/pages/tools.js"() {
       init_api();
       init_ui();
       init_chatpanel();
@@ -8887,7 +8943,7 @@ Request: ${t}` : t));
     }
   });
 
-  // ../claddy-online/js/pages/writing.js
+  // js/pages/writing.js
   var writing_exports = {};
   __export(writing_exports, {
     default: () => writing_default
@@ -8952,7 +9008,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
   }
   var DO2;
   var init_writing = __esm({
-    "../claddy-online/js/pages/writing.js"() {
+    "js/pages/writing.js"() {
       init_api();
       init_ui();
       init_markdown();
@@ -8960,10 +9016,10 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
     }
   });
 
-  // import("./pages/**/*.js") in ../claddy-online/js/app.js
+  // import("./pages/**/*.js") in js/app.js
   var globImport_pages_js;
   var init_ = __esm({
-    'import("./pages/**/*.js") in ../claddy-online/js/app.js'() {
+    'import("./pages/**/*.js") in js/app.js'() {
       globImport_pages_js = __glob({
         "./pages/account.js": () => Promise.resolve().then(() => (init_account(), account_exports)),
         "./pages/agents.js": () => Promise.resolve().then(() => (init_agents(), agents_exports)),
@@ -8993,7 +9049,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
     }
   });
 
-  // ../claddy-online/js/app.js
+  // js/app.js
   function navLink([r, label, ic, group]) {
     const a = h("a", { href: "#/" + r, "data-r": r }, icon(ic), label);
     if (r === "chat") a.addEventListener("click", (e) => {
@@ -9183,7 +9239,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
   }
   var P, ROUTES, NAV, MORE, app, els, page, seq, fullscreen;
   var init_app = __esm({
-    "../claddy-online/js/app.js"() {
+    "js/app.js"() {
       init_nav();
       init_api();
       init_ui();
