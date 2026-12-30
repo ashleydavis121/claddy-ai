@@ -188,6 +188,8 @@ progress { width: 100%; height: 8px; appearance: none; border: 0; border-radius:
 /* ---------- images, media, agents, plans ---------- */
 .made { display: grid; gap: 10px; margin: 12px 0 4px; } .madecard { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--raise); } .madecard .grow { min-width: 120px; overflow-wrap: anywhere; } .madecard img { width: 100%; max-width: 340px; border-radius: 10px; }
 .steps.plan strong { display: block; margin-bottom: 8px; } .steps.plan li.now { font-weight: 600; }
+.picopts { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } @media (min-width: 1000px) { .result:has(> .picdone + .picdone) { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; } .result:has(> .picdone + .picdone) > :not(.picdone) { grid-column: 1 / -1; } } .picdone .bigpic { max-width: 100%; }
+.picdone { padding-bottom: 14px; border-bottom: 1px solid var(--line); } .result > .two figure img { width: 100%; height: auto; display: block; aspect-ratio: auto; }
 .printer { position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; border: 0; opacity: 0; }
 .pics { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); } .pics:empty { display: none; } .pics > .empty { grid-column: 1 / -1; } figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); } figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; } figcaption { padding: 4px 4px 4px 12px; } .studiogrid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } .cvwrap { display: grid; place-items: center; position: sticky; top: 0; } .studio { max-width: 100%; max-height: 66vh; border-radius: 10px; box-shadow: 0 8px 34px #0006; } .wave { width: 100%; height: 130px; background: var(--field); border: 1px solid var(--line); border-radius: 12px; } .clock { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; } audio { height: 42px; max-width: 100%; } .li video { height: 74px; border-radius: 8px; } .li audio { width: 270px; }
 .agsteps { margin: 0; padding-left: 24px; color: var(--soft); } .agsteps .doing { color: var(--goldtext); font-weight: 600; } .agsteps .done { color: var(--green); } .mcard.cur, .plan.gold { border: 2px solid var(--gold); } .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .ticks li { display: flex; gap: 10px; } .ticks .i { color: var(--green); } .price { font-size: 26px; font-weight: 700; } .prohead { display: flex; align-items: center; gap: 18px; } .prohead > .i { width: 60px; height: 60px; color: var(--gold); fill: var(--gold); flex: none; } .prohead h2 { font-size: 30px; } .gate { height: 100%; overflow: auto; display: grid; place-items: center; padding: 20px; } .gate .panel { width: min(440px, 100%); } .gate img { justify-self: center; } .gate h1 { text-align: center; }
@@ -2901,6 +2903,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
           why = "";
           f16 = !!a.features?.has("shader-f16");
           buffer = a.limits?.maxBufferSize || 0;
+          chip = [a.info?.vendor, a.info?.architecture, a.info?.description].filter(Boolean).join(" ");
           return;
         }
       } catch {
@@ -3051,7 +3054,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       }
     };
   }
-  async function onDevice({ model, system, messages, examples = [], maxTokens, signal, onText, onStatus }) {
+  async function onDevice({ model: model2, system, messages, examples = [], maxTokens, signal, onText, onStatus }) {
     const before = line;
     let release;
     line = new Promise((r) => {
@@ -3060,9 +3063,9 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     await before;
     try {
       if (signal?.aborted) throw new DOMException("Stopped", "AbortError");
-      const e = await start(model.id, (p) => onStatus(`${p.text}${p.share > 0 && p.share < 1 ? ` ${Math.round(p.share * 100)}%` : ""}`));
+      const e = await start(model2.id, (p) => onStatus(`${p.text}${p.share > 0 && p.share < 1 ? ` ${Math.round(p.share * 100)}%` : ""}`));
       onStatus("Thinking");
-      const win = DEVICE[model.id].window, room = Math.min(maxTokens, Math.floor(win * 0.55)), stop = () => e.interruptGenerate();
+      const win = DEVICE[model2.id].window, room = Math.min(maxTokens, Math.floor(win * 0.55)), stop = () => e.interruptGenerate();
       signal?.addEventListener("abort", stop);
       let out = "", end = "end";
       const push = noThoughts((t) => {
@@ -3096,8 +3099,8 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       release();
     }
   }
-  async function onServer({ model, system, messages, signal, onText }) {
-    const s = model.base ? model : server();
+  async function onServer({ model: model2, system, messages, signal, onText }) {
+    const s = model2.base ? model2 : server();
     let r;
     try {
       r = await fetch(s.base.replace(/\/+$/, "") + "/chat/completions", { method: "POST", signal, headers: { "Content-Type": "application/json", ...s.key && { Authorization: `Bearer ${s.key}` } }, body: JSON.stringify({ model: s.model, stream: true, messages: [{ role: "system", content: system }, ...fit(messages, 2e5)] }) });
@@ -3146,7 +3149,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     if (!d?.b64_json) throw new AppError(502, "Your picture server did not return a picture.");
     return new Blob([Uint8Array.from(atob(d.b64_json), (c) => c.charCodeAt(0))], { type: "image/png" });
   }
-  var DEVICE, gpu, f16, why, worker, buffer, gpuInfo, others, hasF16, onDeviceError, looking, aiCheck, installed, server, setServer, deviceProblem, hasAI, lib, engine, loaded, loading, report, line, fileId, text, specialist, specialists, roomFor, ask;
+  var DEVICE, gpu, f16, why, worker, buffer, chip, gpuInfo, others, hasF16, onDeviceError, looking, aiCheck, installed, server, setServer, deviceProblem, hasAI, lib, engine, loaded, loading, report, line, fileId, text, specialist, specialists, roomFor, ask;
   var init_ai = __esm({
     "js/online/ai.js"() {
       init_config();
@@ -3163,7 +3166,8 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       why = "";
       worker = null;
       buffer = 0;
-      gpuInfo = () => ({ gpu, f16, buffer });
+      chip = "";
+      gpuInfo = () => ({ gpu, f16, buffer, chip });
       others = { idle: () => null, stop() {
       } };
       hasF16 = () => f16;
@@ -3830,7 +3834,7 @@ ${css}
 
   // js/online/frontdesk.js
   function kindOf2(t, files = []) {
-    if (files.length && files.every(isPic)) return PHOTO.test(t) ? "photo" : "chat";
+    if (files.length && files.every(isPic)) return PHOTO.test(t) || BETTER.test(t) ? "photo" : "chat";
     const make = near(SHEET).test(t) ? "spreadsheet" : near(SLIDES).test(t) ? "slides" : "";
     if (files.length) return make && !/\b(read|summari|analy|explain)/i.test(t) ? make : near(DOCS).test(t) && /\b(from|based on|using|into)\b/i.test(t) ? "document" : "file";
     if (ASKING.test(t) && !/```/.test(t)) return "chat";
@@ -3858,7 +3862,7 @@ ${css}
     if (jobs.length > 1 && jobs.length > 6) jobs.length = 6;
     return jobs;
   }
-  var DO, near, SHEET, SLIDES, DOCS, WORDS, LANG, CODE, REWORK, FILEY, PHOTO, ASKING, isPic, START, besidePage, changesLast, LABEL;
+  var DO, near, SHEET, SLIDES, DOCS, WORDS, LANG, CODE, REWORK, FILEY, BETTER, PHOTO, ASKING, isPic, START, besidePage, changesLast, LABEL, wantsBetter;
   var init_frontdesk = __esm({
     "js/online/frontdesk.js"() {
       init_intent();
@@ -3872,6 +3876,7 @@ ${css}
       CODE = new RegExp(String.raw`\b(?:write|make|create|build|fix|debug|explain|improve|review|give|need|want|show|convert|generate|check|test)\b[^.?!\n]{0,60}?(?:\b(?:${LANG}|code|function|script|program|algorithm|css|html code|bug|unit tests?)(?![\w]))|\x60\x60\x60`, "i");
       REWORK = /\b(rewrite|reword|rephrase|proof ?read|shorten|translate|improve|polish|correct|fix|check)\b[^.?!\n]{0,40}?\b(text|this|email|e-mail|message|grammar|spelling|paragraph|sentence|wording|letter|post|into (?:french|spanish|german|italian|portuguese|polish|welsh|arabic|hindi|urdu|chinese|japanese|english))\b/i;
       FILEY = /\b(this|the|my|attached) (file|document|pdf|spreadsheet|sheet|report|csv|excel|attachment|word doc)\b|\b(summari[sz]e|analy[sz]e|read|total|average|key points|explain|what does|what is in|find)\b/i;
+      BETTER = /\b(improve|enhance|sharpen|sharper|clearer|crisper|better quality|higher quality|high(?:er)? resolution|hd|upscale|more detail\w*|less blurry|unblur|blurry|more colou?rful|colou?rs? pop|more vibrant)\b/i;
       PHOTO = /\b(black (?:and|&) white|gr[ae]yscale|outlines?|colou?ring|line ?art|bright(?:er|en)?|dark(?:er|en)?|lighter)\b/i;
       ASKING = /^\W*(?:how (?:do|does|can|would|should|to|much|many|long)|why|what (?:is|are|does|makes)|who|when|where|which|should i|is it|are there|do you|have you|tell me about|explain (?:what|how|why))\b/i;
       isPic = (f) => /^image\/(png|jpe?g|webp|gif|bmp)/.test(f.mime);
@@ -3879,6 +3884,7 @@ ${css}
       besidePage = (jobs) => jobs.every((j) => j.kind === "spreadsheet" && /spread ?sheet|excel/i.test(j.text) || j.kind === "slides" && /presentation|power ?point/i.test(j.text) || j.kind === "document" && /\b(word|document|letter|report|cv|contract|invoice)\b/i.test(j.text) && !/\b(section|page|site|website|header|footer|button)\b/i.test(j.text));
       changesLast = (t, kind) => t.length < 400 && !ASKING.test(t) && /\b(make|change|add|remove|delete|shorten|lengthen|rewrite|reword|update|fix|correct|translate|replace|put|include|swap|turn|rename)\b/i.test(t) && (/\b(it|that|this)\b/i.test(t) || { document: /\b(document|letter|report|cv|title|paragraph|heading|sentence|section|ending|beginning|sign[- ]?off)\b/i, spreadsheet: /\b(spread ?sheet|sheet|table|rows?|columns?|cells?|totals?|budget|list)\b/i, slides: /\b(slides?|presentation|title|points?)\b/i }[kind]?.test(t));
       LABEL = { website: "Build the website", picture: "Paint the picture", photo: "Change the picture", spreadsheet: "Make the spreadsheet", slides: "Make the slides", code: "Write the code", document: "Write the document", writing: "Do the writing", file: "Read the file", nofile: "Read the file", chat: "Answer your question" };
+      wantsBetter = (t) => (BETTER.test(t) || PHOTO.test(t)) && !ASKING.test(t) && (/\b(it|that|this|picture|image|photo|drawing)\b/i.test(t) || t.split(" ").length < 5) && !/\bof an?\b/i.test(t);
     }
   });
 
@@ -4363,7 +4369,11 @@ ${tell4}: ${wish}`, 3e3), data.slides[0]?.title || "Slides");
     delete i2.picture;
     put("meta", "installed", i2);
   }
-  var LIB, MODEL, GUESS, CODE2, worker2, busy, hasPainter, alone, getPainter, NO, notAllowed, subject, kindIn, LOOK, paint;
+  function promptFor(text2, kind = "colour", colours = "own") {
+    const s = subject(text2).replace(/[.\s]+$/, ""), parts = partsOf(text2), tint = kind !== "mono" && kind !== "outline" && COLOURS[colours]?.[1];
+    return `${s[0].toUpperCase()}${s.slice(1)}. ${(STYLES[kind] || STYLES.colour)[1]}.${tint ? ` Use ${tint}.` : ""}${parts.length > 1 ? ` The picture clearly shows ${parts.length > 2 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts.join(" and ")}.` : ""}`;
+  }
+  var LIB, MODEL, GUESS, CODE2, worker2, busy, hasPainter, alone, getPainter, NO, notAllowed, subject, kindIn, STYLES, COLOURS, styleIn, partsOf, paint;
   var init_painter = __esm({
     "js/online/painter.js"() {
       init_ai();
@@ -4419,16 +4429,168 @@ postMessage({ type: 'up' });
       notAllowed = (t) => NO.test(t);
       subject = (t) => t.replace(/^\W*(?:(?:hi|hello|hey)?\s*claddy[,!. ]*)?(?:(?:can|could|would) you\s+)?(?:please\s+)?(?:i(?:'d| would)? (?:want|need|like)\s+(?:you to\s+)?)?(?:(?:draw|paint|sketch|make|create|creat|generate|design|give|do)\s+(?:me\s+|us\s+)?)?/i, "").replace(/^(?:an?|the|some)?\s*(?:(?:really|very|nice|outstanding|colou?rful|simple|black (?:and|&) white|outlined?)\s+)*(?:picture|image|drawing|painting|sketch|photo|illustration|outline|colou?ring (?:sheet|page|picture|book page)|line ?art)s?\s*(?:of|with|showing|about|for)\s+/i, "").replace(/[,.]?\s*(?:please|thanks|thank you)[.! ]*$/i, "").trim() || t.trim();
       kindIn = (t) => /\b(colou?ring|outlines?|line ?art|to colou?r in)\b/i.test(t) ? "outline" : /\bblack (?:and|&|n) white\b|\bgr[ae]yscale\b/i.test(t) ? "mono" : "";
-      LOOK = {
-        colour: (s) => `A beautiful, bright, colourful picture of ${s}. Vivid colours, highly detailed, sharp, professional illustration.`,
-        outline: (s) => `A simple black and white colouring book page of ${s}. Clean thick black outlines on a plain white background, no shading, no grey, no colour, large shapes, line art.`,
-        mono: (s) => `A dramatic black and white photograph of ${s}. Rich contrast, highly detailed, sharp.`,
-        photo: (s) => `A professional photograph of ${s}. Natural light, sharp focus, highly detailed.`,
-        watercolour: (s) => `A soft watercolour painting of ${s}. Delicate brush strokes, gentle colours, paper texture.`,
-        cartoon: (s) => `A cheerful cartoon illustration of ${s}. Bold outlines, bright flat colours, friendly and cute.`,
-        sketch: (s) => `A detailed pencil sketch of ${s}. Fine pencil lines on white paper.`
+      STYLES = {
+        colour: ["Colourful picture", "A beautiful, polished digital illustration with rich, vibrant colours, clear shapes, detailed background and glowing light"],
+        cartoon: ["Cartoon", "A polished cartoon illustration with clean bold outlines, bright rich colours, soft shading and a detailed background"],
+        three: ["3D animated character", "A 3D animated film character render, smooth rounded shapes, big expressive eyes, soft studio lighting, realistic shadows, vivid colours"],
+        kids: ["Children's character", "A cute, friendly children's book character illustration, rounded shapes, cheerful bright colours, simple warm background"],
+        fantasy: ["Fantasy art", "Epic fantasy artwork, magical glowing light, dramatic sky, rich colours, highly detailed painting"],
+        digital: ["Digital illustration", "A professional digital illustration, clean composition, crisp edges, balanced rich colours, fine detail"],
+        photo: ["Photo", "A professional photograph, natural light, sharp focus, realistic colours and textures"],
+        landscape: ["Landscape or building", "A breathtaking wide landscape view, beautiful light, deep background, rich natural colours, highly detailed"],
+        food: ["Food and snacks", "A mouth-watering food picture, fresh and glossy, warm soft light, rich colours, neat plate, clean background"],
+        product: ["Product picture", "A professional product picture, one item in the middle, soft studio light, gentle shadow, plain clean background"],
+        merch: ["Clothing and merchandise", "A professional clothing product picture, the item laid flat and seen from the front, a detailed colourful printed design in the middle, plain light background"],
+        poster: ["Marketing graphic", "A bold, eye-catching advertising picture, strong simple composition, bright rich colours, clear empty space at the top, no writing"],
+        watercolour: ["Watercolour", "A soft watercolour painting, delicate brush strokes, gentle blended colours, paper texture"],
+        sketch: ["Pencil sketch", "A detailed pencil sketch, fine pencil lines and shading on white paper"],
+        mono: ["Black and white", "A dramatic black and white picture, rich contrast, deep shadows, highly detailed"],
+        outline: ["Colouring sheet (outlines)", "A simple black and white colouring book page, clean thick black outlines on a plain white background, no shading, no grey, no colour, large shapes"]
       };
-      paint = (text2, kind, on2, signal) => alone(() => job({ type: "paint", prompt: (LOOK[kind] || LOOK.colour)(subject(text2)) }, on2, signal));
+      COLOURS = { own: ["As I describe", ""], bright: ["Bright and vibrant", "bright, vibrant rainbow colours"], purple: ["Purple and gold", "rich purple and gold colours"], warm: ["Warm sunset", "warm orange, pink and gold sunset colours"], cool: ["Cool blues", "cool blue and turquoise colours"], pastel: ["Soft pastels", "soft pastel colours"], dark: ["Dark and glowing", "dark, moody colours with bright glowing light"], nature: ["Natural greens", "fresh natural green and earthy colours"] };
+      styleIn = (t) => kindIn(t) || (/\b(3-?d|three dimensional|pixar|disney|animated film)\b/i.test(t) ? "three" : /\b(hoodie|t-?shirts?|tee|clothing|merch\w*|cap|mug|tote bag|jumper)\b/i.test(t) ? "merch" : /\b(photo\w*|realistic|real life)\b/i.test(t) ? "photo" : /\b(water ?colou?r)\b/i.test(t) ? "watercolour" : /\b(pencil|sketch)\b/i.test(t) ? "sketch" : /\b(cartoon|comic)\b/i.test(t) ? "cartoon" : /\b(poster|advert\w*|marketing|flyer|banner)\b/i.test(t) ? "poster" : /\b(food|snack|cake|pizza|burger|meal|dessert|cupcakes?|ice cream)\b/i.test(t) ? "food" : /\b(cute|baby|children'?s?|kids)\b/i.test(t) ? "kids" : /\b(castle|dragon|fantasy|magic\w*|unicorn|wizard|fairy)\b/i.test(t) ? "fantasy" : /\b(landscape|mountains?|beach|sunset|city|building|forest|waterfalls?)\b/i.test(t) ? "landscape" : "");
+      partsOf = (t) => subject(t).split(/\s*(?:,|;|\.|\band\b|\bwith\b|\b(?:flying |standing |sitting )?(?:over|above|beside|next to|in front of|behind|under|surrounded by|holding|wearing)\b)\s*/i).map((x2) => x2.replace(/^(?:an?|the|some|its|his|her)\s+/i, "").trim()).filter((x2) => x2.length > 2 && x2.split(" ").length < 9).slice(0, 8);
+      paint = (text2, { kind, colours } = {}, on2, signal) => alone(() => job({ type: "paint", prompt: promptFor(text2, kind, colours) }, on2, signal));
+    }
+  });
+
+  // js/online/enhancer.js
+  function trueSize(c) {
+    const big = Math.max(c.width, c.height), one2 = pixels(c).data;
+    for (const n of [256, 320, 384, 448, 512, 640]) {
+      if (n >= big * 0.9) break;
+      const k = n / big, s = draw(draw(c, c.width * k, c.height * k), c.width, c.height), two = pixels(s).data;
+      let d = 0, m = 0;
+      for (let i2 = 0; i2 < one2.length; i2 += 28) {
+        const j = i2 - i2 % 4;
+        d += Math.abs(one2[j] - two[j]) + Math.abs(one2[j + 1] - two[j + 1]) + Math.abs(one2[j + 2] - two[j + 2]);
+        m += 3;
+      }
+      if (d / m < 0.75) return n;
+    }
+    return big;
+  }
+  async function rebuild(small, on2, signal) {
+    const bytes3 = await getModel(), p = pixels(small), url = URL.createObjectURL(new Blob([CODE3], { type: "text/javascript" })), w = new Worker(url, { type: "module" });
+    try {
+      return await new Promise((ok2, no) => {
+        signal?.addEventListener("abort", () => no(new DOMException("Stopped", "AbortError")), { once: true });
+        if (signal?.aborted) return no(new DOMException("Stopped", "AbortError"));
+        const t = setTimeout(() => no(new Error("The sharpener took too long.")), 3e5);
+        w.onerror = () => {
+          clearTimeout(t);
+          no(new Error("The sharpener could not start."));
+        };
+        w.onmessage = ({ data: d }) => {
+          if (d.share) return on2({ text: "Rebuilding the detail", share: d.share });
+          clearTimeout(t);
+          if (d.error) {
+            console.error("[sharpener]", d.error);
+            return no(new Error(/fetch|import|network/i.test(d.error) ? "The sharpener could not be reached. Check your internet connection." : "The sharpener could not finish on this device."));
+          }
+          const c = canvas(d.w, d.h);
+          c.getContext("2d").putImageData(new ImageData(d.done, d.w, d.h), 0, 0);
+          ok2(c);
+        };
+        w.postMessage({ model: bytes3, w: p.width, h: p.height, px: p.data });
+      });
+    } finally {
+      w.terminate();
+      URL.revokeObjectURL(url);
+    }
+  }
+  function pop(c, much = 1) {
+    const x2 = c.getContext("2d", { willReadFrequently: true }), p = x2.getImageData(0, 0, c.width, c.height), d = p.data;
+    for (let i2 = 0; i2 < d.length; i2 += 4) {
+      let r = d[i2], g = d[i2 + 1], b = d[i2 + 2];
+      const hi = Math.max(r, g, b), lo = Math.min(r, g, b), sat = hi ? (hi - lo) / hi : 0, l = 0.3 * r + 0.59 * g + 0.11 * b, v = 1 + 0.28 * much * (1 - sat) * Math.min(1, sat * 4), n = l / 255, s = 255 * (n + 0.16 * much * n * (1 - n) * (2 * n - 1)) - l;
+      d[i2] = l + (r - l) * v + s;
+      d[i2 + 1] = l + (g - l) * v + s;
+      d[i2 + 2] = l + (b - l) * v + s;
+    }
+    x2.putImageData(p, 0, 0);
+    return c;
+  }
+  function shape(c, [, w, h2]) {
+    const k = Math.max(w / c.width, h2 / c.height), out = canvas(w, h2), x2 = out.getContext("2d");
+    x2.imageSmoothingQuality = "high";
+    x2.drawImage(c, (w - c.width * k) / 2, (h2 - c.height * k) / 2, c.width * k, c.height * k);
+    return out;
+  }
+  async function finishPicture(blob, { kind = "", size = "square", lively = true }, on2, signal) {
+    const b = await createImageBitmap(blob);
+    let c, rebuilt = true, why2 = "";
+    try {
+      c = await rebuild(draw(b, b.width, b.height), on2, signal);
+    } catch (e) {
+      if (e.name === "AbortError") throw e;
+      rebuilt = false;
+      why2 = e.message;
+      c = draw(b, b.width, b.height);
+    }
+    c = shape(c, SHAPES[size] || SHAPES.square);
+    if (kind === "mono" || kind === "outline") {
+      const x2 = c.getContext("2d", { willReadFrequently: true }), p = x2.getImageData(0, 0, c.width, c.height), d = p.data;
+      for (let i2 = 0; i2 < d.length; i2 += 4) {
+        const g = 0.3 * d[i2] + 0.59 * d[i2 + 1] + 0.11 * d[i2 + 2];
+        d[i2] = d[i2 + 1] = d[i2 + 2] = kind === "mono" ? g : 255 * Math.min(1, Math.max(0, (g - 105) / 60));
+      }
+      x2.putImageData(p, 0, 0);
+    } else if (lively && kind !== "sketch") pop(c);
+    return { blob: await toPng(c), rebuilt, why: why2 };
+  }
+  async function improve(blob, on2, signal) {
+    const b = await createImageBitmap(blob, { imageOrientation: "from-image" }), k0 = Math.min(1, 2048 / Math.max(b.width, b.height)), full = draw(b, b.width * k0, b.height * k0), big = Math.max(full.width, full.height), real = trueSize(full);
+    if (real > 720) {
+      const c2 = pop(full);
+      return { blob: await toPng(c2), rebuilt: false, from: real, to: big };
+    }
+    const k = real / big, c = await rebuild(draw(full, full.width * k, full.height * k), on2, signal), goal = Math.min(real * 4, Math.max(1536, big)) / Math.max(c.width, c.height);
+    return { blob: await toPng(pop(draw(c, c.width * goal, c.height * goal))), rebuilt: true, from: real, to: Math.round(Math.max(c.width, c.height) * goal) };
+  }
+  var ORT, PAD, TILE, CODE3, canvas, draw, pixels, toPng, model, getModel, SHAPES;
+  var init_enhancer = __esm({
+    "js/online/enhancer.js"() {
+      ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
+      PAD = 12;
+      TILE = 128;
+      CODE3 = `
+let ort, session, kind = ''; const DIST = '${ORT}';
+async function open(bytes, gpu) { ort ??= await import(DIST + 'ort.webgpu.min.mjs'); ort.env.wasm.wasmPaths = DIST; ort.env.wasm.numThreads = 1; kind = gpu ? 'webgpu' : 'wasm'; session = await ort.InferenceSession.create(bytes.slice(0), { executionProviders: [kind] }); }
+self.onmessage = async ({ data: d }) => { try {
+  let gpu = false; try { const a = await navigator.gpu?.requestAdapter(); gpu = !!a && !/swiftshader|llvmpipe/i.test((a.info?.architecture || '') + (a.info?.description || '')); } catch {}
+  if (!session) { try { await open(d.model, gpu); } catch (e) { if (!gpu) throw e; await open(d.model, false); } }
+  const { w, h, px } = d, out = new Uint8ClampedArray(w * h * 64), T = ${TILE}, P = ${PAD}, tiles = []; for (let y = 0; y < h; y += T) for (let x = 0; x < w; x += T) tiles.push([x, y]);
+  for (let n = 0; n < tiles.length; n++) {
+    const [x, y] = tiles[n], S = T + P * 2, a = new Float32Array(3 * S * S), at = (v, m) => Math.min(m - 1, Math.max(0, v));
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) { const s = (at(y - P + j, h) * w + at(x - P + i, w)) * 4, q = j * S + i; a[q] = px[s] / 255; a[q + S * S] = px[s + 1] / 255; a[q + 2 * S * S] = px[s + 2] / 255; }
+    let r, t0 = performance.now(); try { r = await (await session.run({ x: new ort.Tensor('float32', a, [1, 3, S, S]) })).y.getData(); if (!Number.isFinite(r[0])) throw new Error('bad numbers'); } catch (e) { if (kind !== 'webgpu') throw e; await open(d.model, false); n--; continue; }
+    const R = S * 4, tw = Math.min(T, w - x) * 4, th = Math.min(T, h - y) * 4; for (let j = 0; j < th; j++) for (let i = 0; i < tw; i++) { const q = (j + P * 4) * R + i + P * 4, o = ((y * 4 + j) * w * 4 + x * 4 + i) * 4; out[o] = r[q] * 255; out[o + 1] = r[q + R * R] * 255; out[o + 2] = r[q + 2 * R * R] * 255; out[o + 3] = 255; }
+    if (kind === 'webgpu' && n === 0 && performance.now() - t0 > 15000) await open(d.model, false);
+    postMessage({ share: (n + 1) / tiles.length });
+  }
+  postMessage({ done: out, w: w * 4, h: h * 4, kind }, [out.buffer]);
+} catch (e) { postMessage({ error: String((e && e.message) || e) }); } };
+`;
+      canvas = (w, h2) => Object.assign(document.createElement("canvas"), { width: Math.round(w), height: Math.round(h2) });
+      draw = (src, w, h2) => {
+        const c = canvas(w, h2), x2 = c.getContext("2d", { willReadFrequently: true });
+        x2.imageSmoothingQuality = "high";
+        x2.drawImage(src, 0, 0, c.width, c.height);
+        return c;
+      };
+      pixels = (c) => c.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, c.width, c.height);
+      toPng = (c) => new Promise((ok2, no) => c.toBlob((b) => b ? ok2(b) : no(new Error("The picture could not be saved.")), "image/png"));
+      model = null;
+      getModel = async () => {
+        if (model) return model;
+        const r = await fetch(new URL("picture-sharpener.onnx", location.href.split("#")[0]));
+        if (!r.ok) throw new Error("The file picture-sharpener.onnx is missing from the website.");
+        const b = await r.arrayBuffer();
+        if (b.byteLength < 1e6) throw new Error("The file picture-sharpener.onnx is damaged.");
+        return model = b;
+      };
+      SHAPES = { square: ["Square, 1024 x 1024", 1024, 1024], large: ["Large square, 1536 x 1536", 1536, 1536], wide: ["Wide, 1536 x 864 (trims the top and bottom)", 1536, 864], tall: ["Tall, 864 x 1536 (trims the sides)", 864, 1536] };
     }
   });
 
@@ -4472,7 +4634,7 @@ postMessage({ type: 'up' });
     }
   }
   async function toOutline(blob, detail = 3) {
-    const b = await open2(blob), k = 1100 / Math.max(b.width, b.height), w = Math.max(1, Math.round(b.width * k)), h2 = Math.max(1, Math.round(b.height * k)), c = canvas(w, h2), x2 = c.getContext("2d", { willReadFrequently: true });
+    const b = await open2(blob), k = 1100 / Math.max(b.width, b.height), w = Math.max(1, Math.round(b.width * k)), h2 = Math.max(1, Math.round(b.height * k)), c = canvas2(w, h2), x2 = c.getContext("2d", { willReadFrequently: true });
     x2.fillStyle = "#fff";
     x2.fillRect(0, 0, w, h2);
     x2.imageSmoothingQuality = "high";
@@ -4492,34 +4654,21 @@ postMessage({ type: 'up' });
       out.data[i2 * 4 + 3] = 255;
     }
     x2.putImageData(out, 0, 0);
-    const big = canvas(w * 2, h2 * 2), y = big.getContext("2d");
+    const big = canvas2(w * 2, h2 * 2), y = big.getContext("2d");
     y.imageSmoothingQuality = "high";
     y.drawImage(c, 0, 0, w * 2, h2 * 2);
     return png(big);
   }
   async function tone(blob, how) {
-    const b = await open2(blob), c = canvas(b.width, b.height), x2 = c.getContext("2d");
+    const b = await open2(blob), c = canvas2(b.width, b.height), x2 = c.getContext("2d");
     x2.filter = { mono: "grayscale(1)", bright: "brightness(1.3)", dark: "brightness(0.75)" }[how];
     x2.drawImage(b, 0, 0);
     return png(c);
   }
-  async function finish(blob, kind) {
-    const b = await open2(blob), n = kind === "outline" ? 1536 : 1024, k = n / Math.max(b.width, b.height), w = Math.round(b.width * k), h2 = Math.round(b.height * k), c = canvas(w, h2), x2 = c.getContext("2d", { willReadFrequently: true });
-    x2.imageSmoothingQuality = "high";
-    x2.drawImage(b, 0, 0, w, h2);
-    if (kind !== "outline" && kind !== "mono") return png(c);
-    const p = x2.getImageData(0, 0, w, h2), d = p.data;
-    for (let i2 = 0; i2 < d.length; i2 += 4) {
-      const g = 0.3 * d[i2] + 0.59 * d[i2 + 1] + 0.11 * d[i2 + 2];
-      d[i2] = d[i2 + 1] = d[i2 + 2] = kind === "mono" ? g : 255 * Math.min(1, Math.max(0, (g - 105) / 60));
-    }
-    x2.putImageData(p, 0, 0);
-    return png(c);
-  }
-  var canvas, png;
+  var canvas2, png;
   var init_outline = __esm({
     "js/online/outline.js"() {
-      canvas = (w, h2) => Object.assign(document.createElement("canvas"), { width: w, height: h2 });
+      canvas2 = (w, h2) => Object.assign(document.createElement("canvas"), { width: w, height: h2 });
       png = (c) => new Promise((ok2, no) => c.toBlob((b) => b ? ok2(b) : no(new Error("The picture could not be saved.")), "image/png"));
     }
   });
@@ -5671,7 +5820,7 @@ ${js}
       const k = Math.min(w / p.w, h2 / p.h), pw = p.w * k, ph = p.h * k;
       return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="Picture"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rIdP"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${Math.round((x2 + (w - pw) / 2) * IN)}" y="${Math.round((y + (h2 - ph) / 2) * IN)}"/><a:ext cx="${Math.round(pw * IN)}" cy="${Math.round(ph * IN)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
     };
-    const shape = (s) => {
+    const shape2 = (s) => {
       if (s.layout === "title") return box(2, "Title", 1, 2, 11.33, 1.7, s.title, { size: 48, bold: 1, color: th.title, align: "ctr", anchor: "b" }) + bar(3, 5.67, 3.9, 2) + box(4, "Subtitle", 1.5, 4.15, 10.33, 1.5, s.body, { size: 24, align: "ctr" });
       if (s.layout === "quote") return box(2, "Quote", 1.5, 1.6, 10.33, 3, s.title, { size: 36, italic: 1, color: th.title, align: "ctr", anchor: "ctr" }) + bar(3, 5.67, 4.85, 2) + box(4, "Source", 1.5, 5.1, 10.33, 0.8, s.body, { size: 20, align: "ctr" });
       const head2 = box(2, "Title", 0.75, 0.45, 11.83, 1, s.title, { size: 34, bold: 1, color: th.title, anchor: "b" }) + bar(3, 0.85, 1.55, 1.4);
@@ -5701,7 +5850,7 @@ ${js}
           { name: `ppt/notesSlides/_rels/notesSlide${n}.xml.rels`, data: rels([["rId1", "notesMaster", "../notesMasters/notesMaster1.xml"], ["rId2", "slide", `../slides/slide${n}.xml`]]) }
         );
       }
-      out.push({ name: `ppt/slides/slide${n}.xml`, data: `${X}<p:sld ${NS}><p:cSld><p:bg><p:bgPr>${fill2(th.bg)}<a:effectLst/></p:bgPr></p:bg>${tree(shape(s))}</p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>` }, { name: `ppt/slides/_rels/slide${n}.xml.rels`, data: rels(r) });
+      out.push({ name: `ppt/slides/slide${n}.xml`, data: `${X}<p:sld ${NS}><p:cSld><p:bg><p:bgPr>${fill2(th.bg)}<a:effectLst/></p:bgPr></p:bg>${tree(shape2(s))}</p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>` }, { name: `ppt/slides/_rels/slide${n}.xml.rels`, data: rels(r) });
     });
     const base = slides.length;
     return makeZip([
@@ -6151,7 +6300,7 @@ ${t}
     await saved();
     s.send("start", { conversationId: v.id, title: v.title });
     if (!server()) await recheck();
-    const model = pick(b.model), small = model.kind === "device", messages = await history2(v.id), question = msgs(v.id).findLast((m) => m.role === "user")?.content || "";
+    const model2 = pick(b.model), small = model2.kind === "device", messages = await history2(v.id), question = msgs(v.id).findLast((m) => m.role === "user")?.content || "";
     let out = "", sources = [], undo = null, parser = null, parser_step = null, look2 = null, fresh = false, system = (small ? SMALL_CHAT_PROMPT : CHAT_PROMPT)(profile().name === "Guest" ? "" : profile().name) + personal();
     const changed = [], problems = [];
     if (b.webSearch) sources = await withSearch(messages, question, s);
@@ -6161,8 +6310,13 @@ ${t}
     };
     const quick = small && !files.length && !b.webSearch && (p ? justChat(question) || !wantsWork(question) && (filesOf(p.id).length ? !question.includes("?") : !msgs(v.id).some((m) => m.role === "user" && wantsBuild(m.content))) : justChat(question) && saysThanks(question));
     const jobs = msgs(v.id).findLast((m) => m.role === "user")?.meta?.plain || quick || b.webSearch || !question ? [] : planJobs(question, files), made = jobs.length === 1 && !files.length ? lastMade(v.id, !!p) : null;
-    if (made && ["chat", "writing", made.kind].includes(jobs[0].kind) && changesLast(question, made.kind)) return changeMade(made, { v, model, question, s, signal });
-    if (jobs.length && (p ? !files.length && besidePage(jobs) : jobs.some((j) => j.kind !== "chat"))) return frontDesk(jobs, { b, v, model, question, files: files.length ? files : [], s, signal });
+    if (made && ["chat", "writing", made.kind].includes(jobs[0].kind) && changesLast(question, made.kind)) return changeMade(made, { v, model: model2, question, s, signal });
+    const pic = !p && !files.length && jobs.length === 1 && question.length < 200 && wantsBetter(question) ? msgs(v.id).filter((m) => m.role === "assistant").at(-1)?.meta.results?.findLast((x2) => x2.ok && ["picture", "photo"].includes(x2.kind) && T.uploads.has(x2.id)) : null;
+    if (pic) {
+      jobs[0].kind = "photo";
+      jobs[0].pic = pic.id;
+    }
+    if (jobs.length && (p ? !files.length && besidePage(jobs) : jobs.some((j) => j.kind !== "chat"))) return frontDesk(jobs, { b, v, model: model2, question, files: files.length ? files : [], s, signal });
     if (small && !p && v.notes) {
       system += `
 Your notes from earlier in this chat:
@@ -6245,12 +6399,12 @@ You are talking to ${name}.`;
       } else if (hint) messages.at(-1).content.unshift({ type: "text", text: hint });
     }
     let r = { stop: "end" }, error = null;
-    const rebuild = wantsBuild(question) && /\b(build|create|design|start|brand new|new (web)?site)\b/i.test(question), editable = p && small && !quick && !fresh && !files.length && !rebuild && (wantsLook(question) || wantsChange(question) || wantsPart(question)) && paths(p.id).find((x2) => x2 === "index.html" || /\.html?$/i.test(x2));
+    const rebuild2 = wantsBuild(question) && /\b(build|create|design|start|brand new|new (web)?site)\b/i.test(question), editable = p && small && !quick && !fresh && !files.length && !rebuild2 && (wantsLook(question) || wantsChange(question) || wantsPart(question)) && paths(p.id).find((x2) => x2 === "index.html" || /\.html?$/i.test(x2));
     if (editable) {
       const page2 = read2(p.id, editable).toString("utf8"), users = msgs(v.id).filter((m) => m.role === "user").map((m) => m.content), before = users.slice(-3, -1).join(" / ").slice(-300);
       const small1 = async (sys, text3, maxTokens = 2500) => {
         let got = "";
-        await ask({ model, system: sys, signal, maxTokens, messages: [{ role: "user", content: [{ type: "text", text: text3 }] }], onText: (t) => {
+        await ask({ model: model2, system: sys, signal, maxTokens, messages: [{ role: "user", content: [{ type: "text", text: text3 }] }], onText: (t) => {
           got += t;
         }, onStatus: (t) => s.send("status", { text: t }) });
         if (signal.aborted) throw new DOMException("Stopped", "AbortError");
@@ -6291,7 +6445,7 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
       }
     }
     if (!look2 && !error && !signal.aborted) try {
-      r = await ask({ model, system, messages, signal, examples: quick ? QUICK_EXAMPLES : !small ? [] : !p ? CHAT_EXAMPLES : [], maxTokens: quick ? justChat(question) ? 120 : 250 : p ? 4500 : 1500, onText: (t) => parser ? parser.push(t) : onText(t), onStatus: (t) => s.send("status", { text: t }) });
+      r = await ask({ model: model2, system, messages, signal, examples: quick ? QUICK_EXAMPLES : !small ? [] : !p ? CHAT_EXAMPLES : [], maxTokens: quick ? justChat(question) ? 120 : 250 : p ? 4500 : 1500, onText: (t) => parser ? parser.push(t) : onText(t), onStatus: (t) => s.send("status", { text: t }) });
     } catch (e) {
       error = e;
     }
@@ -6301,7 +6455,7 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
       s.send("status", { text: "Writing the code" });
       const again = parser.quiet(), asked = msgs(v.id).filter((m) => m.role === "user").slice(fresh ? -3 : -1).map((m) => m.content).join(". ");
       try {
-        r = await ask({ model, system: SMALL_BUILD_PROMPT, signal, maxTokens: 4500, messages: [{ role: "user", content: [{ type: "text", text: JUST_CODE(asked, fresh ? "" : projectText(p.id, true)) }] }], onText: (t) => again.push(t), onStatus: (t) => s.send("status", { text: t }) });
+        r = await ask({ model: model2, system: SMALL_BUILD_PROMPT, signal, maxTokens: 4500, messages: [{ role: "user", content: [{ type: "text", text: JUST_CODE(asked, fresh ? "" : projectText(p.id, true)) }] }], onText: (t) => again.push(t), onStatus: (t) => s.send("status", { text: t }) });
       } catch (e) {
         error = e;
       }
@@ -6314,7 +6468,7 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
       let said = "";
       const what = problems.join(" ") || (fresh ? "The new page is ready in Live Preview." : "The page was changed as they asked.");
       try {
-        await ask({ model, system: AFTER_PROMPT, signal, examples: AFTER_EXAMPLES, maxTokens: 120, messages: [{ role: "user", content: [{ type: "text", text: AFTER(question, fresh && changed.length ? `The new page is ready in Live Preview. ${problems.join(" ")}` : what) }] }], onText: (t) => {
+        await ask({ model: model2, system: AFTER_PROMPT, signal, examples: AFTER_EXAMPLES, maxTokens: 120, messages: [{ role: "user", content: [{ type: "text", text: AFTER(question, fresh && changed.length ? `The new page is ready in Live Preview. ${problems.join(" ")}` : what) }] }], onText: (t) => {
           said += t;
         }, onStatus: (t) => s.send("status", { text: t }) });
       } catch (e) {
@@ -6327,13 +6481,13 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
     const n = [signal.aborted ? "Stopped." : error || quick ? "" : note(r.stop), ...problems].filter(Boolean).join(" ");
     if (p && changed.length) version(p.id, question.slice(0, 100) || "AI change");
     if ((out.trim() || changed.length || n) && T.conversations.has(v.id)) {
-      const meta = { model: model.name, ...sources.length && { sources }, ...changed.length && { files: changed, undo: undo || void 0 }, ...n && { note: n } };
+      const meta = { model: model2.name, ...sources.length && { sources }, ...changed.length && { files: changed, undo: undo || void 0 }, ...n && { note: n } };
       addMsg(v.id, "assistant", out.trim(), [], meta);
       await saved();
-      s.send("saved", { note: n, sources, files: changed, undo: undo || void 0, model: model.name });
+      s.send("saved", { note: n, sources, files: changed, undo: undo || void 0, model: model2.name });
     }
     if (error) throw error;
-    if (!p && !quick) await remember(v.id, model, s, signal);
+    if (!p && !quick) await remember(v.id, model2, s, signal);
   }
   function lastMade(cid, now2) {
     const l = msgs(cid).filter((m) => m.role === "assistant").slice(now2 ? -1 : -3);
@@ -6343,18 +6497,18 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
     }
     return null;
   }
-  async function finishDesk(v, model, text2, results, note2, s) {
-    const meta = { model: model.name, results: results.map(({ kind, ok: ok2, title: t, id, problem, undo }) => ({ kind, ok: ok2, title: t, id, problem, undo })), ...note2 && { note: note2 } };
+  async function finishDesk(v, model2, text2, results, note2, s) {
+    const meta = { model: model2.name, results: results.map(({ kind, ok: ok2, title: t, id, problem, undo }) => ({ kind, ok: ok2, title: t, id, problem, undo })), ...note2 && { note: note2 } };
     addMsg(v.id, "assistant", text2, [], meta);
     await saved();
     s.send("saved", { ...meta, files: [] });
   }
-  async function changeMade(made, { v, model, question, s, signal }) {
+  async function changeMade(made, { v, model: model2, question, s, signal }) {
     const i2 = T.items.get(made.id), notes = /* @__PURE__ */ new Set();
     s.send("status", { text: "Making the change" });
     let data = null, stopped = false;
     try {
-      data = await changeItem(made.kind, { ...i2.data, text: made.kind === "document" ? htmlToMd(i2.data.html || "") : "" }, question, asker(model, s, signal, notes));
+      data = await changeItem(made.kind, { ...i2.data, text: made.kind === "document" ? htmlToMd(i2.data.html || "") : "" }, question, asker(model2, s, signal, notes));
     } catch (e) {
       if (e.name !== "AbortError") throw e;
       stopped = true;
@@ -6363,14 +6517,14 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
     const word = ITEM[made.kind];
     const text2 = stopped ? "" : data ? `Done! I changed your ${word} "${i2.title}". Have a look, and press Undo if you liked it better before.` : `Sorry, I could not make that change, so your ${word} is exactly as it was. Try asking for one small change.`;
     if (text2) s.send("text", { text: text2 });
-    await finishDesk(v, model, text2, data ? [{ ...made, undo: true }] : [], stopped ? "Stopped." : [...notes].join(" "), s);
+    await finishDesk(v, model2, text2, data ? [{ ...made, undo: true }] : [], stopped ? "Stopped." : [...notes].join(" "), s);
   }
-  async function frontDesk(jobs, { b, v, model, question, files, s, signal }) {
+  async function frontDesk(jobs, { b, v, model: model2, question, files, s, signal }) {
     let out = "";
     const notes = /* @__PURE__ */ new Set(), onText = (t) => {
       out += t;
       s.send("text", { text: t });
-    }, askFor = asker(model, s, signal, notes), users = msgs(v.id).filter((m) => m.role === "user").map((m) => m.content), background = [v.notes, users.slice(-3, -1).join(" / ").slice(-300)].filter(Boolean).join("\n");
+    }, askFor = asker(model2, s, signal, notes), users = msgs(v.id).filter((m) => m.role === "user").map((m) => m.content), background = [v.notes, users.slice(-3, -1).join(" / ").slice(-300)].filter(Boolean).join("\n");
     const readFiles = async () => {
       const got = [];
       let table = null, why2 = "";
@@ -6389,7 +6543,7 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
         j.fileText = `
 
 Use the customer's file "${f.name}":
-${f.text.slice(0, Math.max(1500, roomFor(model, 3500)))}`;
+${f.text.slice(0, Math.max(1500, roomFor(model2, 3500)))}`;
       }
     }
     const picture = async (blob, name) => {
@@ -6406,7 +6560,7 @@ ${f.text.slice(0, Math.max(1500, roomFor(model, 3500)))}`;
       chatSystem: system0(),
       ask: askFor,
       readFiles,
-      room: roomFor(model, 1200),
+      room: roomFor(model2, 1200),
       plan: (tasks) => s.send("plan", { tasks }),
       state: (i2, state) => s.send("task", { i: i2, state }),
       async save(kind, name, data) {
@@ -6417,14 +6571,19 @@ ${f.text.slice(0, Math.max(1500, roomFor(model, 3500)))}`;
       },
       async paint(text2) {
         if (notAllowed(text2)) return { problem: "I keep pictures friendly for everyone, so I cannot paint that." };
-        const kind = kindIn(text2) || "colour", name = `${safeFileName(subject(text2).slice(0, 40))}.png`;
+        const kind = styleIn(text2) || "colour", status = (g) => s.send("status", { text: `${g.text} ${Math.round(g.share * 100)}%` }), name = `${safeFileName(subject(text2).slice(0, 40))}.png`;
         if (CONFIG.imageServer && !embedded) return picture(await makePicture(text2, "1024x1024"), name);
         if (!hasPainter()) return { problem: "My picture brain is not on this computer yet. Open Image Maker to download it, then ask me again." };
-        return picture(await finish(await paint(text2, kind, (g) => s.send("status", { text: `${g.text} ${Math.round(g.share * 100)}%` }), signal), kind), name);
+        const f = await finishPicture(await paint(text2, { kind }, status, signal), { kind }, status, signal);
+        return { ...await picture(f.blob, name), warn: f.rebuilt ? "AI pictures can have odd shapes, so look closely before you use it." : `The picture is a little soft, because ${f.why[0].toLowerCase()}${f.why.slice(1)}` };
       },
       async photo(text2) {
-        const f = files.find((q) => /^image\//.test(q.mime)), d = blobs.get(T.uploads.get(f.id).blob), src = d instanceof Blob ? d : new Blob([d], { type: f.mime }), k = kindIn(text2) || (/\b(dark|darker|darken)\b/i.test(text2) ? "dark" : "bright");
+        const f = files.find((q) => /^image\//.test(q.mime)) || T.uploads.get(jobs[0].pic), d = blobs.get(T.uploads.get(f.id).blob), src = d instanceof Blob ? d : new Blob([d], { type: f.mime }), k = kindIn(text2) || (/\b(dark|darker|darken)\b/i.test(text2) ? "dark" : /\b(bright\w*|lighter)\b/i.test(text2) ? "bright" : "better");
         s.send("status", { text: "Changing the picture" });
+        if (k === "better") {
+          const g = await improve(src, (z) => s.send("status", { text: `${z.text} ${Math.round(z.share * 100)}%` }), signal);
+          return { ...await picture(g.blob, `${f.name.replace(/\.\w+$/, "").replace(/ improved$/, "")} improved.png`), warn: g.rebuilt ? "I rebuilt the edges and detail and lifted the colours. I cannot fix wrong shapes this way, so for those ask me to paint it again." : "That picture was already sharp, so I only lifted its colours a little." };
+        }
         return picture(k === "outline" ? await toOutline(src) : await tone(src, k), `${f.name.replace(/\.\w+$/, "")} ${{ outline: "colouring sheet", mono: "black and white", bright: "brighter", dark: "darker" }[k]}.png`);
       },
       async website(text2) {
@@ -6452,19 +6611,19 @@ ${f.text.slice(0, Math.max(1500, roomFor(model, 3500)))}`;
     };
     const results = await runJobs(jobs, x2);
     if (results.length) onText(`${out.trim() ? "\n\n" : ""}${report2(results, jobs.length)}`);
-    await finishDesk(v, model, out.trim(), results, [signal.aborted ? "Stopped." : "", ...notes].filter(Boolean).join(" "), s);
-    await remember(v.id, model, s, signal);
+    await finishDesk(v, model2, out.trim(), results, [signal.aborted ? "Stopped." : "", ...notes].filter(Boolean).join(" "), s);
+    await remember(v.id, model2, s, signal);
   }
-  async function remember(cid, model, s, signal) {
+  async function remember(cid, model2, s, signal) {
     const v = T.conversations.get(cid);
-    if (!v || model.kind !== "device" || signal.aborted) return;
+    if (!v || model2.kind !== "device" || signal.aborted) return;
     const rows = msgs(cid).filter((m) => m.content), from = v.noted ? rows.findIndex((m) => m.id === v.noted) + 1 : 0, old = rows.slice(from, -6);
     if (old.length < 8) return;
     s.send("status", { text: "Making a note so I remember" });
     const talk = old.map((m) => `${m.role === "user" ? "Person" : "Claddy"}: ${m.content.replace(/```[\s\S]*?(```|$)/g, "[code]").slice(0, 400)}`).join("\n").slice(-6e3);
     let got = "";
     try {
-      await ask({ model, system: NOTES_PROMPT, signal, maxTokens: 220, messages: [{ role: "user", content: [{ type: "text", text: `${v.notes ? `Your notes so far:
+      await ask({ model: model2, system: NOTES_PROMPT, signal, maxTokens: 220, messages: [{ role: "user", content: [{ type: "text", text: `${v.notes ? `Your notes so far:
 ${v.notes}
 
 ` : ""}The next part of the chat:
@@ -6484,15 +6643,15 @@ ${talk}` }] }], onText: (t) => {
   async function assist(b, s, signal) {
     if (!server()) await recheck();
     if (!Object.hasOwn(ASSIST, b.mode)) fail(400, "Unknown tool.");
-    const input = String(b.input || "").trim() || fail(400, "Add some text first."), model = pick(b.model);
-    const r = await ask({ model, system: ASSIST[b.mode] + (["writing", "document"].includes(b.mode) ? personal() : ""), messages: [{ role: "user", content: [...await attachments(b.attachments || []), { type: "text", text: input }] }], maxTokens: 3500, signal, onText: (t) => s.send("text", { text: t }), onStatus: (t) => s.send("status", { text: t }) });
+    const input = String(b.input || "").trim() || fail(400, "Add some text first."), model2 = pick(b.model);
+    const r = await ask({ model: model2, system: ASSIST[b.mode] + (["writing", "document"].includes(b.mode) ? personal() : ""), messages: [{ role: "user", content: [...await attachments(b.attachments || []), { type: "text", text: input }] }], maxTokens: 3500, signal, onText: (t) => s.send("text", { text: t }), onStatus: (t) => s.send("status", { text: t }) });
     s.send("done", { note: note(r.stop) });
   }
   async function runAgent(id, b, s, signal) {
     const it = own("items", id, "agent"), a = it.data, goal = String(b.input || "").trim() || fail(400, "Tell the agent what to do first."), list2 = (a.steps || []).filter(Boolean).slice(0, 10);
     if (!list2.length) list2.push("Complete the task.");
     if (!server()) await recheck();
-    const model = pick(a.model || b.model), v = newConv(`${it.title}: ${goal}`, model.id);
+    const model2 = pick(a.model || b.model), v = newConv(`${it.title}: ${goal}`, model2.id);
     addMsg(v.id, "user", goal);
     s.send("start", { conversationId: v.id });
     let out = "", sources = [];
@@ -6517,10 +6676,10 @@ ${out.slice(-9e3)}
 
 ` : ""}Current step (${i2 + 1} of ${list2.length}): ${st}`)];
         if (a.webSearch && !i2) sources = await withSearch(m, goal, s);
-        await ask({ model, system, messages: m, maxTokens: 1500, signal, onText: push, onStatus: (t) => s.send("status", { text: t }) });
+        await ask({ model: model2, system, messages: m, maxTokens: 1500, signal, onText: push, onStatus: (t) => s.send("status", { text: t }) });
       }
     } finally {
-      if (out.trim()) addMsg(v.id, "assistant", out.trim(), [], { model: model.name, agent: it.title, ...sources.length && { sources } });
+      if (out.trim()) addMsg(v.id, "assistant", out.trim(), [], { model: model2.name, agent: it.title, ...sources.length && { sources } });
       await saved();
     }
     s.send("done", {});
@@ -6610,6 +6769,7 @@ ${h2}
       init_frontdesk();
       init_coordinator();
       init_painter();
+      init_enhancer();
       init_outline();
       init_intent();
       init_common();
@@ -6651,7 +6811,7 @@ ${h2}
       previewPage = (pid, page2) => pageHtml(reader(pid), paths(pid), page2);
       urls = /* @__PURE__ */ new Map();
       fileOut = ({ blob, ...f }) => ({ ...f, url: /^(image\/(png|jpeg|gif|webp|avif)|audio|video)/.test(f.mime) ? fileUrl(f.id) : "" });
-      convOut = ({ id, title: t, projectId, model, created, updated }) => ({ id, title: t, projectId, model, created, updated });
+      convOut = ({ id, title: t, projectId, model: model2, created, updated }) => ({ id, title: t, projectId, model: model2, created, updated });
       itemOut = (i2, full) => ({ id: i2.id, kind: i2.kind, title: i2.title, created: i2.created, updated: i2.updated, ...full && { data: structuredClone(i2.data) } });
       msgs = (cid) => by("messages", "cid", cid).sort((a, b) => a.created - b.created);
       chatMd = (v) => `# ${v.title}
@@ -6689,12 +6849,12 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         put("conversations", cid, { ...T.conversations.get(cid), updated: t });
         return id;
       };
-      newConv = (text2, model, projectId = null) => {
+      newConv = (text2, model2, projectId = null) => {
         const id = uid(), t = now();
-        return put("conversations", id, { id, projectId, title: title(text2.length > 60 ? text2.slice(0, 57) + "..." : text2, "New chat"), model, created: t, updated: t });
+        return put("conversations", id, { id, projectId, title: title(text2.length > 60 ? text2.slice(0, 57) + "..." : text2, "New chat"), model: model2, created: t, updated: t });
       };
       steps = (m) => ({ role: "user", content: [{ type: "text", text: m }] });
-      asker = (model, s, signal, notes) => async (job3, sys, text2, max2 = 2e3, onText) => {
+      asker = (model2, s, signal, notes) => async (job3, sys, text2, max2 = 2e3, onText) => {
         let got = "";
         const send = (m) => ask({ model: m, system: sys, signal, maxTokens: max2, messages: [{ role: "user", content: [{ type: "text", text: text2 }] }], onText: (t) => {
           got += t;
@@ -6710,7 +6870,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
           notes.add(`My ${job3} specialist could not be reached, so I used my own brain.`);
           got = "";
         }
-        await send(model);
+        await send(model2);
         if (signal.aborted) throw new DOMException("Stopped", "AbortError");
         return got;
       };
@@ -6991,7 +7151,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     } catch {
     }
     const room = (n) => !free || free > n * GB, best = !gpu2 ? "" : memory && memory < 6 || !room(1.3) || info.buffer && info.buffer < GB / 4 ? "fast" : memory >= 16 && room(3) && info.buffer >= 2 * GB ? "expert" : "smart";
-    const words = [`Graphics chip: ${gpu2 ? "found" : "not available"}`, memory ? `memory: ${memory >= 8 ? "at least " : "about "}${memory} GB` : "memory: this browser does not say", cores && `processor: ${cores} threads`, free && `free space for downloads: about ${Math.round(free / GB)} GB`].filter(Boolean).join(", ");
+    const words = [`Graphics chip: ${gpu2 ? info.chip ? `found (${info.chip})` : "found" : "not available"}`, memory ? `memory: ${memory >= 8 ? "at least " : "about "}${memory} GB` : "memory: this browser does not say", cores && `processor: ${cores} threads`, free && `free space for downloads: about ${Math.round(free / GB)} GB`].filter(Boolean).join(", ");
     return { memory, cores, free, gpu: gpu2, best, words };
   }
   async function mustFit(size) {
@@ -7037,8 +7197,8 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       if (!job2) msg.textContent = `I looked at your computer, and the ${best === "smart" ? "Smart" : "Fast"} brain suits it. It is about ${SIZE[best]} GB, one time only, and free. Then Claddy can answer you.`;
     }).catch(() => {
     });
-    const off = onJob(draw);
-    function draw() {
+    const off = onJob(draw2);
+    function draw2() {
       if (!el.isConnected && !job2) return off();
       btn2.hidden = !!job2;
       bar.hidden = !job2;
@@ -7063,7 +7223,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       }
     };
     const el = h("div", { class: "brain" }, btn2, bar, msg);
-    if (job2) queueMicrotask(draw);
+    if (job2) queueMicrotask(draw2);
     return el;
   }
   var SIZE, job2, watchers, onJob, tell3, tick;
@@ -7578,7 +7738,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         input.focus();
       } }, t))));
     }
-    function draw(messages) {
+    function draw2(messages) {
       list2.replaceChildren(...messages.length ? messages.map((m, i2) => m.role === "user" ? userMsg(m.content, m.attachments) : botMsg(m.content, m.meta, i2 === messages.length - 1)) : [welcome()]);
       requestAnimationFrame(() => messages.length ? down(true) : list2.scrollTop = 0);
     }
@@ -7792,7 +7952,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       el,
       input,
       submit,
-      draw,
+      draw: draw2,
       conversationId: () => conv,
       busy: () => !!abort,
       down: () => {
@@ -7820,13 +7980,13 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
       },
       async clear() {
         if (!conv) {
-          draw([]);
+          draw2([]);
           return false;
         }
         if (abort) abort.abort();
         if (!await confirmBox("Clear this conversation?", "Every message in this chat will be removed. Your projects and files are not affected.", "Clear chat")) return false;
         await api("POST", `/conversations/${conv}/clear`);
-        draw([]);
+        draw2([]);
         return true;
       },
       async rename(current) {
@@ -8665,7 +8825,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     const gallery = h("div", { class: "pics" });
     async function loadPics() {
       const f = (await api("GET", "/files")).filter((x3) => /^image\/(png|jpeg|webp|gif)/.test(x3.mime));
-      gallery.replaceChildren(...f.length ? f.map((p) => h("figure", {}, h("a", { href: "#/analysis/" + p.id }, h("img", { src: p.url, alt: p.name, loading: "lazy" })), h("figcaption", { class: "row tight" }, h("span", { class: "grow trunc small", title: p.name }, p.name), iconBtn("Make a colouring sheet", "pencil", () => sheetFrom(p.url, p.name)), iconBtn("Edit in the studio", "edit", () => {
+      gallery.replaceChildren(...f.length ? f.map((p) => h("figure", {}, h("a", { href: "#/analysis/" + p.id }, h("img", { src: p.url, alt: p.name, loading: "lazy" })), h("figcaption", { class: "row tight" }, h("span", { class: "grow trunc small", title: p.name }, p.name), iconBtn("Improve this picture", "sparkle", () => better(p.id, p.url, p.name)), iconBtn("Make a colouring sheet", "pencil", () => sheetFrom(p.url, p.name)), iconBtn("Edit in the studio", "edit", () => {
         useImage(p.url);
         tabs.set("studio");
         view("studio");
@@ -8683,12 +8843,14 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     }
     const pending = store.pending;
     store.pending = null;
-    const byServer = store.me.services.image === "server", KINDS2 = [["colour", "Colourful picture"], ["outline", "Colouring sheet (outlines)"], ["mono", "Black and white"], ["photo", "Photo"], ["watercolour", "Watercolour"], ["cartoon", "Cartoon"], ["sketch", "Pencil sketch"]];
-    const prompt = h("textarea", { rows: 3, placeholder: "Describe one thing clearly, for example: a friendly purple dragon flying over a castle", "aria-label": "Describe the picture" }), kind = select(KINDS2, "colour"), result = h("div", { class: "result" }), bar = h("progress", { max: 1, value: 0 }), say = h("p", { class: "small", role: "status" }), work = h("div", { class: "stack tightg", hidden: true }, bar, say), note2 = h("p", { class: "small err", role: "alert", hidden: true }), holder = h("div", { class: "stack" });
-    let stop = null;
+    const byServer = store.me.services.image === "server", KINDS2 = Object.entries(STYLES).map(([k, v]) => [k, v[0]]);
+    const prompt = h("textarea", { rows: 3, placeholder: "Describe one thing clearly, for example: a friendly purple dragon flying over a castle", "aria-label": "Describe the picture" }), kind = select(KINDS2, "colour", () => {
+      chosen = true;
+    }), colours = select(Object.entries(COLOURS).map(([k, v]) => [k, v[0]]), "own"), picSize = select(Object.entries(SHAPES).map(([k, v]) => [k, v[0]]), "square"), count = select([["1", "1 picture"], ["2", "2, to compare"], ["4", "4, to pick the best"]], "1"), seen = h("p", { class: "soft small", role: "status" }), result = h("div", { class: "result" }), bar = h("progress", { max: 1, value: 0 }), say = h("p", { class: "small", role: "status" }), work = h("div", { class: "stack tightg", hidden: true }, bar, say), note2 = h("p", { class: "small err", role: "alert", hidden: true }), holder = h("div", { class: "stack" });
+    let stop = null, chosen = false, turnText = "";
     const on2 = ({ text: text2, share }) => {
       bar.value = share;
-      say.textContent = `${text2} ${Math.round(share * 100)}%${text2 === "Downloading" ? ". This happens once. Please keep this page open." : text2 === "Painting" ? ". This can take a few minutes." : ""}`;
+      say.textContent = `${turnText}${text2} ${Math.round(share * 100)}%${text2 === "Downloading" ? ". This happens once. Please keep this page open." : text2 === "Painting" ? ". This can take a few minutes." : ""}`;
     };
     const print3 = (src) => {
       const f = h("iframe", { class: "printer", title: "Print" });
@@ -8742,36 +8904,73 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
         toast("The picture brain is ready. What shall we paint?");
       }), "go small"))))
     ]);
+    const cleanName = (t) => subject(t).replace(/[^\p{L}\p{N} -]/gu, "").slice(0, 40).trim() || "Claddy picture";
+    function card(p, text2, words) {
+      const change = h("input", { placeholder: "What should be different? For example: bigger wings, and a snowy castle", "aria-label": "What should be different" }), form = h("form", { class: "askbox", hidden: true, onsubmit: (e) => {
+        e.preventDefault();
+        if (!change.value.trim()) return change.focus();
+        prompt.value = `${text2.replace(/[.\s]+$/, "")}, ${change.value.trim()}`;
+        make();
+      } }, change, h("button", { class: "btn go" }, icon("sparkle"), "Paint it"));
+      return h("div", { class: "stack tightg picdone" }, h("img", { class: "bigpic", src: p.url, alt: text2 }), words && h("p", { class: "soft small" }, words), h("div", { class: "row tight" }, btn("Download", "download", () => download(`/files/${p.id}/content`).catch(oops), "small"), btn("Print", "filetext", () => print3(p.url), "small"), btn("Improve", "sparkle", () => better(p.id, p.url, p.name), "small", { title: "Rebuild the edges and detail, and lift the colours" }), btn("Change something", "edit", () => {
+        form.hidden = !form.hidden;
+        change.focus();
+      }, "small"), btn("Colouring sheet", "pencil", () => sheetFrom(p.url, p.name), "small")), form);
+    }
     async function make() {
       const text2 = prompt.value.trim();
       if (!text2) return prompt.focus();
       if (notAllowed(text2)) return trouble(new Error("Claddy keeps pictures friendly for everyone, so he cannot paint that. Try something else."));
+      const k = kind.value, n = byServer ? 1 : +count.value;
+      result.replaceChildren();
+      let soft = "";
       await during(async (sig) => {
-        const k = kind.value;
-        result.replaceChildren();
-        let p;
-        if (byServer) p = await api("POST", "/images", { prompt: `${text2}. Style: ${KINDS2.find((x3) => x3[0] === k)[1]}.`, size: "1024x1024" });
-        else {
-          const done = await finish(await paint(text2, k, on2, sig), k), name = `${subject(text2).replace(/[^\p{L}\p{N} -]/gu, "").slice(0, 40).trim() || "Claddy picture"}${k === "outline" ? " colouring sheet" : ""}.png`;
-          p = await upload(new File([done], name, { type: "image/png" }), "ai");
+        for (let i2 = 0; i2 < n; i2++) {
+          turnText = n > 1 ? `Picture ${i2 + 1} of ${n}. ` : "";
+          let p;
+          if (byServer) p = await api("POST", "/images", { prompt: `${text2}. ${STYLES[k][1]}. ${COLOURS[colours.value][1]}`, size: "1024x1024" });
+          else {
+            const raw = await paint(text2, { kind: k, colours: colours.value }, on2, sig), done = await finishPicture(raw, { kind: k, size: picSize.value }, on2, sig);
+            if (!done.rebuilt) soft = done.why;
+            p = await upload(new File([done.blob], `${cleanName(text2)}${k === "outline" ? " colouring sheet" : ""}.png`, { type: "image/png" }), "ai");
+          }
+          result.append(card(p, text2, soft && `This one is softer than it should be. ${soft}`));
+          await loadPics();
         }
-        result.replaceChildren(h("img", { class: "bigpic", src: p.url, alt: text2 }), h("div", { class: "row tight" }, btn("Download", "download", () => download(`/files/${p.id}/content`).catch(oops), "small"), btn("Print", "filetext", () => print3(p.url), "small"), k !== "outline" && btn("Make a colouring sheet", "pencil", () => sheetFrom(p.url, p.name), "small"), btn("Paint another", "retry", make, "small")));
+      });
+      turnText = "";
+      if (result.children.length) {
+        const parts = partsOf(text2);
+        result.append(h("div", { class: "row tight" }, btn("Paint it again", "retry", make, "go small")), h("p", { class: "soft small" }, `${parts.length > 1 ? `Check it shows everything you asked for: ${parts.join(", ")}. ` : ""}Every painting comes out different, so paint it again if something is missing or a shape looks wrong.`));
+      }
+    }
+    async function better(id, url, name) {
+      if (stop) return toast("Please wait for this picture to finish first.", "info");
+      if (canAi) {
+        tabs.set("ai");
+        view("ai");
+      }
+      result.replaceChildren();
+      ai.scrollIntoView({ block: "start", behavior: "smooth" });
+      await during(async (sig) => {
+        const r = await improve(await (await fetch(url)).blob(), on2, sig), p = await upload(new File([r.blob], `${name.replace(/\.\w+$/, "").replace(/ improved$/, "")} improved.png`, { type: "image/png" }), "ai");
+        result.replaceChildren(h("div", { class: "two" }, h("figure", {}, h("img", { src: url, alt: "Before" }), h("figcaption", {}, "Before")), h("figure", {}, h("img", { src: p.url, alt: "After" }), h("figcaption", {}, "After"))), card(p, prompt.value.trim() || name.replace(/\.\w+$/, ""), r.rebuilt ? `The picture really held ${r.from} dots across. Its edges and detail have been rebuilt to ${r.to}, and the colours lifted. This cannot fix wrong shapes, so for those, paint it again.` : "This picture was already sharp, so only its colours were lifted a little."));
         await loadPics();
       });
     }
-    prompt.addEventListener("change", () => {
-      const k = kindIn(prompt.value);
+    const notice = () => {
+      const t = prompt.value.trim(), k = !chosen && styleIn(t), parts = partsOf(t);
       if (k) kind.value = k;
-    });
+      seen.textContent = parts.length > 1 ? `I can see you want: ${parts.join(", ")}.` : "";
+    };
+    prompt.addEventListener("input", notice);
     prompt.addEventListener("keydown", (e) => {
       if (e.key === "Enter" && !e.shiftKey) {
         e.preventDefault();
-        const k = kindIn(prompt.value);
-        if (k) kind.value = k;
         if (byServer || hasPainter()) make();
       }
     });
-    const ai = h("section", { class: "panel stack" }, prompt, field("Kind of picture", kind), holder, work, note2, result, h("p", { class: "soft small" }, "Keep it friendly and legal: nothing harmful, nothing sexual, and no real people in a bad light. ", !byServer && [h("a", { href: "https://github.com/deepseek-ai/Janus/blob/main/LICENSE-MODEL", target: "_blank", rel: "noopener" }, "Rules for using this picture brain"), ". "], "AI pictures can have mistakes, so look closely before you use one."));
+    const ai = h("section", { class: "panel stack" }, prompt, seen, h("div", { class: "picopts" }, field("Style", kind), field("Colours", colours), field("Size", picSize), field("How many", count)), holder, work, note2, result, h("p", { class: "soft small" }, "Keep it friendly and legal: nothing harmful, nothing sexual, and no real people in a bad light. ", !byServer && [h("a", { href: "https://github.com/deepseek-ai/Janus/blob/main/LICENSE-MODEL", target: "_blank", rel: "noopener" }, "Rules for using this picture brain"), ". "], "AI pictures can have mistakes, so look closely before you use one."));
     show2();
     let sheetSrc = null, sheetName = "Picture", sheetBlob = null, turn = 0;
     const sheetPic = h("img", { class: "bigpic", alt: "Colouring sheet", hidden: true }), sheetSay = h("p", { class: "soft", role: "status" }, "Choose a photo or picture, and it becomes black outlines on white paper, ready to print and colour in."), detail = h("input", { type: "range", min: 1, max: 5, value: 3, onchange: () => drawSheet() });
@@ -8812,7 +9011,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     const cv = h("canvas", { class: "studio", "aria-label": "Design preview" }), x2 = cv.getContext("2d");
     let img = null;
     const s = { size: "Square 1080 x 1080", a: "#5b1ce0", b: "#ff4fd8", angle: 45, head: "Your headline", sub: "Add a second line here", colour: "#ffffff", scale: 9, y: 50, align: "center", bright: 100, contrast: 100, sat: 100, hue: 0, blur: 0, shade: 25 };
-    function draw() {
+    function draw2() {
       const [w, H] = img && s.size === "Same as picture" ? [img.width, img.height] : SIZES[s.size];
       if (cv.width !== w) cv.width = w;
       if (cv.height !== H) cv.height = H;
@@ -8868,7 +9067,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     }
     const size = select(Object.keys(SIZES), s.size, (v) => {
       s.size = v;
-      draw();
+      draw2();
     });
     async function useImage(src) {
       const im = new Image();
@@ -8882,24 +9081,24 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
       if (![...size.options].some((o) => o.value === "Same as picture")) size.append(h("option", { value: "Same as picture" }, "Same as picture"));
       size.value = s.size = "Same as picture";
       picBox.hidden = false;
-      draw();
+      draw2();
     }
     const range = (k, t, a, b) => field(t, h("input", { type: "range", min: a, max: b, value: s[k], oninput: (e) => {
       s[k] = +e.target.value;
-      draw();
+      draw2();
     } })), col = (k, t) => field(t, h("input", { type: "color", value: s[k], oninput: (e) => {
       s[k] = e.target.value;
-      draw();
+      draw2();
     } })), txt2 = (k, t) => field(t, h("textarea", { rows: 2, value: s[k], oninput: (e) => {
       s[k] = e.target.value;
-      draw();
+      draw2();
     } }));
     const picBox = h("div", { class: "stack", hidden: true }, h("h3", {}, "Picture"), range("bright", "Brightness", 20, 200), range("contrast", "Contrast", 20, 200), range("sat", "Colour strength", 0, 250), range("hue", "Colour shift", 0, 360), range("blur", "Blur", 0, 40), range("shade", "Darken for text", 0, 80), btn("Remove picture", "trash", () => {
       img = null;
       [...size.options].find((o) => o.value === "Same as picture")?.remove();
       size.value = s.size = "Square 1080 x 1080";
       picBox.hidden = true;
-      draw();
+      draw2();
     }, "small"));
     const blob = () => new Promise((ok2, no) => cv.toBlob((b) => b ? ok2(b) : no(new Error("The picture could not be saved.")), "image/png")), fname = () => `${s.head.trim().split("\n")[0].slice(0, 40) || "Claddy design"}.png`;
     const studio = h("section", { class: "studiogrid", hidden: true }, h("div", { class: "panel cvwrap" }, cv), h("div", { class: "panel stack" }, h("div", { class: "row" }, btn("Save", "save", busy2(async () => {
@@ -8912,20 +9111,19 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
       if (f) await useImage(URL.createObjectURL(f));
     }), "small")), field("Size", size), txt2("head", "Headline"), txt2("sub", "Second line"), h("div", { class: "row" }, col("colour", "Text"), col("a", "Background 1"), col("b", "Background 2")), field("Line up text", select([["left", "Left"], ["center", "Middle"], ["right", "Right"]], s.align, (v) => {
       s.align = v;
-      draw();
+      draw2();
     })), range("scale", "Text size", 3, 22), range("y", "Text height", 10, 90), range("angle", "Background angle", 0, 360), picBox));
     const view = (v) => {
       ai.hidden = v !== "ai";
       sheet.hidden = v !== "sheet";
       studio.hidden = v !== "studio";
-      if (v === "studio") document.fonts.load("700 40px Hind").then(draw, draw);
+      if (v === "studio") document.fonts.load("700 40px Hind").then(draw2, draw2);
     }, canAi = !store.me.embedded, first = canAi && (pending?.picture || byServer || hasPainter()) ? "ai" : "studio", tabs = seg([...canAi ? [["ai", "Create with AI", "sparkle"]] : [], ["sheet", "Colouring sheets", "pencil"], ["studio", "Design studio", "image"]], first, view, "Image tools");
     tabs.classList.add("tabs");
     view(first);
     if (pending?.picture) {
       prompt.value = pending.picture;
-      const k = kindIn(pending.picture);
-      if (k) kind.value = k;
+      notice();
     }
     await loadPics();
     return { title: "Image Maker", destroy() {
@@ -8939,6 +9137,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     "js/pages/images.js"() {
       init_api();
       init_painter();
+      init_enhancer();
       init_outline();
       init_store();
       init_ai();
@@ -9261,7 +9460,7 @@ ${problems.join("\n")}`);
     );
     const pill = h("span", { class: "livepill" }, icon("eye"), "Live Preview"), mode = seg([["preview", "Preview", "desktop"], ["code", "Code", "code"]], "preview", (v) => {
       tab = v;
-      draw();
+      draw2();
       if (v === "code" && !open3 && proj?.files.length) openFile((proj.files.find((f) => f.path === "index.html") || proj.files[0]).path);
       if (v === "preview") saver.flush().then(() => reload());
     }, "Preview or code");
@@ -9294,7 +9493,7 @@ ${problems.join("\n")}`);
       requestAnimationFrame(fit2);
     };
     const hero = h("div", { class: "hero" }, h("img", { class: "dragon", src: CLADDY_IMG['claddy-hero.webp'], alt: "Claddy the purple dragon giving a thumbs up", width: 1389, height: 433 }), h("div", { class: "htext" }, h("p", { class: "hbig" }, "Build · Create · Preview · Refine"), h("p", {}, "Chat with Claddy AI and see your work build in real time.")), h("a", { class: "btn big homeb", href: "#/home" }, icon("home"), "Back to Home"));
-    function draw() {
+    function draw2() {
       const has = !!proj;
       starter.hidden = has;
       stage.hidden = !has || tab !== "preview";
@@ -9317,11 +9516,11 @@ ${problems.join("\n")}`);
         fname.textContent = "";
         lines();
       } else if (reopen && open3) await openFile(open3.path);
-      draw();
+      draw2();
       reload();
     }
     chat2.draw(conv?.messages || []);
-    draw();
+    draw2();
     return {
       title: "Live Preview Workspace",
       cls: "livepage",
@@ -9509,7 +9708,7 @@ ${problems.join("\n")}`);
         }
         node = null;
       };
-      const draw = () => {
+      const draw2 = () => {
         const c = cv.getContext("2d"), d = buf.getChannelData(0), step = Math.max(1, Math.floor(d.length / 1e3)), [f, t] = pts2().map((s) => s / buf.duration * 1e3), k = g.value / 100;
         c.clearRect(0, 0, 1e3, 160);
         for (let i2 = 0; i2 < 1e3; i2++) {
@@ -9521,7 +9720,7 @@ ${problems.join("\n")}`);
         }
         info.textContent = `Keeping ${clock(pts2()[0])} to ${clock(pts2()[1])} of ${clock(buf.duration)}`;
       };
-      for (const i2 of [a, z, g]) i2.oninput = draw;
+      for (const i2 of [a, z, g]) i2.oninput = draw2;
       ctl.append(cv, info, h("div", { class: "row" }, h("div", { class: "grow" }, field("Start", a)), h("div", { class: "grow" }, field("End", z)), h("div", { class: "grow" }, field("Volume", g))), h("div", { class: "row" }, btn("Play selection", "play", () => {
         stop();
         ac.resume();
@@ -9551,7 +9750,7 @@ ${problems.join("\n")}`);
         z.value = 1e3;
         g.value = 100;
         ctl.hidden = false;
-        draw();
+        draw2();
       }), "go")), ctl];
     }
     function snap() {
@@ -9600,7 +9799,7 @@ ${problems.join("\n")}`);
     let trouble = null, look2 = null;
     if (!store.me.embedded) lookAtDevice().then((d) => {
       look2 = d;
-      draw();
+      draw2();
     }).catch(() => {
     });
     const get = (m) => async () => {
@@ -9613,14 +9812,14 @@ ${problems.join("\n")}`);
         trouble = { id: m.id, text: `${e.message}${e.detail ? ` (Details: ${e.detail})` : ""}` };
       }
       refreshMe();
-      draw();
+      draw2();
     };
     const tick2 = () => {
       if (!job2) return;
       bar.value = job2.share;
       msg.textContent = `${job2.text} ${Math.round(job2.share * 100)}%. Keep this tab open.`;
     };
-    function draw() {
+    function draw2() {
       const me3 = store.me, ready2 = me3.models.filter((m) => m.ready), cur = ready2.find((m) => m.id === me3.user.settings.model) || ready2[0];
       fill(
         el,
@@ -9656,7 +9855,7 @@ ${problems.join("\n")}`);
               await removePainter();
               await saved();
               refreshMe();
-              draw();
+              draw2();
               toast("Picture brain removed");
             } catch (e) {
               oops(e);
@@ -9668,13 +9867,13 @@ ${problems.join("\n")}`);
       );
       tick2();
     }
-    draw();
+    draw2();
     let was = job2;
-    const off = onMe(draw), off2 = onJob(() => {
+    const off = onMe(draw2), off2 = onJob(() => {
       if (was === job2) tick2();
       else {
         was = job2;
-        draw();
+        draw2();
       }
     });
     return { title: "AI Models", el, destroy() {
@@ -9783,12 +9982,12 @@ ${problems.join("\n")}`);
     };
     function present() {
       let i2 = n;
-      const wrap = h("div", { class: "present", tabindex: "-1" }), draw = () => {
+      const wrap = h("div", { class: "present", tabindex: "-1" }), draw2 = () => {
         const s = d.slides[i2];
         wrap.replaceChildren(h("div", { class: "pfit" }, face(s, d.theme)), h("div", { class: "pctl" }, iconBtn("Previous slide", "left", () => step(-1)), h("span", {}, `${i2 + 1} / ${d.slides.length}`), iconBtn("Next slide", "right", () => step(1)), iconBtn("End presentation", "x", end)));
       }, step = (k) => {
         i2 = Math.max(0, Math.min(d.slides.length - 1, i2 + k));
-        draw();
+        draw2();
         wrap.focus();
       };
       const key = (e) => {
@@ -9811,7 +10010,7 @@ ${problems.join("\n")}`);
         if (document.fullscreenElement) document.exitFullscreen();
       }
       document.body.append(wrap);
-      draw();
+      draw2();
       wrap.focus();
       addEventListener("keydown", key);
       (wrap.requestFullscreen?.() || Promise.reject()).then(() => document.addEventListener("fullscreenchange", fs), () => {
@@ -9963,9 +10162,9 @@ Return the whole presentation with this change: ${t}` : t));
     default: () => prompts_default
   });
   async function prompts_default() {
-    const list2 = h("div", { class: "cards big" }), q = h("input", { type: "search", placeholder: "Search prompts", "aria-label": "Search prompts", oninput: () => draw() });
+    const list2 = h("div", { class: "cards big" }), q = h("input", { type: "search", placeholder: "Search prompts", "aria-label": "Search prompts", oninput: () => draw2() });
     let items = [];
-    const draw = () => {
+    const draw2 = () => {
       const t = q.value.toLowerCase(), l = items.filter((p) => `${p.title} ${p.data.text}`.toLowerCase().includes(t));
       list2.replaceChildren(...l.length ? l.map((p) => h("article", { class: "panel stack" }, h("h2", {}, p.title), h("p", { class: "soft small clamp" }, p.data.text), h("div", { class: "row tight" }, btn("Use in chat", "chat", () => {
         store.pending = { text: p.data.text };
@@ -9988,7 +10187,7 @@ Return the whole presentation with this change: ${t}` : t));
     };
     const load2 = async () => {
       items = await api("GET", "/items?kind=prompt");
-      draw();
+      draw2();
     };
     function edit(p) {
       const t = h("input", { value: p?.title || "", maxlength: 120, required: true }), x2 = h("textarea", { rows: 9, required: true, value: p?.data.text || "" });
@@ -10081,9 +10280,9 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
   });
   async function settings_default() {
     const me3 = store.me, s = me3.user.settings, sv = me3.server, chk = (k, t, d) => h("label", { class: "check" }, h("input", { type: "checkbox", checked: s[k] ?? d, onchange: (e) => busy2(() => saveSettings({ [k]: e.target.checked }))() }), t), ins = h("textarea", { rows: 4, value: s.instructions || "", maxlength: 2e3, placeholder: "For example: I run a small bakery in Leeds. Use British spelling and keep answers short." });
-    const base = h("input", { type: "url", value: sv?.base || "", placeholder: "http://localhost:11434/v1" }), model = h("input", { value: sv?.model || "", placeholder: "qwen3:8b" }), state = h("p", { class: "soft small" }, sv ? "Using your server." : "Using Claddy's AI on this device.");
+    const base = h("input", { type: "url", value: sv?.base || "", placeholder: "http://localhost:11434/v1" }), model2 = h("input", { value: sv?.model || "", placeholder: "qwen3:8b" }), state = h("p", { class: "soft small" }, sv ? "Using your server." : "Using Claddy's AI on this device.");
     const save = busy2(async () => {
-      const b = base.value.trim(), m = model.value.trim();
+      const b = base.value.trim(), m = model2.value.trim();
       if (!/^https?:\/\/.+/.test(b) || !m) return toast("Enter the address and the model name.", "info");
       const r = await fetch(b.replace(/\/+$/, "") + "/models").catch(() => null);
       if (!r?.ok) return toast("That server did not answer. Check that it is running and allows this website.", "bad");
@@ -10097,7 +10296,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 12.1"),
+      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 13"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy2(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -10108,7 +10307,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         h("h2", {}, "Claddy's AI"),
         h("p", { class: "soft" }, "Claddy runs its own AI on your device. It does not use any AI company."),
         h("div", {}, h("a", { class: "btn", href: "#/models" }, "Choose or download a model")),
-        !me3.embedded && (sv?.owner ? h("p", { class: "soft" }, "This site uses its owner's own AI server.") : h("details", {}, h("summary", {}, "Use my own AI server instead"), h("div", { class: "stack", style: { marginTop: "12px" } }, h("p", { class: "soft small" }, "For larger models. Works with Ollama, llama.cpp, vLLM and similar."), field("Server address", base), field("Model name", model), state, h("div", { class: "row" }, btn("Connect", "check", save, "go"), btn("Go back to this device", "undo", busy2(async () => {
+        !me3.embedded && (sv?.owner ? h("p", { class: "soft" }, "This site uses its owner's own AI server.") : h("details", {}, h("summary", {}, "Use my own AI server instead"), h("div", { class: "stack", style: { marginTop: "12px" } }, h("p", { class: "soft small" }, "For larger models. Works with Ollama, llama.cpp, vLLM and similar."), field("Server address", base), field("Model name", model2), state, h("div", { class: "row" }, btn("Connect", "check", save, "go"), btn("Go back to this device", "undo", busy2(async () => {
           setServer(null);
           await saved();
           refreshMe();
@@ -10171,7 +10370,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     const undo = [];
     const title2 = h("input", { class: "titlein", value: it.title, "aria-label": "Spreadsheet name", maxlength: 120 }), table = h("table", { class: "grid", role: "grid", "aria-label": "Spreadsheet", tabindex: "0" }), ref = h("span", { class: "cellref" }), bar = h("input", { class: "fbar", "aria-label": "Cell contents or formula", placeholder: "Type a value, or a formula such as =SUM(A1:A5)", autocomplete: "off", spellcheck: "false" }), info = h("span", { class: "soft small" }), more = btn("Show more rows", null, () => {
       limit += 500;
-      draw();
+      draw2();
     }, "small");
     const save = autosave(async () => {
       await api("PUT", "/items/" + it.id, { title: title2.value || "Untitled spreadsheet", data: { rows: trim(rows) } });
@@ -10189,7 +10388,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     };
     const box = () => [Math.min(cur[0], end[0]), Math.min(cur[1], end[1]), Math.max(cur[0], end[0]), Math.max(cur[1], end[1])];
     const td2 = (r, c) => table.tBodies[0]?.rows[r]?.cells[c + 1];
-    function draw() {
+    function draw2() {
       const total = Math.max(30, rows.length + 10, cur[0] + 5), R2 = Math.min(total, limit), C = Math.max(12, ...rows.map((r) => r.length + 2), cur[1] + 2), s = makeSheet(rows);
       shown = R2;
       const head2 = h("thead", {}, h("tr", {}, h("th"), Array.from({ length: C }, (_, c) => h("th", { scope: "col" }, colName(c))))), body = h("tbody");
@@ -10237,7 +10436,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       if (!ext) cur = p;
       if (p[0] >= shown || !td2(...p)) {
         limit = Math.max(limit, p[0] + 50);
-        draw();
+        draw2();
       }
       paint3(true);
     };
@@ -10260,7 +10459,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
           put3(r, c, inp.value);
           save.mark();
         }
-        draw();
+        draw2();
         if (dr || dc) move(r + dr, c + dc);
         if (dr || dc || !keep2) table.focus({ preventScroll: true });
       };
@@ -10281,13 +10480,13 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       const [a, b, x2, y] = box();
       for (let r = a; r <= Math.min(x2, rows.length - 1); r++) for (let c = b; c <= y; c++) if (at(r, c)) put3(r, c, "");
       save.mark();
-      draw();
+      draw2();
     };
     const back = () => {
       if (!undo.length) return toast("Nothing to undo.", "info");
       rows = JSON.parse(undo.pop());
       save.mark();
-      draw();
+      draw2();
     };
     table.addEventListener("keydown", (e) => {
       if (editing) return;
@@ -10364,7 +10563,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       remember2();
       p.forEach((l, i2) => l.forEach((v, j) => put3(cur[0] + i2, cur[1] + j, v)));
       save.mark();
-      draw();
+      draw2();
     });
     bar.onfocus = () => {
       bar.dataset.at = cur.join();
@@ -10386,7 +10585,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         remember2();
         put3(r, c, bar.value);
         save.mark();
-        draw();
+        draw2();
       }
     };
     const shift = (axis, n) => {
@@ -10404,7 +10603,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       }
       rows = rows.map((r) => r.map((v) => v[0] === "=" ? adjustRefs(v, axis, i2, n) : v));
       save.mark();
-      draw();
+      draw2();
     };
     const quick = (fn) => {
       const [a, b, x2, y] = box(), many = a !== x2 || b !== y, tr = many ? x2 + 1 : cur[0], tc = many ? b : cur[1];
@@ -10412,7 +10611,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         remember2();
         for (let c = b; c <= y; c++) put3(tr, c, `=${fn}(${colName(c)}${a + 1}:${colName(c)}${x2 + 1})`);
         save.mark();
-        draw();
+        draw2();
         move(tr, tc);
       } else {
         let u = tr - 1;
@@ -10421,7 +10620,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         remember2();
         put3(tr, tc, `=${fn}(${colName(tc)}${u + 2}:${colName(tc)}${tr})`);
         save.mark();
-        draw();
+        draw2();
       }
     };
     const calc = btn("Calculate", "plus", () => menu2(calc, [["Sum", "SUM"], ["Average", "AVERAGE"], ["Lowest", "MIN"], ["Highest", "MAX"], ["Count", "COUNT"]].map(([t, f]) => [t, "sheet", () => quick(f)])), "small"), rc = btn("Rows & columns", "table", () => menu2(rc, [["Insert row above", "plus", () => shift("row", 1)], ["Insert column left", "plus", () => shift("col", 1)], ["Delete this row", "trash", () => shift("row", -1), true], ["Delete this column", "trash", () => shift("col", -1), true]]), "small");
@@ -10435,7 +10634,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       rows = r;
       cur = end = [0, 0];
       save.mark();
-      draw();
+      draw2();
     };
     const ask2 = async (t) => {
       const has = trim(rows), out = parseJson(await assist2("spreadsheet", has.length ? `Current sheet:
@@ -10447,7 +10646,7 @@ Request: ${t}` : t));
       if (/^Untitled/.test(title2.value) && out.title) title2.value = String(out.title).slice(0, 120);
       toast("Sheet ready", "ok", ["Undo", back]);
     };
-    draw();
+    draw2();
     return { title: "Spreadsheets", el: h("div", { class: "wrap widew" }, h("div", { class: "row" }, h("a", { class: "btn small", href: "#/spreadsheets" }, "All spreadsheets"), h("div", { class: "grow" }, title2), save.el, exp), needsAI(), askBox("Ask Claddy to build or change this sheet, for example: a monthly budget with totals", "Build it", ask2), h("div", { class: "panel sheetp" }, h("div", { class: "toolbar" }, calc, rc, btn("Open file", "upload", busy2(async () => {
       const r = await importFile();
       if (r) {
