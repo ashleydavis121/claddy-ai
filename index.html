@@ -2753,12 +2753,12 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     if (db && queue.length) {
       const ops = queue;
       queue = [];
-      writing = new Promise((ok) => {
+      writing = new Promise((ok2) => {
         let tx;
         const bad = (e) => {
           lastError = e;
           queue = ops.concat(queue);
-          ok();
+          ok2();
         };
         try {
           tx = db.transaction(["rows", "blobs"], "readwrite");
@@ -2772,7 +2772,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
         }
         tx.oncomplete = () => {
           lastError = null;
-          ok();
+          ok2();
         };
         tx.onabort = tx.onerror = () => bad(tx.error);
       });
@@ -2822,21 +2822,21 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
           return null;
         }
       })() : null;
-      open = () => new Promise((ok, no) => {
+      open = () => new Promise((ok2, no) => {
         const r = indexedDB.open("claddy-ai", 1);
         r.onupgradeneeded = () => {
           r.result.createObjectStore("rows");
           r.result.createObjectStore("blobs");
         };
-        r.onsuccess = () => ok(r.result);
+        r.onsuccess = () => ok2(r.result);
         r.onerror = () => no(r.error);
         r.onblocked = () => no(new Error("blocked"));
       });
-      readAll = (name, each) => new Promise((ok, no) => {
+      readAll = (name, each) => new Promise((ok2, no) => {
         const r = db.transaction(name).objectStore(name).openCursor();
         r.onsuccess = () => {
           const c = r.result;
-          if (!c) return ok();
+          if (!c) return ok2();
           each(c.key, c.value);
           c.continue();
         };
@@ -3173,7 +3173,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
 </html>
 `;
   }
-  function addLook(html, answer) {
+  function addLook(html, answer, only = []) {
     const css = (answer.match(/```\w*\s*\n([\s\S]*?)(?:```|$)/)?.[1] ?? answer).replace(/<\/?style[^>]*>/gi, "").replace(/\/\*[\s\S]*?\*\//g, ""), doc = new DOMParser().parseFromString(html, "text/html"), sheet = new CSSStyleSheet(), names2 = [], rules = [];
     try {
       sheet.replaceSync(css);
@@ -3184,7 +3184,8 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       if (!(r instanceof CSSStyleRule) || !r.style.length) continue;
       const plain2 = r.selectorText.replace(/::?(hover|focus|active|before|after|visited|focus-visible)\b/g, "");
       try {
-        if (!doc.querySelector(plain2 || "*")) continue;
+        const hit = [...doc.querySelectorAll(plain2 || "*")];
+        if (!hit.length || only.length && !hit.every((e) => only.some((s) => e.closest(s)))) continue;
       } catch {
         continue;
       }
@@ -3194,12 +3195,11 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       names2.push(r.selectorText);
     }
     if (!rules.length) return null;
-    const add = rules.filter((r) => !html.includes(r));
-    if (!add.length) return null;
+    const add = rules;
     const old = html.match(/<style id="claddy-look">\n?([\s\S]*?)<\/style>/i);
     let out;
     if (old) out = html.replace(old[0], () => `<style id="claddy-look">
-${old[1]}${add.join("\n")}
+${[...old[1].split("\n").filter((l) => l.trim() && !add.includes(l)), ...add].join("\n")}
 </style>`);
     else {
       const tag = `<style id="claddy-look">
@@ -3208,7 +3208,7 @@ ${add.join("\n")}
 `;
       out = /<\/head>/i.test(html) ? html.replace(/<\/head>/i, (m) => tag + m) : /<body[^>]*>/i.test(html) ? html.replace(/<body[^>]*>/i, (m) => m + "\n" + tag) : tag + html;
     }
-    return { html: out, names: names2 };
+    return out === html ? null : { html: out, names: names2 };
   }
   var TEXT_EXT, isText, BUILD_PROMPT, BlockParser, SMALL_BUILD_PROMPT, ABOUT_THIS, LOOK_PROMPT, JUST_CODE;
   var init_build = __esm({
@@ -3326,6 +3326,77 @@ You are given a page and a request. Reply with only one css code block holding t
 ` : ""}${page2 ? "Make this change" : "Build this web page"}: ${what}
 
 Write the complete index.html now. Reply with only the code, starting with \`\`\`html and <!DOCTYPE html>.`;
+    }
+  });
+
+  // js/online/look.js
+  function colourOf(t) {
+    const m = t.match(COLOUR);
+    if (!m) return "";
+    if (m[3]) return m[3];
+    const hue = m[2].toLowerCase().replace("cream", "cornsilk"), s = (m[1] || "").toLowerCase().replace("deep", "dark").replace("pale", "light"), both = s + hue;
+    return SHADES[both] || (s && ok(both) ? both : "") || SHADES[hue] || (ok(hue) ? hue : "");
+  }
+  function namedParts(text2, html) {
+    const doc = new DOMParser().parseFromString(html, "text/html"), t = tidy(text2);
+    return PARTS.filter((p) => p[1].test(t) && p[0] !== "page").map((p) => ({ name: p[0], sel: find(doc, p) }));
+  }
+  function quickLook(text2, html) {
+    const t = tidy(text2);
+    if (t.length > 160 || /\b(font|bold|italic|underlin|big|larg|small|round|cent(er|re)|spac|shadow|border|gradient|hover|except|but not|not)/i.test(t)) return null;
+    const doc = new DOMParser().parseFromString(html, "text/html"), rules = [], missing = [];
+    let waiting = [];
+    const put2 = ({ part, words, back }, colour) => {
+      const sel = find(doc, part);
+      if (!sel) {
+        missing.push(part[0]);
+        return;
+      }
+      const all = (tail) => sel.split(",").map((s) => s.trim() + tail).join(", ");
+      if (words || part[3] === "text" && !back) rules.push(`${sel}${part[0] === "page" || part[3] === "text" ? "" : `, ${all(" *")}`} { color: ${colour}; }`);
+      else rules.push(`${sel} { background: ${colour}; }`);
+    };
+    for (const bit of t.split(/\s*(?:,|;|\band\b|&|\bthen\b|\n)\s*/i).filter((x2) => x2.trim())) {
+      const colour = colourOf(bit), words = /\b(text|writing|words|letters|lettering)\b/i.test(bit), back = /\bbackgrounds?\b/i.test(bit);
+      let hit = PARTS.filter((p) => p[1].test(bit));
+      if (hit.length > 1) hit = hit.filter((p) => p[0] !== "page");
+      if (!hit.length && back && colour) hit = [PARTS.at(-1)];
+      if (!hit.length) {
+        if (colour && waiting.length) {
+          waiting.forEach((w) => put2(w, colour));
+          waiting = [];
+          continue;
+        }
+        return null;
+      }
+      const jobs = hit.map((part) => ({ part, words, back }));
+      if (!colour) {
+        waiting.push(...jobs);
+        continue;
+      }
+      [...waiting, ...jobs].forEach((j) => put2(j, colour));
+      waiting = [];
+    }
+    return waiting.length || !(rules.length || missing.length) ? null : { css: rules.join("\n"), missing };
+  }
+  var PARTS, SHADES, HUE, COLOUR, ok, tidy, find;
+  var init_look = __esm({
+    "js/online/look.js"() {
+      PARTS = [
+        ["footer", /\b(?:footer|foot ?er|bottom (?:bar|bit|part|section))\b/i, ["footer", ".footer", "#footer", ".site-footer"], "back"],
+        ["header", /\b(?:header|hedder|heder|headder|banner|top (?:bar|bit|part|section))\b/i, ["header", ".header", "#header", ".hero", ".banner"], "back"],
+        ["menu", /\b(?:menu|nav|navigation)\b/i, ["nav", ".nav", ".menu", ".navbar"], "back"],
+        ["buttons", /\bbuttons?\b/i, ["button, .btn, .button"], "back"],
+        ["boxes", /\b(?:box(?:es)?|sections?|cards?)\b/i, ["section", ".section", ".card", "article"], "back"],
+        ["heading", /\b(?:headings?|titles?|headlines?)\b/i, ["h1"], "text"],
+        ["page", /\b(?:page|website|site|whole (?:thing|background)|body)\b/i, ["body"], "back"]
+      ];
+      SHADES = { darkpurple: "#4b0082", lightpurple: "#b794f6", darkyellow: "#b8860b", darkbrown: "#4e342e", lightbrown: "#b5835a", darkpink: "#c2185b", lightorange: "#ffb74d", lightred: "#ff6b6b", darkgold: "#b8860b", darkteal: "#004d4d", lightteal: "#5fd3d3", navyblue: "navy", babyblue: "#89cff0", lilac: "#c8a2c8", brightblue: "#0066ff", brightgreen: "#00c853", brightpink: "#ff2d95", brightpurple: "#a020f0" };
+      HUE = "purple|violet|lilac|red|blue|navy|green|pink|orange|yellow|gold|silver|black|white|gray|grey|brown|teal|turquoise|maroon|cream|beige";
+      COLOUR = new RegExp(String.raw`\b(?:(dark|deep|light|pale|bright|navy|royal|sky|baby|hot|lime|forest|midnight)(?:er)?[ -]?)?(${HUE})\b|(#[0-9a-f]{3}(?:[0-9a-f]{3})?)\b`, "i");
+      ok = (c) => CSS.supports("color", c);
+      tidy = (t) => t.replace(/\b(?:edit|editor|head her|had a)(?=\s+(?:and|&)\s+(?:the\s+)?footer\b)/gi, "header").replace(/\bfooter(\s+(?:and|&)\s+(?:the\s+)?)(?:edit|editor)\b/gi, "footer$1header").replace(/\b(foota|futer|photo) (?=(?:background )?(?:colou?r )?(?:to |in ?to )?(?:dark |deep |light )?(?:blue|red|green|purple)\b)/gi, "footer ");
+      find = (doc, part) => part[2].find((s) => doc.querySelector(s)) || "";
     }
   });
 
@@ -4187,10 +4258,10 @@ ${page2.trim()}`);
       init_zip();
       un = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (_, h2) => String.fromCodePoint(parseInt(h2, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&amp;/g, "&");
       TEXT = new Set("txt md csv tsv json html htm css js mjs ts tsx jsx xml svg yml yaml ini log py rb php java c h cpp cs go rs sh sql toml env rtf srt vtt".split(" "));
-      onePieceReader = () => new Promise((ok, no) => {
+      onePieceReader = () => new Promise((ok2, no) => {
         const s = document.createElement("script");
         s.src = "./pdf-reader.js";
-        s.onload = () => ok(window.CladdyPdf);
+        s.onload = () => ok2(window.CladdyPdf);
         s.onerror = () => no(new Error("The PDF reader could not load"));
         document.head.append(s);
       });
@@ -5024,22 +5095,29 @@ You are talking to ${name}.`;
     let r = { stop: "end" }, error = null;
     const lookPage = p && small && !fresh && !files.length && wantsLook(question) && paths(p.id).find((x2) => x2 === "index.html" || /\.html?$/i.test(x2));
     if (lookPage) {
-      const page2 = read(p.id, lookPage).toString("utf8"), said = msgs(v.id).filter((m) => m.role === "user").slice(-3).map((m) => m.content), before = said.slice(0, -1).join(" / ").slice(-300);
-      let got = "";
+      const page2 = read(p.id, lookPage).toString("utf8"), said = msgs(v.id).filter((m) => m.role === "user").slice(-3).map((m) => m.content), before = said.slice(0, -1).join(" / ").slice(-300), quick = quickLook(question, page2), named = namedParts(question, page2), only = named.map((x2) => x2.sel).filter(Boolean);
+      let got = quick?.css || "";
       s.send("working", { path: lookPage });
-      try {
+      if (!quick) try {
         await ask({ model, system: LOOK_PROMPT, signal, maxTokens: 500, messages: [{ role: "user", content: [{ type: "text", text: `The page:
 ${page2.slice(0, 9e3)}
 
 ${before ? `Said earlier: ${before}
-` : ""}Change to make: ${question}` }] }], onText: (t) => {
+` : ""}Change to make: ${question}${only.length ? `
+Use only these selectors: ${only.join(", ")}` : ""}` }] }], onText: (t) => {
           got += t;
         }, onStatus: (t) => s.send("status", { text: t }) });
       } catch (e) {
         error = e;
       }
-      look2 = !error && !signal.aborted && addLook(page2, got);
-      if (look2) {
+      look2 = !error && !signal.aborted && addLook(page2, got, quick ? [] : only);
+      if (quick && !look2) {
+        look2 = { names: [] };
+        if (!quick.missing.length) problems.push("Your page already looks like that, so nothing was changed.");
+        s.send("file", { path: lookPage, action: "failed" });
+      }
+      if (quick?.missing.length) problems.push(`This page has no ${quick.missing.join(" or ")} yet. Ask me to add one first.`);
+      if (look2?.html) {
         parser_step(lookPage, (q) => {
           write2(p.id, q, B(look2.html));
           return "updated";
@@ -5202,6 +5280,7 @@ ${h2}
       init_formula();
       init_ai();
       init_build();
+      init_look();
       init_intent();
       init_common();
       init_env();
@@ -5733,10 +5812,10 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   function checkAgain(problem) {
     const say = h("p", { class: "small soft", role: "status" }, problem), box = h("div", { class: "stack tightg" }, say, h("div", { class: "row tight" }, !store.me.embedded && btn("Check again", "retry", busy(async () => {
       say.textContent = "Checking…";
-      const ok = await recheck(), me3 = await api("GET", "/me");
+      const ok2 = await recheck(), me3 = await api("GET", "/me");
       setMe(me3);
-      if (ok && me3.services.ai) box.replaceChildren(h("p", {}, h("strong", {}, "Claddy is awake! Say hello.")));
-      else if (ok) box.replaceChildren(brainBox());
+      if (ok2 && me3.services.ai) box.replaceChildren(h("p", {}, h("strong", {}, "Claddy is awake! Say hello.")));
+      else if (ok2) box.replaceChildren(brainBox());
       else say.textContent = me3.aiProblem;
     }), "small go"), h("a", { href: "#/models" }, "See your options")));
     return box;
@@ -5844,14 +5923,14 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
           if (b) b.disabled = false;
         }
       };
-      confirmBox = (title2, text2, yes = "Delete", danger = true) => new Promise((ok) => {
+      confirmBox = (title2, text2, yes = "Delete", danger = true) => new Promise((ok2) => {
         let r = false;
         const d = modal(title2, [h("p", { class: "soft" }, text2), h("div", { class: "dfoot" }, btn("Cancel", null, () => d.close()), btn(yes, null, () => {
           r = true;
           d.close();
-        }, danger ? "bad" : "go"))], { onclose: () => ok(r) });
+        }, danger ? "bad" : "go"))], { onclose: () => ok2(r) });
       });
-      askText = (title2, label, value = "", yes = "Save", props = {}) => new Promise((ok) => {
+      askText = (title2, label, value = "", yes = "Save", props = {}) => new Promise((ok2) => {
         let r = null;
         const i2 = h("input", { value, maxlength: 200, ...props });
         const d = modal(title2, h("form", { onsubmit: (e) => {
@@ -5860,7 +5939,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
             r = i2.value.trim();
             d.close();
           }
-        } }, field(label, i2), h("div", { class: "dfoot" }, btn("Cancel", null, () => d.close()), h("button", { class: "btn go" }, yes))), { onclose: () => ok(r) });
+        } }, field(label, i2), h("div", { class: "dfoot" }, btn("Cancel", null, () => d.close()), h("button", { class: "btn go" }, yes))), { onclose: () => ok2(r) });
         i2.focus();
         i2.select();
       });
@@ -5876,10 +5955,10 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         }
         toast("Copied");
       };
-      pickFiles = (accept = "", multiple = false) => new Promise((ok) => {
+      pickFiles = (accept = "", multiple = false) => new Promise((ok2) => {
         const i2 = h("input", { type: "file", accept, multiple });
-        i2.onchange = () => ok([...i2.files]);
-        i2.addEventListener("cancel", () => ok([]));
+        i2.onchange = () => ok2([...i2.files]);
+        i2.addEventListener("cancel", () => ok2([]));
         i2.click();
       });
       pickAndUpload = async (accept, multiple, source) => {
@@ -6256,8 +6335,8 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         down(true);
         return;
       }
-      const ok = await run({ text: text2, attachments: files.map((f) => f.id) });
-      if (ok === "unsent") {
+      const ok2 = await run({ text: text2, attachments: files.map((f) => f.id) });
+      if (ok2 === "unsent") {
         input.value = text2;
         attachments2 = files;
         grow();
@@ -6289,7 +6368,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         }
         return r;
       };
-      const tick2 = (r, ok) => r.firstChild.replaceWith(h("span", { class: "tick " + (ok ? "yes" : "no") }, icon(ok ? "check" : "x")));
+      const tick2 = (r, ok2) => r.firstChild.replaceWith(h("span", { class: "tick " + (ok2 ? "yes" : "no") }, icon(ok2 ? "check" : "x")));
       try {
         let projectId;
         try {
@@ -7369,7 +7448,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
       picBox.hidden = true;
       draw();
     }, "small"));
-    const blob = () => new Promise((ok, no) => cv.toBlob((b) => b ? ok(b) : no(new Error("The picture could not be saved.")), "image/png")), fname = () => `${s.head.trim().split("\n")[0].slice(0, 40) || "Claddy design"}.png`;
+    const blob = () => new Promise((ok2, no) => cv.toBlob((b) => b ? ok2(b) : no(new Error("The picture could not be saved.")), "image/png")), fname = () => `${s.head.trim().split("\n")[0].slice(0, 40) || "Claddy design"}.png`;
     const studio = h("section", { class: "studiogrid", hidden: true }, h("div", { class: "panel cvwrap" }, cv), h("div", { class: "panel stack" }, h("div", { class: "row" }, btn("Save", "save", busy(async () => {
       const f = new File([await blob()], fname(), { type: "image/png" });
       await upload(f, "image");
@@ -8517,7 +8596,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 6"),
+      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 7"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -9215,11 +9294,11 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
     els.upgrade.textContent = "Upgrade to Pro";
     document.documentElement.dataset.motion = me3.user.settings.reduceMotion ? "less" : "";
   }
-  function online(ok) {
-    if (els.status.dataset.ok === String(ok)) return;
-    els.status.dataset.ok = ok;
-    els.status.className = ok ? "" : "off";
-    els.status.replaceChildren(h("span", { class: "dot" }), ok ? "Online" : "Offline");
+  function online(ok2) {
+    if (els.status.dataset.ok === String(ok2)) return;
+    els.status.dataset.ok = ok2;
+    els.status.className = ok2 ? "" : "off";
+    els.status.replaceChildren(h("span", { class: "dot" }), ok2 ? "Online" : "Offline");
   }
   async function show() {
     const my = ++seq, [r = "", id = "", extra = ""] = nav.hash.replace(/^#\/?/, "").split("?")[0].split("/"), name = ROUTES[r] ? r : "home";
