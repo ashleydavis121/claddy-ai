@@ -3330,7 +3330,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
   });
 
   // js/online/intent.js
-  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange, wantsLook;
+  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange, wantsLook, wantsPart;
   var init_intent = __esm({
     "js/online/intent.js"() {
       THING = String.raw`(web\s?-?sit\w*|web\s?-?pages?|home\s?page|landing page|web\s?-?apps?|apps?|games?|calculator|quiz|portfolio|online (?:shop|store)|(?:one|single)[- ]page\w*|html(?: page)?)`;
@@ -3341,6 +3341,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
       wantsBuild = (t) => t.length < 3e3 && !TALK.test(t) && (ASK.test(t) || WANT.test(t));
       wantsChange = (t) => /\b(add|change|make|turn|put|remove|delete|move|fix|update|replace|build|create|design|write|use|give|bigger|smaller)\b/i.test(t) && !TALK.test(t);
       wantsLook = (t) => t.length < 300 && !TALK.test(t) && !/^\W*(what|which|is|are|does|did|who|where|when)\b/i.test(t) && /\b(colou?r\w*|purple|violet|lilac|red|blue|navy|green|pink|orange|yellow|gold|silver|black|white|gr[ae]y|brown|teal|dark(er)?|light(er)?|bright(er)?|fonts?|bold|italic|underlined?|big(ger)?|large[r]?|small(er)?|background|rounded|cent(er|re)d?|spacing|shadow)\b/i.test(t) && !/\b(add|remove|delete|write|section|buttons? (that|which|to)|image|picture|photo|phone|says?|rename|include|new page|menu|form|words|text to|build|create)\b/i.test(t);
+      wantsPart = (t) => t.length < 300 && !TALK.test(t) && /\b(menu|nav\w*|header|footer|side ?bar|above|below|on top of)\b/i.test(t) && !/\b(thanks?|thank you|nice|love|lovely|great|good|looks?|perfect|brilliant)\b/i.test(t);
     }
   });
 
@@ -3476,6 +3477,51 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     }
     return null;
   }
+  function menu(d, t, rest, where, ref) {
+    const secs = blocks(d).filter((e) => isBox(e) && head(e)), old = d.querySelector(SEL.menu), top = d.querySelector(SEL.header), low = t.toLowerCase(), was = d.body.innerHTML;
+    if (!secs.length && !old) return { problem: "There are no sections to link to yet. Add a section first." };
+    const asked = (rest.match(/\b(?:with|saying|for|called)\s+(?:links? (?:to|for)\s+)?(.+)$/i)?.[1] || "").split(/\s*(?:,|&|\band\b)\s*/i).map((x2) => x2.replace(/^(the|a|my)\s+/i, "").replace(/\s+(links?|sections?|please)$/i, "").replace(/[.!"“”]/g, "").trim()).filter((x2) => x2 && x2.length < 30 && !/^(links?|sections?|all.*|every.*|it|them)$/i.test(x2)), links = [], none = [];
+    const id = (e) => {
+      if (!/^[a-z][\w-]*$/i.test(e.id)) e.id = slug(e);
+      return e.id;
+    };
+    if (asked.length) for (const n of asked) {
+      if (/^(home|top|start)$/i.test(n)) {
+        const e2 = top || blocks(d)[0];
+        e2.id ||= "top";
+        links.push(["Home", e2.id]);
+        continue;
+      }
+      const w = (n.match(/[a-z]{3,}/gi) || []).map(stem), e = secs.find((x2) => (textOf(head(x2)).match(/[a-z]{3,}/gi) || []).map(stem).some((y) => w.includes(y)));
+      if (e) links.push([n[0].toUpperCase() + n.slice(1), id(e)]);
+      else none.push(n);
+    }
+    else if (!/\bmove\b/.test(low) || !old) for (const e of secs) links.push([textOf(head(e)).slice(0, 30), id(e)]);
+    const nav2 = old || d.createElement("nav");
+    if (links.length) {
+      nav2.replaceChildren(...links.flatMap(([n, to]) => {
+        const a = d.createElement("a");
+        a.href = `#${to}`;
+        a.textContent = n;
+        return [a, " "];
+      }));
+      nav2.classList.add("claddy-menu");
+      style(d, ".claddy-menu { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; padding: 14px 20px; background: rgba(0, 0, 0, .35); }\n.claddy-menu a { color: #fff; text-decoration: none; font-weight: bold; }\n.claddy-menu a:hover { text-decoration: underline; }");
+    } else if (!old) return { problem: `This page has no ${none.join(" or ")} section yet. Add it first, then ask for the menu.` };
+    const outer = ref?.contains(nav2) || ref === nav2 ? null : ref;
+    if (outer) put2(d, nav2, where, outer);
+    else if (/\b(top|above|first)\b/.test(low)) {
+      const f = blocks(d).find((e) => e !== nav2);
+      f?.before(nav2);
+      if (ref?.contains(nav2)) ref.before(nav2);
+    } else if (!old) {
+      if (top) top.after(nav2);
+      else d.body.prepend(nav2);
+    }
+    const problem = none.length ? `There is no ${none.join(" or ")} section on this page yet, so I left that out of the menu.` : "";
+    if (d.body.innerHTML === was) return { problem: problem || "Your menu is already there and up to date." };
+    return { html: print2(d), ...old ? { say: "the menu" } : { added: "a menu" }, problem };
+  }
   async function one(html, t, ai, known) {
     const d = parse(html), low = t.toLowerCase();
     let m;
@@ -3523,22 +3569,25 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     }
     if (wantsLook(t)) return null;
     let where = "", ref = null, rest = t;
-    if (m = t.match(/\b(above|before|over|below|under|underneath|beneath|after)\s+(?:the\s+)?(.+)$/i)) {
+    if (m = t.match(/\b((?:on|at) (?:the )?top of|above|before|over|below|under|underneath|beneath|after)\s+(?:the\s+|my\s+)?(.+)$/i)) {
       ref = spot(d, m[2]);
       if (ref) {
-        where = /above|before|over/i.test(m[1]) ? "before" : "after";
+        where = /above|before|over|top of/i.test(m[1]) ? "before" : "after";
         rest = t.slice(0, m.index);
       }
     }
+    const drop = /\b(remove|delete|get rid of|take (?:out|away|off))\b/.test(low);
+    if (!drop && kindOf(rest) === "menu") return menu(d, t, rest, where, ref);
     if (/\b(remove|delete|get rid of|take (?:out|away|off))\b/.test(low) && !/\b(from|in|on|inside)\s+(the|my)\b/.test(low)) {
-      const e = spot(d, rest);
+      const e = spot(d, rest), k = kindOf(rest);
+      if (k && !d.querySelector(SEL[k])) return { problem: `This page has no ${k}, so there was nothing to remove.` };
       if (!e) return null;
-      if (e.contains(d.querySelector("h1")) && !kindOf(rest)) return null;
+      if (e.contains(d.querySelector("h1")) && !k) return null;
       const say = nameOf(e);
       e.remove();
       return { html: print2(d), gone: say };
     }
-    if (/\bmove\b/.test(low)) {
+    if (/\bmove\b/.test(low) || ref && /\b(want|put|place|have|be|need)\b/.test(low) && !/\b(an?|new|add)\b/.test(rest.toLowerCase()) && spot(d, rest) && spot(d, rest) !== ref) {
       const e = spot(d, rest);
       if (!e) return null;
       if (!ref) {
@@ -3559,24 +3608,6 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     let kind = adding && !into ? kindOf(rest) : "";
     if (kind && !/\b(?:an?|new|the|my)\s+(?:\w+\s+){0,3}(?:header|banner|footer|menu|nav\w*|side ?-?bar)\b|^\W*(?:add|insert|include|put)\s+(?:header|footer|menu|side)/i.test(rest)) kind = "";
     const be = adding && !into && !kind && d.body ? spot(d, rest.replace(/\bwith\b.*$/i, "")) : null, target = into || (kind ? d.querySelector(SEL[kind]) : adding ? be : spot(d, t));
-    if (kind === "menu" && !target) {
-      const secs = blocks(d).filter((e) => isBox(e) && head(e));
-      if (!secs.length) return { problem: "There are no sections to link to yet. Add a section first." };
-      const nav2 = d.createElement("nav");
-      nav2.className = "claddy-menu";
-      for (const s of secs) {
-        s.id ||= textOf(head(s)).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "part";
-        const a = d.createElement("a");
-        a.href = `#${s.id}`;
-        a.textContent = textOf(head(s)).slice(0, 30);
-        nav2.append(a, " ");
-      }
-      style(d, ".claddy-menu { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; padding: 14px 20px; background: rgba(0, 0, 0, .35); }\n.claddy-menu a { color: #fff; text-decoration: none; font-weight: bold; }\n.claddy-menu a:hover { text-decoration: underline; }");
-      const h2 = d.querySelector(SEL.header);
-      if (h2) h2.after(nav2);
-      else d.body.prepend(nav2);
-      return { html: print2(d), added: "a menu" };
-    }
     if (target) {
       const old = target.innerHTML.trim(), cut = /\b(remove|delete|short|rewrite|reword|replace|instead|change)\b/.test(low), was = textOf(target).toLowerCase().match(/[\w£$@.]+/g) || [], tag2 = target.tagName.toLowerCase();
       const good = (n2) => {
@@ -3642,14 +3673,13 @@ It must be about that, and not repeat what is there.`, `${known} ${textOf(d.body
     if (!/^[a-z][\w-]*$/i.test(e.id)) e.id = slug(e);
     return { html: print2(d), only: [`#${e.id}`] };
   }
-  async function editPage(html, text2, ai, known, onStep = () => {
-  }) {
+  async function editPage(html, text2, ai, known, prior = []) {
+    const it = [...prior, text2].flatMap((x2) => KIND.filter(([, re]) => re.test(String(x2).replace(/\b(above|below|under|on top of|before|after)\b.*$/i, ""))).map(([k]) => k)).at(-1);
     const notes = [], left = [];
     let now2 = html;
     known += ` ${text2}`;
-    for (const c of clauses(text2)) {
-      onStep(c);
-      const r = await one(now2, c, ai, known);
+    for (const raw of clauses(text2)) {
+      const lead = raw.replace(/\b(above|below|under|on top of|before|after)\b.*$/i, ""), c = it && !kindOf(lead) && /\b(above|below|under|on top of|before|after|top|bottom)\b/i.test(raw) ? raw.replace(/\b(it|that|this)\b(?! section| part)/i, `the ${it}`) : raw, r = await one(now2, c, ai, known);
       if (!r) {
         left.push(c);
         continue;
@@ -5428,7 +5458,7 @@ You are talking to ${name}.`;
       if (hint) messages.at(-1).content.unshift({ type: "text", text: hint });
     }
     let r = { stop: "end" }, error = null;
-    const rebuild = wantsBuild(question) && /\b(build|create|design|start|brand new|new (web)?site)\b/i.test(question), editable = p && small && !fresh && !files.length && !rebuild && (wantsLook(question) || wantsChange(question)) && paths(p.id).find((x2) => x2 === "index.html" || /\.html?$/i.test(x2));
+    const rebuild = wantsBuild(question) && /\b(build|create|design|start|brand new|new (web)?site)\b/i.test(question), editable = p && small && !fresh && !files.length && !rebuild && (wantsLook(question) || wantsChange(question) || wantsPart(question)) && paths(p.id).find((x2) => x2 === "index.html" || /\.html?$/i.test(x2));
     if (editable) {
       const page2 = read2(p.id, editable).toString("utf8"), users = msgs(v.id).filter((m) => m.role === "user").map((m) => m.content), before = users.slice(-3, -1).join(" / ").slice(-300);
       const small1 = async (sys, text3, maxTokens = 2500) => {
@@ -5441,7 +5471,7 @@ You are talking to ${name}.`;
       };
       s.send("working", { path: editable });
       try {
-        const done = await editPage(page2, question, small1, users.join(" ")), rest = [];
+        const done = await editPage(page2, question, small1, users.join(" "), users.slice(-4, -1)), rest = [];
         let now2 = done.html;
         for (const c of done.left) {
           if (!wantsLook(c)) {
@@ -6093,7 +6123,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     d.showModal();
     return d;
   }
-  function menu(anchor, items) {
+  function menu2(anchor, items) {
     document.querySelector(".menu")?.remove();
     const a = document.activeElement;
     const m = h("div", { class: "menu", role: "menu" }, items.filter(Boolean).map(([t, ic, fn, danger]) => h("button", { type: "button", role: "menuitem", class: danger ? "danger" : "", onclick: () => {
@@ -6519,7 +6549,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     const list2 = h("div", { class: "msgs", role: "log", "aria-label": "Conversation", tabindex: "0" }), chips = h("div", { class: "chips" });
     const input = h("textarea", { rows: 1, placeholder: o.placeholder || "Message Claddy AI...", "aria-label": "Message Claddy AI", maxlength: 1e5 });
     const mic = iconBtn("Voice typing", "mic", voice), sendB = h("button", { type: "button", class: "sendb", title: "Send", "aria-label": "Send", onclick: () => abort ? abort.abort() : submit() }, icon("send"));
-    const clip = iconBtn("Add files and more", "plus", () => menu(clip, [
+    const clip = iconBtn("Add files and more", "plus", () => menu2(clip, [
       ["Attach files", "file", () => attach("")],
       ["Attach pictures", "image", () => attach("image/*")],
       ["Use a saved prompt", "star", pickPrompt],
@@ -6883,7 +6913,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     async function load2() {
       const l = await api("GET", "/items?kind=" + kind);
       list2.replaceChildren(...l.length ? l.map((i2) => {
-        const m = iconBtn(`Options for ${i2.title}`, "more", () => menu(m, [...formats.map(([f, t]) => [`Download ${t}`, "download", () => download(`/items/${i2.id}/export?format=${f}`).catch(oops)]), ["Rename", "edit", async () => {
+        const m = iconBtn(`Options for ${i2.title}`, "more", () => menu2(m, [...formats.map(([f, t]) => [`Download ${t}`, "download", () => download(`/items/${i2.id}/export?format=${f}`).catch(oops)]), ["Rename", "edit", async () => {
           const n = await askText("Rename", "Name", i2.title);
           if (n) {
             try {
@@ -7210,7 +7240,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
       refreshMe();
       go(`#/live/${pr.id}`);
     });
-    const more = iconBtn("Chat options", "more", () => menu(more, [
+    const more = iconBtn("Chat options", "more", () => menu2(more, [
       ["Copy conversation", "copy", () => p.copyAll()],
       p.conversationId() && ["Download conversation", "download", () => download(`/conversations/${p.conversationId()}/export`).catch(oops)],
       p.conversationId() && ["Rename", "edit", async () => {
@@ -7450,7 +7480,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
         save.mark();
       }]);
     };
-    const exp = btn("Download", "download", () => menu(exp, [["Word (.docx)", "doc", "docx"], ["Web page (.html)", "html", "html"], ["Markdown (.md)", "file", "md"], ["Plain text (.txt)", "filetext", "txt"]].map(([t, ic, f]) => [t, ic, busy(async () => {
+    const exp = btn("Download", "download", () => menu2(exp, [["Word (.docx)", "doc", "docx"], ["Web page (.html)", "html", "html"], ["Markdown (.md)", "file", "md"], ["Plain text (.txt)", "filetext", "txt"]].map(([t, ic, f]) => [t, ic, busy(async () => {
       await save.flush();
       await download(`/items/${doc.id}/export?format=${f}`);
     })])), "go");
@@ -7496,7 +7526,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
       list2.replaceChildren(...r.length ? r.map((f) => {
         const [ic, path, name] = T2[f.type];
         if (f.type !== "file") return h("div", { class: "li" }, icon(ic), h("a", { class: "grow trunc cover", href: path + f.id }, f.name), h("span", { class: "badge" }, name), h("span", { class: "soft small" }, ago(f.updated)));
-        const m = iconBtn(`Options for ${f.name}`, "more", () => menu(m, [
+        const m = iconBtn(`Options for ${f.name}`, "more", () => menu2(m, [
           ["Ask Claddy about it", "chat", () => {
             store.pending = { files: [f] };
             go("#/chat");
@@ -7555,7 +7585,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     async function load2() {
       const t = q.value.trim(), r = await api("GET", "/conversations" + (t ? "?q=" + encodeURIComponent(t) : ""));
       list2.replaceChildren(...r.length ? r.map((c) => {
-        const m = iconBtn(`Options for ${c.title}`, "more", () => menu(m, [
+        const m = iconBtn(`Options for ${c.title}`, "more", () => menu2(m, [
           ["Rename", "edit", async () => {
             const n = await askText("Rename chat", "Chat name", c.title);
             if (n) {
@@ -8034,7 +8064,7 @@ ${problems.join("\n")}`);
     function drawTree() {
       const cur = open2?.path;
       files.replaceChildren(...proj.files.map((f) => {
-        const m = iconBtn(`Options for ${f.path}`, "more", () => menu(m, [["Rename", "edit", () => rename(f.path)], ["Download", "download", () => download(`/projects/${proj.id}/file?download&path=${encodeURIComponent(f.path)}`).catch(oops)], ["Delete", "trash", () => del2(f.path), true]]));
+        const m = iconBtn(`Options for ${f.path}`, "more", () => menu2(m, [["Rename", "edit", () => rename(f.path)], ["Download", "download", () => download(`/projects/${proj.id}/file?download&path=${encodeURIComponent(f.path)}`).catch(oops)], ["Delete", "trash", () => del2(f.path), true]]));
         return h("li", {}, h("button", { type: "button", "data-p": f.path, class: f.path === cur ? "on" : "", onclick: () => openFile(f.path), title: `${f.path} (${bytes2(f.size)})` }, f.path), m);
       }));
       if (!proj.files.length) files.append(h("li", { class: "soft small" }, "No files yet."));
@@ -8777,7 +8807,7 @@ Return the whole presentation with this change: ${t}` : t));
     async function load2() {
       const l = await api("GET", "/projects");
       grid.replaceChildren(...l.length ? l.map((p) => {
-        const m = iconBtn(`Options for ${p.name}`, "more", () => menu(m, [
+        const m = iconBtn(`Options for ${p.name}`, "more", () => menu2(m, [
           ["Rename", "edit", act(async () => {
             const n = await askText("Rename project", "Project name", p.name);
             if (!n) return false;
@@ -8944,7 +8974,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 8"),
+      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 9"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -9271,8 +9301,8 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         draw();
       }
     };
-    const calc = btn("Calculate", "plus", () => menu(calc, [["Sum", "SUM"], ["Average", "AVERAGE"], ["Lowest", "MIN"], ["Highest", "MAX"], ["Count", "COUNT"]].map(([t, f]) => [t, "sheet", () => quick(f)])), "small"), rc = btn("Rows & columns", "table", () => menu(rc, [["Insert row above", "plus", () => shift("row", 1)], ["Insert column left", "plus", () => shift("col", 1)], ["Delete this row", "trash", () => shift("row", -1), true], ["Delete this column", "trash", () => shift("col", -1), true]]), "small");
-    const exp = btn("Download", "download", () => menu(exp, [["Excel (.xlsx)", "sheet", "xlsx"], ["CSV (.csv)", "filetext", "csv"]].map(([t, ic, f]) => [t, ic, busy(async () => {
+    const calc = btn("Calculate", "plus", () => menu2(calc, [["Sum", "SUM"], ["Average", "AVERAGE"], ["Lowest", "MIN"], ["Highest", "MAX"], ["Count", "COUNT"]].map(([t, f]) => [t, "sheet", () => quick(f)])), "small"), rc = btn("Rows & columns", "table", () => menu2(rc, [["Insert row above", "plus", () => shift("row", 1)], ["Insert column left", "plus", () => shift("col", 1)], ["Delete this row", "trash", () => shift("row", -1), true], ["Delete this column", "trash", () => shift("col", -1), true]]), "small");
+    const exp = btn("Download", "download", () => menu2(exp, [["Excel (.xlsx)", "sheet", "xlsx"], ["CSV (.csv)", "filetext", "csv"]].map(([t, ic, f]) => [t, ic, busy(async () => {
       bar.blur();
       await save.flush();
       await download(`/items/${it.id}/export?format=${f}`);
