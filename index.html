@@ -3330,7 +3330,12 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
   });
 
   // js/online/intent.js
-  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange, wantsLook, wantsPart;
+  function justChat(t) {
+    if (t.length > 140 || /\?/.test(t.replace(/\bhow('?s| are| is)?\s*(you|u|things|it going)[^?]*\?/gi, ""))) return false;
+    const rest = t.replace(/\bfor now\b/gi, " ").replace(/\b(?:thanks|thank you|cheers|ta)\b(?:\s+(?:so much|very much|a lot|again|claddy|mate|friend))*(?:\s+for\s+[^,.!;]*?(?=\s+(?:and|but|now|can|could|please)\b|[,.!;]|$))?/gi, " "), kind = /\b(thanks|thank you|cheers|ta|hi|hiya|hello|hey|bye|goodbye|good (?:morning|afternoon|evening|night)|see you|how are you|how's it going|brilliant|perfect|lovely|amazing|awesome|fantastic|wonderful|great|nice|well done|good job|love it|looks good|cool)\b/i;
+    return kind.test(t) && !/\b(but|except|now|next|please|instead|can you|could you|i want|i need|let'?s)\b/i.test(rest) && !wantsBuild(rest) && !wantsLook(rest) && !wantsChange(rest);
+  }
+  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange, wantsLook, wantsPart, THING_ONLY, wantsWork;
   var init_intent = __esm({
     "js/online/intent.js"() {
       THING = String.raw`(web\s?-?sit\w*|web\s?-?pages?|home\s?page|landing page|web\s?-?apps?|apps?|games?|calculator|quiz|portfolio|online (?:shop|store)|(?:one|single)[- ]page\w*|html(?: page)?)`;
@@ -3342,6 +3347,8 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
       wantsChange = (t) => /\b(add|change|make|turn|put|remove|delete|move|fix|update|replace|build|create|design|write|use|give|bigger|smaller)\b/i.test(t) && !TALK.test(t);
       wantsLook = (t) => t.length < 300 && !TALK.test(t) && !/^\W*(what|which|is|are|does|did|who|where|when)\b/i.test(t) && /\b(colou?r\w*|purple|violet|lilac|red|blue|navy|green|pink|orange|yellow|gold|silver|black|white|gr[ae]y|brown|teal|dark(er)?|light(er)?|bright(er)?|fonts?|bold|italic|underlined?|big(ger)?|large[r]?|small(er)?|background|rounded|cent(er|re)d?|spacing|shadow)\b/i.test(t) && !/\b(add|remove|delete|write|section|buttons? (that|which|to)|image|picture|photo|phone|says?|rename|include|new page|menu|form|words|text to|build|create)\b/i.test(t);
       wantsPart = (t) => t.length < 300 && !TALK.test(t) && /\b(menu|nav\w*|header|footer|side ?bar|above|below|on top of)\b/i.test(t) && !/\b(thanks?|thank you|nice|love|lovely|great|good|looks?|perfect|brilliant)\b/i.test(t);
+      THING_ONLY = new RegExp(String.raw`\b${THING}\b`, "i");
+      wantsWork = (t) => wantsBuild(t) || wantsLook(t) || wantsChange(t) || wantsPart(t) || THING_ONLY.test(t) && !TALK.test(t) && !/\b(i|we) (had|have been|was|were|am|went)\b/i.test(t);
     }
   });
 
@@ -5068,7 +5075,7 @@ addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a
     if (!bye) todo.push("then ask them one friendly question");
     return `[Reply as Claddy, like a friend chatting. In your reply: ${todo.join("; ")}. Do not repeat their words back and do not mention this note.]`;
   }
-  var CHAT_PROMPT, PLAIN, ASSIST, SMALL_CHAT_PROMPT, CHAT_EXAMPLES, NOT_NAMES, nameSaid;
+  var CHAT_PROMPT, PLAIN, ASSIST, SMALL_CHAT_PROMPT, CHAT_EXAMPLES, NOT_NAMES, nameSaid, QUICK_CHAT_PROMPT, QUICK_EXAMPLES, AFTER_PROMPT, AFTER, AFTER_EXAMPLES, saysThanks;
   var init_prompts = __esm({
     "js/online/prompts.js"() {
       CHAT_PROMPT = (userName) => `You are Claddy AI, a friendly, capable assistant with a cheerful purple dragon personality. Be warm, clear and genuinely useful, and answer first without filler. Use Markdown when it helps. Put code in fenced code blocks with the language named.
@@ -5112,6 +5119,22 @@ Today is ${(/* @__PURE__ */ new Date()).toDateString()}.${userName ? ` The perso
         }
         return "";
       };
+      QUICK_CHAT_PROMPT = (name) => `You are Claddy, a cheerful purple dragon and AI helper. Reply to the message like a friend, in one or two short, warm sentences. If they say thanks, always start with "You're welcome!" and stay on that. Do not change the subject. If they ask how you are, answer that first. Do not write code.${name ? ` The person's name is ${name}.` : ""}`;
+      QUICK_EXAMPLES = [
+        ["Thank you Claddy", "You're welcome! I enjoyed helping you with that."],
+        ["That looks brilliant", "I'm so glad you like it! You had a great idea."],
+        ["How are you doing today?", "I'm doing great, thank you for asking! How are you?"],
+        ["Thanks for this", "You're welcome! It was fun to do. What shall we do next?"]
+      ].flatMap(([q, a]) => [{ role: "user", content: q }, { role: "assistant", content: a }]);
+      AFTER_PROMPT = `You are Claddy, a cheerful purple dragon who builds websites with a friend. You are told what they asked and what really happened. Reply in one or two short, warm sentences: say what happened, then ask one simple question about what to do next. Say only what really happened. No code.`;
+      AFTER = (asked, what) => `They asked: ${asked.slice(0, 200)}
+What happened: ${what.slice(0, 300)}`;
+      AFTER_EXAMPLES = [
+        [AFTER("Build a website for my cafe", "The new page is ready in Live Preview."), "Yes, we did it! Your cafe website is ready, have a look on the right. What shall we change first?"],
+        [AFTER("Remove the gallery", "This page has no gallery, so there was nothing to remove."), "I looked, but there is no gallery on your page, so nothing changed. Would you like me to add one?"],
+        [AFTER("Make the buttons green", "Look changed for: buttons."), "All done, your buttons are green now! Do you like how they look?"]
+      ].flatMap(([q, a]) => [{ role: "user", content: q }, { role: "assistant", content: a }]);
+      saysThanks = (t) => /\b(thanks|thank you|thankyou|cheers|ta)\b/i.test(t);
     }
   });
 
@@ -5391,7 +5414,8 @@ ${t}
       out += t;
       s.send("text", { text: t });
     };
-    if (p) {
+    const quick = small && !files.length && !b.webSearch && (p ? justChat(question) || !wantsWork(question) && (filesOf(p.id).length ? !question.includes("?") : !msgs(v.id).some((m) => m.role === "user" && wantsBuild(m.content))) : justChat(question) && saysThanks(question));
+    if (p && !quick) {
       fresh = !filesOf(p.id).length;
       system = (small ? SMALL_BUILD_PROMPT : BUILD_PROMPT) + personal();
       messages.at(-1).content.unshift({ type: "text", text: projectText(p.id, small) });
@@ -5451,14 +5475,22 @@ ${t}
       parser.quiet = () => new BlockParser({ ...h2, onText() {
       } }, () => paths(p.id));
     }
-    if (small && !p) {
+    if (small && (!p || quick)) {
       const name = nameSaid(msgs(v.id).filter((m) => m.role === "user").map((m) => m.content || "")) || (profile().name === "Guest" ? "" : profile().name), hint = files.length || b.webSearch ? "" : chatHint(question, name);
       if (name) system += `
 You are talking to ${name}.`;
-      if (hint) messages.at(-1).content.unshift({ type: "text", text: hint });
+      if (quick) {
+        system = QUICK_CHAT_PROMPT(name) + (p ? " You are chatting while you build a website together. You have changed nothing just now, so never say that you did. If they seem to want something on their page, ask which part." : "");
+        if (saysThanks(question)) messages.splice(0, messages.length - 1);
+        else {
+          messages.splice(0, Math.max(0, messages.length - 5));
+          if (messages[0].role === "assistant") messages.shift();
+          for (const m of messages.slice(0, -1)) for (const c of m.content) if (c.text) c.text = c.text.replace(/```[\s\S]*?(```|$)/g, "").slice(0, 300) || "OK";
+        }
+      } else if (hint) messages.at(-1).content.unshift({ type: "text", text: hint });
     }
     let r = { stop: "end" }, error = null;
-    const rebuild = wantsBuild(question) && /\b(build|create|design|start|brand new|new (web)?site)\b/i.test(question), editable = p && small && !fresh && !files.length && !rebuild && (wantsLook(question) || wantsChange(question) || wantsPart(question)) && paths(p.id).find((x2) => x2 === "index.html" || /\.html?$/i.test(x2));
+    const rebuild = wantsBuild(question) && /\b(build|create|design|start|brand new|new (web)?site)\b/i.test(question), editable = p && small && !quick && !fresh && !files.length && !rebuild && (wantsLook(question) || wantsChange(question) || wantsPart(question)) && paths(p.id).find((x2) => x2 === "index.html" || /\.html?$/i.test(x2));
     if (editable) {
       const page2 = read2(p.id, editable).toString("utf8"), users = msgs(v.id).filter((m) => m.role === "user").map((m) => m.content), before = users.slice(-3, -1).join(" / ").slice(-300);
       const small1 = async (sys, text3, maxTokens = 2500) => {
@@ -5504,12 +5536,12 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
       }
     }
     if (!look2 && !error && !signal.aborted) try {
-      r = await ask({ model, system, messages, signal, examples: !small ? [] : !p ? CHAT_EXAMPLES : [], maxTokens: p ? 4500 : 1500, onText: (t) => parser ? parser.push(t) : onText(t), onStatus: (t) => s.send("status", { text: t }) });
+      r = await ask({ model, system, messages, signal, examples: quick ? QUICK_EXAMPLES : !small ? [] : !p ? CHAT_EXAMPLES : [], maxTokens: quick ? justChat(question) ? 120 : 250 : p ? 4500 : 1500, onText: (t) => parser ? parser.push(t) : onText(t), onStatus: (t) => s.send("status", { text: t }) });
     } catch (e) {
       error = e;
     }
     let cut = parser?.end();
-    const job2 = p && small && !changed.length && !cut && !error && !signal.aborted && (wantsBuild(question) || (fresh ? !question.trim().endsWith("?") && !chatHint(question, "") : wantsChange(question) || wantsLook(question)));
+    const job2 = p && small && !quick && !changed.length && !cut && !error && !signal.aborted && (wantsBuild(question) || (fresh ? !question.trim().endsWith("?") && !chatHint(question, "") : wantsChange(question) || wantsLook(question)));
     if (job2) {
       s.send("status", { text: "Writing the code" });
       const again = parser.quiet(), asked = msgs(v.id).filter((m) => m.role === "user").slice(fresh ? -3 : -1).map((m) => m.content).join(". ");
@@ -5522,8 +5554,22 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
       if (!cut && !changed.length && !error && !signal.aborted) problems.push(fresh ? "Claddy did not write any code this time, so nothing was built. Press Try again, choose Smart or Expert in the top menu, or start from one of the ready-made designs." : 'Your page has not changed, whatever Claddy says here. Press Try again, or ask for one small change, such as "make the heading purple".');
     }
     if (cut) problems.push(`${cut} was not finished, so it was not saved.${small ? " Try asking for something smaller." : ""}`);
-    if (p && !error && !changed.length && small && filesOf(p.id).some((f) => f.size > 9e3)) problems.push("This project has files that are too long for the AI on this device to change. You can edit them in Code view.");
-    const n = [signal.aborted ? "Stopped." : error ? "" : note(r.stop), ...problems].filter(Boolean).join(" ");
+    if (p && !quick && !error && !changed.length && small && filesOf(p.id).some((f) => f.size > 9e3)) problems.push("This project has files that are too long for the AI on this device to change. You can edit them in Code view.");
+    if (p && small && !quick && !error && !signal.aborted && (changed.length || look2 && problems.length)) {
+      let said = "";
+      const what = problems.join(" ") || (fresh ? "The new page is ready in Live Preview." : "The page was changed as they asked.");
+      try {
+        await ask({ model, system: AFTER_PROMPT, signal, examples: AFTER_EXAMPLES, maxTokens: 120, messages: [{ role: "user", content: [{ type: "text", text: AFTER(question, fresh && changed.length ? `The new page is ready in Live Preview. ${problems.join(" ")}` : what) }] }], onText: (t) => {
+          said += t;
+        }, onStatus: (t) => s.send("status", { text: t }) });
+      } catch (e) {
+        if (e.name !== "AbortError") console.error("[ai] reply", e);
+        said = "";
+      }
+      said = said.trim();
+      if (said && said.length < 600 && !/```|<\/?[a-z!][^>]*>/i.test(said)) onText(`${out.trim() ? "\n\n" : ""}${said}`);
+    }
+    const n = [signal.aborted ? "Stopped." : error || quick ? "" : note(r.stop), ...problems].filter(Boolean).join(" ");
     if (p && changed.length) version(p.id, question.slice(0, 100) || "AI change");
     if ((out.trim() || changed.length || n) && T.conversations.has(v.id)) {
       const meta = { model: model.name, ...sources.length && { sources }, ...changed.length && { files: changed, undo: undo || void 0 }, ...n && { note: n } };
@@ -6548,7 +6594,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     let conv = o.conversationId || null, attachments2 = [], web = false, abort = null, stopMic = null, stuck = true;
     const list2 = h("div", { class: "msgs", role: "log", "aria-label": "Conversation", tabindex: "0" }), chips = h("div", { class: "chips" });
     const input = h("textarea", { rows: 1, placeholder: o.placeholder || "Message Claddy AI...", "aria-label": "Message Claddy AI", maxlength: 1e5 });
-    const mic = iconBtn("Voice typing", "mic", voice), sendB = h("button", { type: "button", class: "sendb", title: "Send", "aria-label": "Send", onclick: () => abort ? abort.abort() : submit() }, icon("send"));
+    const mic = iconBtn("Voice typing", "mic", voice), sendB = h("button", { type: "button", class: "sendb", title: "Send", "aria-label": "Send", onclick: () => abort && !input.value.trim() ? abort.abort() : submit() }, icon("send"));
     const clip = iconBtn("Add files and more", "plus", () => menu2(clip, [
       ["Attach files", "file", () => attach("")],
       ["Attach pictures", "image", () => attach("image/*")],
@@ -6570,7 +6616,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       const quick = store.me.user.settings.sendOnEnter !== false;
       if (quick ? !e.shiftKey : e.ctrlKey || e.metaKey) {
         e.preventDefault();
-        if (!abort) submit();
+        if (!abort || input.value.trim()) submit();
       }
     });
     input.addEventListener("paste", (e) => {
@@ -6674,8 +6720,8 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       return bubble("bot", h("strong", { class: "who" }, meta.agent || "Claddy AI"), text2 && richText(text2, { preview: !o.live }), filesEl(meta), sourcesEl(meta.sources), meta.note && h("p", { class: "mnote" }, icon("info"), meta.note), text2 && acts);
     }
     function welcome() {
-      const ideas = o.live ? ["Build a one-page website for my business", "Make a colourful quiz game about space", "Create a tip calculator app", "Design a photography portfolio"] : ["Help me write a polite email asking for a refund", "Explain how compound interest works", "Plan a week of easy family dinners", "Give me ideas for a birthday party"];
-      return h("div", { class: "welcome" }, h("img", { src: AV, alt: "" }), h("h2", {}, o.live ? "What shall we build?" : "Hi, I'm Claddy. What can I help with?"), h("p", { class: "soft" }, o.live ? "Describe your website or app. I will build it on the right while we talk." : "Ask a question, attach a file or picture, or start with one of these."), needsAI(), h("div", { class: "ideas" }, ideas.map((t) => h("button", { type: "button", class: "idea", onclick: () => {
+      const ideas = o.live ? ["Build a one-page website for my business", "Make a colourful quiz game about space", "Create a tip calculator app", "Design a photography portfolio"] : ["Hello Claddy! How are you doing today?", "Help me write a polite email asking for a refund", "Explain how compound interest works", "Give me ideas for a birthday party"];
+      return h("div", { class: "welcome" }, h("img", { src: AV, alt: "" }), h("h2", {}, o.live ? "Hello! How are you doing today?" : "Hello, I'm Claddy. How are you doing today?"), h("p", { class: "soft" }, o.live ? "Have a chat with me, or tell me about the website you would like. It appears on the right while we talk." : "Say hello and have a chat, or tell me what you would like to do."), needsAI(), h("div", { class: "ideas" }, ideas.map((t) => h("button", { type: "button", class: "idea", onclick: () => {
         input.value = t;
         grow();
         input.focus();
@@ -6685,53 +6731,81 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       list2.replaceChildren(...messages.length ? messages.map((m, i2) => m.role === "user" ? userMsg(m.content, m.attachments) : botMsg(m.content, m.meta, i2 === messages.length - 1)) : [welcome()]);
       requestAnimationFrame(() => messages.length ? down(true) : list2.scrollTop = 0);
     }
+    function button() {
+      const stop = abort && !input.value.trim(), t = stop ? "Stop" : "Send";
+      if (sendB.title === t && sendB.firstChild) return;
+      sendB.replaceChildren(icon(stop ? "stop" : "send"));
+      sendB.title = t;
+      sendB.setAttribute("aria-label", t);
+    }
+    input.addEventListener("input", button);
     async function submit(textIn) {
       const text2 = (textIn ?? input.value).trim();
-      if (abort || !text2 && !attachments2.length) return input.focus();
+      if (!text2 && !attachments2.length) return input.focus();
       stopMic?.();
       const files = attachments2;
       attachments2 = [];
       input.value = "";
       grow();
+      button();
       drawChips();
       if (!list2.querySelector(".msg")) list2.replaceChildren();
       list2.querySelector('.acts [aria-label="Try again"]')?.remove();
-      list2.append(userMsg(text2, files));
+      const mine = userMsg(text2, files);
+      list2.append(mine);
       stuck = true;
       down(true);
+      if (abort) {
+        const wait = h("p", { class: "soft small waiting", role: "status" }, "Claddy will answer this as soon as he is free.");
+        (mine.querySelector(".bub") || mine).append(wait);
+        queue2.push({ text: text2, files, mine, wait });
+        button();
+        return;
+      }
+      return deliver2({ text: text2, files, mine });
+    }
+    const queue2 = [];
+    function next() {
+      if (abort || !queue2.length || !el.isConnected) return;
+      const q = queue2.shift();
+      q.wait.remove();
+      deliver2(q);
+    }
+    async function deliver2({ text: text2, files, mine }) {
       if (!o.live && o.onBuild && wantsBuild(text2)) {
         const send = () => {
           ask2.remove();
-          return run({ text: text2, attachments: files.map((f) => f.id) });
+          return run({ text: text2, attachments: files.map((f) => f.id) }, mine);
         };
         const ask2 = bubble("bot offer", h("strong", { class: "who" }, "Claddy AI"), h("p", {}, "Yes, let's build it! I make websites in Live Preview, so you can watch it appear."), h("div", { class: "row tight" }, btn("Build it now", "eye", () => {
           if (!abort) o.onBuild(text2, files);
         }, "go small"), btn("Just answer here", "chat", () => {
           if (!abort) send();
         }, "small")));
-        list2.append(ask2);
+        mine.after(ask2);
         down(true);
-        return;
+        return next();
       }
-      const ok2 = await run({ text: text2, attachments: files.map((f) => f.id) });
+      const ok2 = await run({ text: text2, attachments: files.map((f) => f.id) }, mine);
       if (ok2 === "unsent") {
-        input.value = text2;
-        attachments2 = files;
+        input.value = [text2, ...queue2.map((q) => q.text), input.value].filter(Boolean).join("\n");
+        attachments2 = [...files, ...queue2.flatMap((q) => q.files), ...attachments2];
+        mine.remove();
+        for (const q of queue2.splice(0)) q.mine.remove();
         grow();
         drawChips();
-        list2.lastElementChild?.remove();
+        button();
       }
     }
-    async function run(body) {
+    async function run(body, after) {
       if (body.retry) list2.querySelector(".msg.bot:last-child")?.remove();
       abort = new AbortController();
       const mine = abort;
-      sendB.replaceChildren(icon("stop"));
-      sendB.title = "Stop";
-      sendB.setAttribute("aria-label", "Stop");
+      button();
       let text2 = "", frame = 0, started = false, saved2 = null, steps2 = null;
       const answer = h("div", { class: "md typing" }), status = h("p", { class: "soft small" }, "Thinking…"), live = bubble("bot", h("strong", { class: "who" }, "Claddy AI"), answer, status);
-      list2.append(live);
+      if (after?.isConnected) after.after(live);
+      else list2.append(live);
       down(true);
       const step = (path) => {
         if (!steps2) {
@@ -6817,9 +6891,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       } finally {
         cancelAnimationFrame(frame);
         abort = null;
-        sendB.replaceChildren(icon("send"));
-        sendB.title = "Send";
-        sendB.setAttribute("aria-label", "Send");
+        button();
         steps2?.el.querySelector("progress")?.remove();
         for (const r of steps2?.rows.values() || []) if (r.querySelector(".wait")) tick2(r, false);
         refreshMe();
@@ -6827,6 +6899,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         else live.remove();
         down();
         o.onFinish?.(saved2);
+        setTimeout(next);
       }
       return "sent";
     }
@@ -7938,6 +8011,12 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
       projectId: () => proj?.id,
       ensureProject: async (text2) => {
         await saver.flush();
+        if (proj?.name === "My project" && !proj.files?.length && wantsBuild(text2)) {
+          try {
+            await api("PATCH", `/projects/${proj.id}`, { name: nameFrom(text2) });
+          } catch {
+          }
+        }
         if (!proj) await adopt(await api("POST", "/projects", { name: nameFrom(text2) }));
         return proj.id;
       },
@@ -7956,6 +8035,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
       onRestored: () => sync(true).catch(oops)
     });
     const nameFrom = (t = "") => {
+      if (!wantsBuild(t)) return "My project";
       const s = t.replace(/^(please\s+)?(can you\s+)?(build|create|make|design)\s+(me\s+)?(an?\s+)?/i, "").replace(/[.!?\n][\s\S]*$/, "").slice(0, 48).trim();
       return s ? s[0].toUpperCase() + s.slice(1) : "My project";
     };
@@ -8258,6 +8338,7 @@ ${problems.join("\n")}`);
       init_ui();
       init_chatpanel();
       init_deliver();
+      init_intent();
       init_backend();
       init_env();
       init_preview();
@@ -8974,7 +9055,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 9"),
+      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 10"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
