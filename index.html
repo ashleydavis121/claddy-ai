@@ -1279,7 +1279,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
                 byteOffset /= 2;
               }
             }
-            function read2(buf, i22) {
+            function read3(buf, i22) {
               if (indexSize === 1) {
                 return buf[i22];
               } else {
@@ -1290,7 +1290,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
             if (dir) {
               let foundIndex = -1;
               for (i2 = byteOffset; i2 < arrLength; i2++) {
-                if (read2(arr, i2) === read2(val, foundIndex === -1 ? 0 : i2 - foundIndex)) {
+                if (read3(arr, i2) === read3(val, foundIndex === -1 ? 0 : i2 - foundIndex)) {
                   if (foundIndex === -1) foundIndex = i2;
                   if (i2 - foundIndex + 1 === valLength) return foundIndex * indexSize;
                 } else {
@@ -1303,7 +1303,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
               for (i2 = byteOffset; i2 >= 0; i2--) {
                 let found = true;
                 for (let j = 0; j < valLength; j++) {
-                  if (read2(arr, i2 + j) !== read2(val, j)) {
+                  if (read3(arr, i2 + j) !== read3(val, j)) {
                     found = false;
                     break;
                   }
@@ -2551,14 +2551,14 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   function adjustRefs(f, axis, i2, n) {
     const row = axis === "row";
-    const one = (ref) => {
+    const one2 = (ref) => {
       const m = ref.match(/^(\$?)([A-Za-z]{1,3})(\$?)(\d+)$/), p = row ? +m[4] - 1 : colIndex(m[2]);
       return { m, p };
     };
     const text2 = ({ m }, p) => row ? `${m[1]}${m[2]}${m[3]}${p + 1}` : `${m[1]}${colName(p)}${m[3]}${m[4]}`;
     return f.replace(/"(?:[^"]|"")*"|\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?(?![\w(])/g, (t) => {
       if (t[0] === '"') return t;
-      const [a, b] = t.split(":").map(one);
+      const [a, b] = t.split(":").map(one2);
       if (n > 0) {
         const up = (x2) => text2(x2, x2.p >= i2 ? x2.p + 1 : x2.p);
         return b ? `${up(a)}:${up(b)}` : up(a);
@@ -3329,6 +3329,21 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     }
   });
 
+  // js/online/intent.js
+  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange, wantsLook;
+  var init_intent = __esm({
+    "js/online/intent.js"() {
+      THING = String.raw`(web\s?-?sit\w*|web\s?-?pages?|home\s?page|landing page|web\s?-?apps?|apps?|games?|calculator|quiz|portfolio|online (?:shop|store)|(?:one|single)[- ]page\w*|html(?: page)?)`;
+      MAKE = String.raw`(?:build|biuld|bulid|buld|make|mak|create|creat|design|code|generate|develop|do|start)(?:ing)?`;
+      ASK = new RegExp(String.raw`\b${MAKE}\b[^.?!\n]{0,60}?\b${THING}\b`, "i");
+      WANT = new RegExp(String.raw`\b(?:i want|i need|i'd like|i would like|give me|can i have)\b[^.?!\n]{0,20}?\ban?\b[^.?!\n]{0,40}?\b${THING}\b`, "i");
+      TALK = new RegExp(String.raw`\b(?:how (?:do|does|can|would|should|to|much|long|did)|why|what (?:is|are|does|makes|should)|should i|tell me about|explain|(?:names?|ideas?|plan|text|words|slogans?|advice|tips?|list) (?:for|about|on))\b`, "i");
+      wantsBuild = (t) => t.length < 3e3 && !TALK.test(t) && (ASK.test(t) || WANT.test(t));
+      wantsChange = (t) => /\b(add|change|make|turn|put|remove|delete|move|fix|update|replace|build|create|design|write|use|give|bigger|smaller)\b/i.test(t) && !TALK.test(t);
+      wantsLook = (t) => t.length < 300 && !TALK.test(t) && !/^\W*(what|which|is|are|does|did|who|where|when)\b/i.test(t) && /\b(colou?r\w*|purple|violet|lilac|red|blue|navy|green|pink|orange|yellow|gold|silver|black|white|gr[ae]y|brown|teal|dark(er)?|light(er)?|bright(er)?|fonts?|bold|italic|underlined?|big(ger)?|large[r]?|small(er)?|background|rounded|cent(er|re)d?|spacing|shadow)\b/i.test(t) && !/\b(add|remove|delete|write|section|buttons? (that|which|to)|image|picture|photo|phone|says?|rename|include|new page|menu|form|words|text to|build|create)\b/i.test(t);
+    }
+  });
+
   // js/online/look.js
   function colourOf(t) {
     const m = t.match(COLOUR);
@@ -3341,40 +3356,47 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     const doc = new DOMParser().parseFromString(html, "text/html"), t = tidy(text2);
     return PARTS.filter((p) => p[1].test(t) && p[0] !== "page").map((p) => ({ name: p[0], sel: find(doc, p) }));
   }
-  function quickLook(text2, html) {
+  function quickLook(text2, html, own2 = () => "") {
     const t = tidy(text2);
     if (t.length > 160 || /\b(font|bold|italic|underlin|big|larg|small|round|cent(er|re)|spac|shadow|border|gradient|hover|except|but not|not)/i.test(t)) return null;
     const doc = new DOMParser().parseFromString(html, "text/html"), rules = [], missing = [];
-    let waiting = [];
-    const put2 = ({ part, words, back }, colour) => {
-      const sel = find(doc, part);
+    let waiting = [], last2 = [];
+    const put3 = ({ part, words, back }, colour) => {
+      const sel = part[1] ? find(doc, part) : part[2][0];
       if (!sel) {
         missing.push(part[0]);
         return;
       }
       const all = (tail) => sel.split(",").map((s) => s.trim() + tail).join(", ");
-      if (words || part[3] === "text" && !back) rules.push(`${sel}${part[0] === "page" || part[3] === "text" ? "" : `, ${all(" *")}`} { color: ${colour}; }`);
+      if (words || part[3] === "text" && !back) rules.push(`${sel}${part[3] === "text" ? "" : `, ${all(" *")}`} { color: ${colour}; }`);
       else rules.push(`${sel} { background: ${colour}; }`);
     };
     for (const bit of t.split(/\s*(?:,|;|\band\b|&|\bthen\b|\n)\s*/i).filter((x2) => x2.trim())) {
       const colour = colourOf(bit), words = /\b(text|writing|words|letters|lettering)\b/i.test(bit), back = /\bbackgrounds?\b/i.test(bit);
       let hit = PARTS.filter((p) => p[1].test(bit));
       if (hit.length > 1) hit = hit.filter((p) => p[0] !== "page");
-      if (!hit.length && back && colour) hit = [PARTS.at(-1)];
+      const mine = (!hit.length || hit.every((p) => p[0] === "boxes")) && own2(bit);
+      if (mine) hit = [["that section", null, [mine], "back"]];
+      if (!hit.length && words && colour && last2.length) {
+        last2.forEach((w) => put3({ ...w, words: true }, colour));
+        continue;
+      }
+      if (!hit.length && colour && (back || words)) hit = [PARTS.at(-1)];
       if (!hit.length) {
         if (colour && waiting.length) {
-          waiting.forEach((w) => put2(w, colour));
+          waiting.forEach((w) => put3(w, colour));
           waiting = [];
           continue;
         }
         return null;
       }
       const jobs = hit.map((part) => ({ part, words, back }));
+      last2 = jobs;
       if (!colour) {
         waiting.push(...jobs);
         continue;
       }
-      [...waiting, ...jobs].forEach((j) => put2(j, colour));
+      [...waiting, ...jobs].forEach((j) => put3(j, colour));
       waiting = [];
     }
     return waiting.length || !(rules.length || missing.length) ? null : { css: rules.join("\n"), missing };
@@ -3400,18 +3422,324 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     }
   });
 
-  // js/online/intent.js
-  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange, wantsLook;
-  var init_intent = __esm({
-    "js/online/intent.js"() {
-      THING = String.raw`(web\s?-?sit\w*|web\s?-?pages?|home\s?page|landing page|web\s?-?apps?|apps?|games?|calculator|quiz|portfolio|online (?:shop|store)|(?:one|single)[- ]page\w*|html(?: page)?)`;
-      MAKE = String.raw`(?:build|biuld|bulid|buld|make|mak|create|creat|design|code|generate|develop|do|start)(?:ing)?`;
-      ASK = new RegExp(String.raw`\b${MAKE}\b[^.?!\n]{0,60}?\b${THING}\b`, "i");
-      WANT = new RegExp(String.raw`\b(?:i want|i need|i'd like|i would like|give me|can i have)\b[^.?!\n]{0,20}?\ban?\b[^.?!\n]{0,40}?\b${THING}\b`, "i");
-      TALK = new RegExp(String.raw`\b(?:how (?:do|does|can|would|should|to|much|long|did)|why|what (?:is|are|does|makes|should)|should i|tell me about|explain|(?:names?|ideas?|plan|text|words|slogans?|advice|tips?|list) (?:for|about|on))\b`, "i");
-      wantsBuild = (t) => t.length < 3e3 && !TALK.test(t) && (ASK.test(t) || WANT.test(t));
-      wantsChange = (t) => /\b(add|change|make|turn|put|remove|delete|move|fix|update|replace|build|create|design|write|use|give|bigger|smaller)\b/i.test(t) && !TALK.test(t);
-      wantsLook = (t) => t.length < 300 && !TALK.test(t) && !/^\W*(what|which|is|are|does|did|who|where|when)\b/i.test(t) && /\b(colou?r\w*|purple|violet|lilac|red|blue|navy|green|pink|orange|yellow|gold|silver|black|white|gr[ae]y|brown|teal|dark(er)?|light(er)?|bright(er)?|fonts?|bold|italic|underlined?|big(ger)?|large[r]?|small(er)?|background|rounded|cent(er|re)d?|spacing|shadow)\b/i.test(t) && !/\b(add|remove|delete|write|section|buttons? (that|which|to)|image|picture|photo|phone|prices?|says?|rename|include|new page|menu|form|words|text to|build|create)\b/i.test(t);
+  // js/online/pieces.js
+  function blocks(d) {
+    let b = d.body;
+    for (let i2 = 0; i2 < 3; i2++) {
+      const k = [...b.children].filter((e) => !skip(e));
+      if (k.length === 1 && k[0].children.length > 1 && /^(DIV|MAIN)$/.test(k[0].tagName)) b = k[0];
+      else break;
+    }
+    return [...b.children].filter((e) => !skip(e)).flatMap((e) => e.tagName === "MAIN" || e.classList.contains("claddy-row") || e.classList.contains("claddy-main") ? [...e.children].flatMap((c) => c.classList.contains("claddy-main") ? [...c.children] : [c]).filter((c) => !skip(c)) : [e]);
+  }
+  function spot(d, t) {
+    for (const [k, re] of KIND) if (re.test(t)) {
+      const e = d.querySelector(SEL[k]);
+      if (e) return e;
+    }
+    const words = (t.match(/[a-z]{4,}/gi) || []).filter((w) => !COMMON.test(w.toLowerCase())).map(stem);
+    let best = null, top = 0;
+    for (const e of blocks(d).filter(isBox)) {
+      const hs = [head(e)?.textContent || "", e.id, e.className].join(" ").match(/[a-z]{4,}/gi) || [], n = hs.map(stem).filter((w) => w.length > 2 && words.includes(w)).length;
+      if (n > top) {
+        top = n;
+        best = e;
+      }
+    }
+    return best;
+  }
+  function read(answer, tag) {
+    const raw = answer.match(/```\w*\s*\n([\s\S]*?)(?:```|$)/)?.[1] ?? answer, d = parse(raw);
+    d.querySelectorAll("script, style, link, meta, title").forEach((e) => e.remove());
+    const root = d.querySelector(tag) || (d.body.children.length === 1 && /^(SECTION|DIV|HEADER|FOOTER|ASIDE|ARTICLE|NAV)$/.test(d.body.firstElementChild.tagName) ? d.body.firstElementChild : d.body);
+    return root.querySelector("*") || raw !== answer && textOf(root) ? root : null;
+  }
+  function noInvented(html, known) {
+    const t = textOf(parse(html).body);
+    let out = html, n = 0;
+    for (const x2 of phones(t)) if (!known.replace(/\D/g, "").includes(x2.replace(/\D/g, ""))) {
+      out = out.split(x2).join("[your phone number]");
+      n++;
+    }
+    for (const x2 of mails(t)) if (!known.toLowerCase().includes(x2.toLowerCase())) {
+      out = out.split(x2).join("[your email]");
+      n++;
+    }
+    return { html: out.replace(/href="(?:tel|mailto):[^"]*\[[^"]*"/gi, 'href="#"').replace(/href="(tel|mailto):([^"]*)"/gi, (m, k, v) => known.replace(/\s/g, "").toLowerCase().includes(v.replace(/\s/g, "").toLowerCase()) || !n ? m : 'href="#"'), n };
+  }
+  async function piece(ai, tag, asks, known, good) {
+    for (const more of ["", "\nReply with the html code block only."]) {
+      const root = read(await ai(PIECE, asks + more), tag);
+      if (!root) continue;
+      const inner = noInvented(root.innerHTML, known).html.trim();
+      if (good(inner)) return inner;
+    }
+    return null;
+  }
+  async function one(html, t, ai, known) {
+    const d = parse(html), low = t.toLowerCase();
+    let m;
+    if ((m = t.match(/\b(?:main )?(?:heading|title|headline)\b[^"“]*?\b(?:to say|to read|to|say|says|as)\s+["“']?(.+?)["”']?\s*$/i)) && !/\b(add|remove|delete)\b/i.test(t) && d.querySelector("h1")) {
+      const rest2 = m[1].trim();
+      if (!colourOf(rest2) || /\w/.test(rest2.replace(new RegExp(String.raw`\b(dark|deep|light|bright|pale|navy|royal|sky|hot|a|the|be|in|nice|colou?r|${rest2.match(/\w+$/)?.[0] || ""})\b`, "gi"), ""))) {
+        const target2 = spot(d, t.replace(m[1], "")), h2 = target2 && isBox(target2) && head(target2) || d.querySelector("h1");
+        h2.textContent = rest2;
+        return { html: print2(d), say: "the heading" };
+      }
+    }
+    if (!/\b(add|remove|delete|include|insert|put)\b/i.test(t)) {
+      const np = phones(t), nm = mails(t), page2 = textOf(d.body);
+      let n = 0;
+      if (np.length === 1) {
+        for (const x2 of /* @__PURE__ */ new Set([...phones(page2), "[your phone number]"])) if (x2 !== np[0]) n += swapText(d, x2, np[0]);
+      }
+      if (nm.length === 1) {
+        for (const x2 of /* @__PURE__ */ new Set([...mails(page2), "[your email]"])) if (x2 !== nm[0]) n += swapText(d, x2, nm[0]);
+      }
+      if (n) {
+        d.querySelectorAll('a[href^="tel:"]').forEach((a) => np[0] && a.setAttribute("href", `tel:${np[0].replace(/\s/g, "")}`));
+        d.querySelectorAll('a[href^="mailto:"]').forEach((a) => nm[0] && a.setAttribute("href", `mailto:${nm[0]}`));
+        return { html: print2(d), say: "the contact details" };
+      }
+      if (/\bdollars?\b.*\bpounds?\b|\$\s*(to|with|into)\s*£/i.test(t) && swapText(d, "$", "£")) return { html: print2(d), say: "the money signs" };
+      if ((m = t.match(/\b(?:change|replace|swap|rename)\s+(?:the (?:words?|text|price|name)\s+)?["“']?(.+?)["”']?\s+(?:to say|to|with|for)\s+["“']?(.+?)["”']?\s*$/i)) && m[1].length > 1 && !colourOf(m[2])) {
+        const from = m[1].replace(/^(the|my)\s+/i, "");
+        if (!kindOf(from) && swapText(d, from, m[2])) return { html: print2(d), say: `"${from}" to "${m[2]}"` };
+      }
+      let used2 = false;
+      const own2 = (bit) => {
+        const e = spot(d, bit);
+        if (!e || !isBox(e)) return "";
+        if (!/^[a-z][\w-]*$/i.test(e.id)) e.id = slug(e);
+        used2 = true;
+        return `#${e.id}`;
+      };
+      const q = quickLook(t, html, own2);
+      if (q) {
+        const look2 = q.css && addLook(used2 ? print2(d) : html, q.css);
+        const problem = q.missing.length ? `This page has no ${q.missing.join(" or ")} yet. Ask me to add one first.` : look2 ? "" : "Your page already looks like that.";
+        return look2 ? { html: look2.html, look: look2.names, problem } : { problem };
+      }
+    }
+    if (wantsLook(t)) return null;
+    let where = "", ref = null, rest = t;
+    if (m = t.match(/\b(above|before|over|below|under|underneath|beneath|after)\s+(?:the\s+)?(.+)$/i)) {
+      ref = spot(d, m[2]);
+      if (ref) {
+        where = /above|before|over/i.test(m[1]) ? "before" : "after";
+        rest = t.slice(0, m.index);
+      }
+    }
+    if (/\b(remove|delete|get rid of|take (?:out|away|off))\b/.test(low) && !/\b(from|in|on|inside)\s+(the|my)\b/.test(low)) {
+      const e = spot(d, rest);
+      if (!e) return null;
+      if (e.contains(d.querySelector("h1")) && !kindOf(rest)) return null;
+      const say = nameOf(e);
+      e.remove();
+      return { html: print2(d), gone: say };
+    }
+    if (/\bmove\b/.test(low)) {
+      const e = spot(d, rest);
+      if (!e) return null;
+      if (!ref) {
+        const all2 = blocks(d).filter(isBox);
+        if (/\btop\b/.test(low)) {
+          ref = all2.find((x2) => x2 !== e);
+          where = "before";
+        } else if (/\b(bottom|end)\b/.test(low)) {
+          ref = all2.filter((x2) => x2 !== e).at(-1);
+          where = "after";
+        }
+      }
+      if (!ref || ref === e) return null;
+      put2(d, e, where, ref);
+      return { html: print2(d), moved: nameOf(e) };
+    }
+    const adding = /\b(add|insert|include|put|need|want|create|give)\b/.test(low), inside = t.match(/\b(?:to|in|into|inside|on)\s+(?:the|my)\s+(.+)$/i), into = inside && spot(d, inside[1]);
+    let kind = adding && !into ? kindOf(rest) : "";
+    if (kind && !/\b(?:an?|new|the|my)\s+(?:\w+\s+){0,3}(?:header|banner|footer|menu|nav\w*|side ?-?bar)\b|^\W*(?:add|insert|include|put)\s+(?:header|footer|menu|side)/i.test(rest)) kind = "";
+    const be = adding && !into && !kind && d.body ? spot(d, rest.replace(/\bwith\b.*$/i, "")) : null, target = into || (kind ? d.querySelector(SEL[kind]) : adding ? be : spot(d, t));
+    if (kind === "menu" && !target) {
+      const secs = blocks(d).filter((e) => isBox(e) && head(e));
+      if (!secs.length) return { problem: "There are no sections to link to yet. Add a section first." };
+      const nav2 = d.createElement("nav");
+      nav2.className = "claddy-menu";
+      for (const s of secs) {
+        s.id ||= textOf(head(s)).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "part";
+        const a = d.createElement("a");
+        a.href = `#${s.id}`;
+        a.textContent = textOf(head(s)).slice(0, 30);
+        nav2.append(a, " ");
+      }
+      style(d, ".claddy-menu { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; padding: 14px 20px; background: rgba(0, 0, 0, .35); }\n.claddy-menu a { color: #fff; text-decoration: none; font-weight: bold; }\n.claddy-menu a:hover { text-decoration: underline; }");
+      const h2 = d.querySelector(SEL.header);
+      if (h2) h2.after(nav2);
+      else d.body.prepend(nav2);
+      return { html: print2(d), added: "a menu" };
+    }
+    if (target) {
+      const old = target.innerHTML.trim(), cut = /\b(remove|delete|short|rewrite|reword|replace|instead|change)\b/.test(low), was = textOf(target).toLowerCase().match(/[\w£$@.]+/g) || [], tag2 = target.tagName.toLowerCase();
+      const good = (n2) => {
+        const now2 = textOf(parse(n2).body).toLowerCase();
+        return now2 && n2.replace(/\s+/g, " ") !== old.replace(/\s+/g, " ") && (cut || was.filter((w) => now2.includes(w)).length >= was.length * 0.7);
+      };
+      const n = await piece(ai, tag2, `${about(d)}
+
+This piece is now:
+<${tag2}>
+${old.slice(0, 5e3)}
+</${tag2}>
+
+Write the whole <${tag2}> again with this change, and keep everything else in it: ${t}`, `${known} ${textOf(d.body)}`, good);
+      if (n) {
+        target.innerHTML = adding ? keepFacts(n, t) : n;
+        return { html: print2(d), say: `the ${nameOf(target)}`.replace(/^the "/, '"') };
+      }
+      if (adding && facts(t).length) {
+        target.innerHTML = keepFacts(old, t);
+        return { html: print2(d), say: `the ${nameOf(target)}`.replace(/^the "/, '"') };
+      }
+      return { problem: "Claddy could not make that change, so your page is exactly as it was. Try saying it another way." };
+    }
+    if (!adding) return null;
+    const all = blocks(d), like = all.filter((e) => isBox(e) && head(e)).at(-1), foot = d.querySelector(SEL.footer), tag = { header: "header", footer: "footer", sidebar: "aside" }[kind] || "section";
+    const inner = await piece(ai, tag, `${about(d)}
+
+${like && tag === "section" ? `A piece that is already on the page, only to show the style:
+${like.outerHTML.slice(0, 900)}
+
+` : ""}Write a new <${tag}> for this: ${t}
+It must be about that, and not repeat what is there.`, `${known} ${textOf(d.body)}`, (n) => textOf(parse(n).body).length > 3);
+    if (!inner) return { problem: "Claddy could not write that piece, so your page is exactly as it was. Press Try again." };
+    const el = d.createElement(tag === "section" && like ? like.tagName : tag);
+    if (tag === "section" && like?.className) el.className = like.className;
+    el.innerHTML = keepFacts(inner, t);
+    if (tag === "header" || tag === "footer") {
+      style(d, `${tag} { padding: 24px 20px; text-align: center; }`);
+      if (tag === "header") d.body.prepend(el);
+      else blocks(d).at(-1) ? blocks(d).at(-1).after(el) : d.body.append(el);
+      if (d.querySelector(tag === "header" ? "footer" : "header")) el.className = d.querySelector(tag === "header" ? "footer" : "header").className;
+    } else if (tag === "aside") {
+      const mid = all.filter((e) => isBox(e));
+      const row = d.createElement("div"), main = d.createElement("div");
+      row.className = "claddy-row";
+      main.className = "claddy-main";
+      if (!mid.length) return { problem: "There is nothing to put a sidebar beside yet. Add a section first." };
+      mid[0].before(row);
+      main.append(...mid);
+      row.append(.../\bright\b/.test(low) ? [main, el] : [el, main]);
+      style(d, ".claddy-row { display: flex; gap: 20px; align-items: flex-start; }\n.claddy-row > aside { flex: 0 0 220px; padding: 20px; box-sizing: border-box; background: rgba(0, 0, 0, .25); }\n.claddy-main { flex: 1; min-width: 0; }\n@media (max-width: 700px) { .claddy-row { flex-direction: column; } .claddy-row > aside { flex: none; width: 100%; } }");
+    } else if (ref) put2(d, el, where, ref);
+    else if (/\btop\b/.test(low) && all.find(isBox)) all.find((e) => isBox(e) && !e.querySelector("h1"))?.before(el) ?? firstBlock(d).after(el);
+    else if (foot) foot.before(el);
+    else if (all.length) all.at(-1).after(el);
+    else d.body.append(el);
+    return { html: print2(d), added: tag === "section" ? head(el) ? `"${textOf(head(el)).slice(0, 40)}"` : "a new section" : `a ${kind}` };
+  }
+  function onlyThese(html, t) {
+    const only = namedParts(t, html).filter((x2) => x2.name !== "boxes").map((x2) => x2.sel).filter(Boolean), d = parse(html), e = only.length ? null : spot(d, t);
+    if (!e || !isBox(e)) return { html, only };
+    if (!/^[a-z][\w-]*$/i.test(e.id)) e.id = slug(e);
+    return { html: print2(d), only: [`#${e.id}`] };
+  }
+  async function editPage(html, text2, ai, known, onStep = () => {
+  }) {
+    const notes = [], left = [];
+    let now2 = html;
+    known += ` ${text2}`;
+    for (const c of clauses(text2)) {
+      onStep(c);
+      const r = await one(now2, c, ai, known);
+      if (!r) {
+        left.push(c);
+        continue;
+      }
+      if (r.html) now2 = r.html;
+      if (r.look) notes.push(`Look changed for: ${tell2(r.look)}.`);
+      if (r.say) notes.push(`Changed ${r.say}.`);
+      if (r.added) notes.push(`Added ${r.added}.`);
+      if (r.gone) notes.push(`Removed the ${r.gone}.`.replace('the "', '"'));
+      if (r.moved) notes.push(`Moved the ${r.moved}.`.replace('the "', '"'));
+      if (r.problem) notes.push(r.problem);
+    }
+    return { html: now2, notes, left };
+  }
+  function lostParts(old, now2) {
+    const a = parse(old), b = parse(now2), lost = ["header", "footer", "nav", "aside", "h1"].filter((s) => a.querySelector(s) && !b.querySelector(s)), count = (d) => d.querySelectorAll("h2, h3").length;
+    if (count(b) < count(a)) lost.push("section");
+    if (textOf(b.body).length < textOf(a.body).length * 0.6) lost.push("words");
+    return lost;
+  }
+  var parse, print2, PHONE, MAIL, realPhone, phones, mails, VERB, clauses, skip, textOf, SEL, KIND, isBox, head, COMMON, stem, slug, kindOf, nameOf, PIECE, facts, keepFacts, about, swapText, style, firstBlock, put2, tell2;
+  var init_pieces = __esm({
+    "js/online/pieces.js"() {
+      init_build();
+      init_intent();
+      init_look();
+      parse = (html) => new DOMParser().parseFromString(html, "text/html");
+      print2 = (d) => `<!DOCTYPE html>
+${d.documentElement.outerHTML}
+`;
+      PHONE = /\+?\(?\d[\d\s().-]{7,}\d/g;
+      MAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+      realPhone = (s) => s.replace(/\D/g, "").length >= 9;
+      phones = (t) => (t.match(PHONE) || []).filter(realPhone).map((x2) => x2.trim());
+      mails = (t) => t.match(MAIL) || [];
+      VERB = "add|make|change|put|remove|delete|move|turn|set|replace|give|include|insert|rename|swap|take";
+      clauses = (t) => tidy(t).split(new RegExp(String.raw`\s*(?:[,;\n]|[.!](?=\s)|\band then\b|\bthen\b|\band\b)\s*(?:and\s+)?(?=(?:also\s+|please\s+)*(?:${VERB})\b)`, "i")).map((x2) => x2.trim()).filter(Boolean).slice(0, 5);
+      skip = (e) => /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(e.tagName);
+      textOf = (e) => e.textContent.replace(/\s+/g, " ").trim();
+      SEL = { footer: "footer, .footer, #footer", header: "header, .header, #header", menu: "nav, .nav, .navbar", sidebar: "aside, .sidebar" };
+      KIND = [["footer", /\bfooter\b/i], ["header", /\bheader|\bbanner\b/i], ["menu", /\b(menu|nav(igation)?( bar)?)\b/i], ["sidebar", /\bside ?-?bar\b/i]];
+      isBox = (e) => !e.matches("header, footer, nav, aside");
+      head = (e) => e.querySelector("h1, h2, h3, h4");
+      COMMON = /^(section|part|page|with|that|this|your|ours?|about|some|more|text|website|make|from|into|their|have|title|heading)$/;
+      stem = (w) => w.toLowerCase().replace(/ies$/, "y").replace(/s$/, "").slice(0, 14);
+      slug = (e) => `part-${textOf(head(e) || e).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "x"}`;
+      kindOf = (t) => KIND.find(([, re]) => re.test(t))?.[0] || "";
+      nameOf = (e) => e.matches("footer, header, nav, aside") ? { FOOTER: "footer", HEADER: "header", NAV: "menu", ASIDE: "sidebar" }[e.tagName] : `"${head(e)?.textContent.trim().slice(0, 40) || "section"}"`;
+      PIECE = `You write one small piece of a web page. Reply with only one html code block, and nothing else.
+- Write only the piece asked for. No html, head, body, style or script tags.
+- Use h2 for its heading and p or ul for its words. Write real, friendly words about the business.
+- Never make up a phone number, email or address. Write [your phone number] or [your email] instead.`;
+      facts = (t) => [...phones(t), ...mails(t)];
+      keepFacts = (inner, t) => {
+        const miss = facts(t).filter((f) => !inner.replace(/\s/g, "").includes(f.replace(/\s/g, "")));
+        return miss.length ? `${inner}
+<p>${miss.join(" | ")}</p>` : inner;
+      };
+      about = (d) => `The page is "${textOf(d.querySelector("h1") || d.querySelector("title") || d.body).slice(0, 80)}". ${textOf(d.body).slice(0, 500)}`;
+      swapText = (d, from, to) => {
+        let n = 0;
+        const w = d.createTreeWalker(d.body, 4);
+        while (w.nextNode()) {
+          const x2 = w.currentNode;
+          if (/^(SCRIPT|STYLE)$/.test(x2.parentNode.tagName)) continue;
+          const i2 = x2.data.toLowerCase().split(from.toLowerCase()).length - 1;
+          if (i2) {
+            x2.data = x2.data.replace(new RegExp(from.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), () => to);
+            n += i2;
+          }
+        }
+        return n;
+      };
+      style = (d, css) => {
+        let s = d.getElementById("claddy-parts");
+        if (!s) {
+          s = d.createElement("style");
+          s.id = "claddy-parts";
+          d.head.append(s);
+        }
+        if (!s.textContent.includes(css)) s.textContent += `
+${css}
+`;
+      };
+      firstBlock = (d) => blocks(d)[0];
+      put2 = (d, el, where, ref) => {
+        if (ref) ref[where === "after" ? "after" : "before"](el);
+        else d.body.append(el);
+      };
+      tell2 = (names2) => [...new Set(names2.flatMap((n) => n.split(",")).map((n) => n.trim()).filter((n) => !n.endsWith("*")).map((n) => ({ h1: "main heading (h1)", body: "page background", section: "sections", nav: "menu" })[n] || (n.startsWith("#part-") ? `the ${n.slice(6).replace(/-/g, " ")} section` : n)))].join(", ");
     }
   });
 
@@ -3983,7 +4311,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
           var opt = deo[lvl - 1];
           var n = opt >> 13, c = opt & 8191;
           var msk_1 = (1 << plvl) - 1;
-          var prev = st.p || new u16(32768), head = st.h || new u16(msk_1 + 1);
+          var prev = st.p || new u16(32768), head2 = st.h || new u16(msk_1 + 1);
           var bs1_1 = Math.ceil(plvl / 3), bs2_1 = 2 * bs1_1;
           var hsh = function(i3) {
             return (dat[i3] ^ dat[i3 + 1] << bs1_1 ^ dat[i3 + 2] << bs2_1) & msk_1;
@@ -3993,9 +4321,9 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
           var lc_1 = 0, eb = 0, i2 = st.i || 0, li = 0, bs = wi;
           for (; i2 + 2 < s; ++i2) {
             var hv = hsh(i2);
-            var imod = i2 & 32767, pimod = head[hv];
+            var imod = i2 & 32767, pimod = head2[hv];
             prev[imod] = pimod;
-            head[hv] = imod;
+            head2[hv] = imod;
             if (wi <= i2) {
               var rem = s - i2;
               if ((lc_1 > 7e3 || li > 24576) && (rem > 423 || !lst)) {
@@ -4057,7 +4385,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
           if (!lst) {
             st.r = pos & 7 | w[pos / 8 | 0] << 3;
             pos -= 7;
-            st.h = head, st.p = prev, st.i = i2;
+            st.h = head2, st.p = prev, st.i = i2;
           }
         } else {
           var z = Math.max(s, wi + lst);
@@ -4181,13 +4509,13 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
 
   // js/online/extract.js
   function xlsxRows(buf) {
-    const z = readZip(buf), read2 = (n) => z.get(n)?.().toString("utf8") || "";
-    const shared = [...read2("xl/sharedStrings.xml").matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map((m) => [...(m[1] || "").replace(/<rPh[\s\S]*?<\/rPh>/g, "").matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((t) => un(t[1])).join(""));
+    const z = readZip(buf), read3 = (n) => z.get(n)?.().toString("utf8") || "";
+    const shared = [...read3("xl/sharedStrings.xml").matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map((m) => [...(m[1] || "").replace(/<rPh[\s\S]*?<\/rPh>/g, "").matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((t) => un(t[1])).join(""));
     const sheets = [...z.keys()].filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a, b) => a.match(/\d+/)[0] - b.match(/\d+/)[0]);
-    const names2 = [...read2("xl/workbook.xml").matchAll(/<sheet\b[^>]*?name="([^"]*)"/g)].map((m) => un(m[1]));
+    const names2 = [...read3("xl/workbook.xml").matchAll(/<sheet\b[^>]*?name="([^"]*)"/g)].map((m) => un(m[1]));
     return sheets.map((n, i2) => {
       const rows = [];
-      for (const c of read2(n).matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      for (const c of read3(n).matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
         const ref = c[1].match(/\br="([A-Z]+)(\d+)"/);
         if (!ref || !c[2]) continue;
         const type = c[1].match(/\bt="(\w+)"/)?.[1], v = c[2].match(/<v>([\s\S]*?)<\/v>/)?.[1], f = c[2].match(/<f>([\s\S]*?)<\/f>/)?.[1];
@@ -4269,7 +4597,7 @@ ${page2.trim()}`);
   });
 
   // js/online/inline.js
-  function singleHtml(read2, listAll, page2 = "index.html") {
+  function singleHtml(read3, listAll, page2 = "index.html") {
     const warnings = [], used2 = /* @__PURE__ */ new Set([page2]);
     const load2 = (from, ref) => {
       if (!ref || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(ref)) return null;
@@ -4279,7 +4607,7 @@ ${page2.trim()}`);
       } catch {
         return null;
       }
-      const d = read2(p);
+      const d = read3(p);
       if (!d) {
         warnings.push(`Missing file: ${ref}`);
         return null;
@@ -4299,7 +4627,7 @@ ${page2.trim()}`);
       const m = tag.match(new RegExp(`\\s${n}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i"));
       return m && (m[1] ?? m[2] ?? m[3]);
     };
-    const home = read2(page2);
+    const home = read3(page2);
     if (!home) return null;
     const late = [];
     let html = home.toString("utf8").replace(/<link\b[^>]*>/gi, (t) => {
@@ -4372,16 +4700,16 @@ ${js}
 
   // js/online/ooxml.js
   function htmlBlocks(html) {
-    const blocks2 = [];
+    const blocks3 = [];
     let cur = null, row = null, cell = null;
     const lists = [], fmt = { b: 0, i: 0, u: 0, s: 0, code: 0 }, links = [];
-    let pre = 0, quote = 0, head = 0;
+    let pre = 0, quote = 0, head2 = 0;
     const open2 = (type) => {
       flush();
       cur = { type, runs: [], level: Math.max(0, lists.length - 1), n: 0 };
     };
     const flush = () => {
-      if (cur && (cur.runs.length || cur.keep)) blocks2.push(cur);
+      if (cur && (cur.runs.length || cur.keep)) blocks3.push(cur);
       cur = null;
     };
     const add = (t) => {
@@ -4391,7 +4719,7 @@ ${js}
       if (!target) open2(quote ? "quote" : "p");
       const into = (cell || cur).runs;
       if (!pre && !into.length) t = t.trimStart();
-      into.push({ t, b: fmt.b > 0 || head > 0, i: fmt.i > 0, u: fmt.u > 0, s: fmt.s > 0, code: fmt.code > 0, href: links.at(-1) });
+      into.push({ t, b: fmt.b > 0 || head2 > 0, i: fmt.i > 0, u: fmt.u > 0, s: fmt.s > 0, code: fmt.code > 0, href: links.at(-1) });
     };
     for (const m of String(html).replace(/<\!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1>/gi, "").matchAll(/<(\/?)([a-z][a-z0-9]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>|([^<]+|<)/gi)) {
       if (m[4] !== void 0) {
@@ -4415,18 +4743,18 @@ ${js}
       }
       if (tag === "hr") {
         flush();
-        blocks2.push({ type: "hr", runs: [] });
+        blocks3.push({ type: "hr", runs: [] });
         continue;
       }
       if (tag === "table") {
         flush();
-        if (!end) blocks2.push({ type: "table", rows: [], runs: [] });
+        if (!end) blocks3.push({ type: "table", rows: [], runs: [] });
         continue;
       }
       if (tag === "tr") {
         if (!end) {
           row = [];
-          const t = blocks2.findLast((b) => b.type === "table");
+          const t = blocks3.findLast((b) => b.type === "table");
           if (t) t.rows.push(row);
         } else row = null;
         continue;
@@ -4434,11 +4762,11 @@ ${js}
       if (tag === "td" || tag === "th") {
         if (!end) {
           cell = { runs: [], head: tag === "th" };
-          head = tag === "th" ? 1 : 0;
+          head2 = tag === "th" ? 1 : 0;
           row?.push(cell);
         } else {
           cell = null;
-          head = 0;
+          head2 = 0;
         }
         continue;
       }
@@ -4483,12 +4811,12 @@ ${js}
       }
     }
     flush();
-    for (const b of blocks2) for (const o of b.rows ? b.rows.flat() : [b]) while (o.runs.length && (o.runs.at(-1).br || !o.runs.at(-1).t?.trim())) o.runs.pop();
-    return blocks2;
+    for (const b of blocks3) for (const o of b.rows ? b.rows.flat() : [b]) while (o.runs.length && (o.runs.at(-1).br || !o.runs.at(-1).t?.trim())) o.runs.pop();
+    return blocks3;
   }
   function makeDocx(title2, html) {
     const links = [], nums2 = [];
-    const blocks2 = htmlBlocks(html);
+    const blocks3 = htmlBlocks(html);
     const run = (r) => {
       if (r.br) return "<w:r><w:br/></w:r>";
       const pr = (r.href ? '<w:rStyle w:val="Hyperlink"/>' : "") + (r.code ? '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>' : "") + (r.b ? "<w:b/>" : "") + (r.i ? "<w:i/>" : "") + (r.s ? "<w:strike/>" : "") + (r.u ? '<w:u w:val="single"/>' : "");
@@ -4499,7 +4827,7 @@ ${js}
     };
     const para = (runs, pr = "") => `<w:p>${pr ? `<w:pPr>${pr}</w:pPr>` : ""}${runs.map(run).join("")}</w:p>`;
     let list2 = 0, prev = null;
-    const body = blocks2.map((b) => {
+    const body = blocks3.map((b) => {
       let x2;
       if (b.type === "ol") {
         if (prev?.type !== "ol" && !(prev?.type === "ul" && prev.level > b.level) || b.n === 1 && b.level === 0) nums2.push(1);
@@ -4565,10 +4893,10 @@ ${js}
     const shape = (s) => {
       if (s.layout === "title") return box(2, "Title", 1, 2, 11.33, 1.7, s.title, { size: 48, bold: 1, color: th.title, align: "ctr", anchor: "b" }) + bar(3, 5.67, 3.9, 2) + box(4, "Subtitle", 1.5, 4.15, 10.33, 1.5, s.body, { size: 24, align: "ctr" });
       if (s.layout === "quote") return box(2, "Quote", 1.5, 1.6, 10.33, 3, s.title, { size: 36, italic: 1, color: th.title, align: "ctr", anchor: "ctr" }) + bar(3, 5.67, 4.85, 2) + box(4, "Source", 1.5, 5.1, 10.33, 0.8, s.body, { size: 20, align: "ctr" });
-      const head = box(2, "Title", 0.75, 0.45, 11.83, 1, s.title, { size: 34, bold: 1, color: th.title, anchor: "b" }) + bar(3, 0.85, 1.55, 1.4);
-      if (s.layout === "two") return head + box(4, "Left", 0.75, 1.95, 5.7, 4.8, s.body, { size: 20, bullets: 1 }) + box(5, "Right", 6.88, 1.95, 5.7, 4.8, s.body2, { size: 20, bullets: 1 });
-      if (s.layout === "image") return head + box(4, "Text", 0.75, 1.95, 5.2, 4.8, s.body, { size: 20, bullets: 1 }) + (s.picture ? pic(5, s.picture, 6.4, 1.9, 6.2, 4.85) : "");
-      return head + box(4, "Text", 0.75, 1.95, 11.83, 4.8, s.body, { size: 22, bullets: 1 });
+      const head2 = box(2, "Title", 0.75, 0.45, 11.83, 1, s.title, { size: 34, bold: 1, color: th.title, anchor: "b" }) + bar(3, 0.85, 1.55, 1.4);
+      if (s.layout === "two") return head2 + box(4, "Left", 0.75, 1.95, 5.7, 4.8, s.body, { size: 20, bullets: 1 }) + box(5, "Right", 6.88, 1.95, 5.7, 4.8, s.body2, { size: 20, bullets: 1 });
+      if (s.layout === "image") return head2 + box(4, "Text", 0.75, 1.95, 5.2, 4.8, s.body, { size: 20, bullets: 1 }) + (s.picture ? pic(5, s.picture, 6.4, 1.9, 6.2, 4.85) : "");
+      return head2 + box(4, "Text", 0.75, 1.95, 11.83, 4.8, s.body, { size: 22, bullets: 1 });
     };
     const tree = (x2) => `<p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>${x2}</p:spTree>`;
     const map = '<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>';
@@ -4666,8 +4994,8 @@ ${js}
   });
 
   // js/online/preview.js
-  function pageHtml(read2, list2, page2 = "index.html") {
-    const r = singleHtml(read2, list2, page2);
+  function pageHtml(read3, list2, page2 = "index.html") {
+    const r = singleHtml(read3, list2, page2);
     if (!r) return `<!doctype html><meta charset="utf-8"><body style="font:18px system-ui;display:grid;place-items:center;min-height:90vh;color:#4b3f70;text-align:center">${page2 === "index.html" ? "This project does not have an index.html page yet." : "This project has no page with that name."}`;
     const at = r.html.match(/<head\b[^>]*>/i) || r.html.match(/<html\b[^>]*>/i) || r.html.match(/^\s*<!doctype[^>]*>/i), i2 = at ? at.index + at[0].length : 0;
     return r.html.slice(0, i2) + HELPER + r.html.slice(i2);
@@ -4990,7 +5318,7 @@ ${t}
 `;
         continue;
       }
-      const t = read(pid, x2.path).toString("utf8");
+      const t = read2(pid, x2.path).toString("utf8");
       if (t.length > left) {
         out += `
 [${x2.path} is too long to include. Do not rewrite it.]
@@ -5066,14 +5394,21 @@ ${t}
       const flat = (t) => t.replace(/\s+/g, " ").trim(), same = (path, body) => {
         try {
           const q = cleanPath(path);
-          return small && T.files.has(fkey(p.id, q)) && flat(read(p.id, q).toString("utf8")) === flat(body);
+          return small && T.files.has(fkey(p.id, q)) && flat(read2(p.id, q).toString("utf8")) === flat(body);
         } catch {
           return false;
+        }
+      }, cost = (path, body) => {
+        try {
+          const q = cleanPath(path);
+          return small && !fresh && !(wantsBuild(question) && /\b(build|create|design|start|new)\b/i.test(question)) && !/\b(remove|delete|rewrite|start again|shorter)\b/i.test(question) && /\.html?$/i.test(q) && T.files.has(fkey(p.id, q)) ? lostParts(read2(p.id, q).toString("utf8"), body) : [];
+        } catch {
+          return [];
         }
       };
       if (small && fresh && !files.length && (wantsBuild(question) || !question.trim().endsWith("?")) && !chatHint(question, "")) messages.at(-1).content.push({ type: "text", text: ABOUT_THIS(question) });
       parser_step = step;
-      const h2 = { onText, onStart: (kind, path) => s.send("working", { path }), onFile: (path, body) => same(path, body) ? s.send("file", { path, action: "failed" }) : step(path, (q) => {
+      const h2 = { onText, onStart: (kind, path) => s.send("working", { path }), onFile: (path, raw, body = small && fresh && /\.html?$/i.test(path) ? noInvented(raw, msgs(v.id).map((m) => m.role === "user" ? m.content : "").join(" ")).html : raw) => same(path, body) || cost(path, body).length ? s.send("file", { path, action: "failed" }) : step(path, (q) => {
         const had = T.files.has(fkey(p.id, q));
         write2(p.id, q, B(body));
         return had ? "updated" : "created";
@@ -5093,36 +5428,49 @@ You are talking to ${name}.`;
       if (hint) messages.at(-1).content.unshift({ type: "text", text: hint });
     }
     let r = { stop: "end" }, error = null;
-    const lookPage = p && small && !fresh && !files.length && wantsLook(question) && paths(p.id).find((x2) => x2 === "index.html" || /\.html?$/i.test(x2));
-    if (lookPage) {
-      const page2 = read(p.id, lookPage).toString("utf8"), said = msgs(v.id).filter((m) => m.role === "user").slice(-3).map((m) => m.content), before = said.slice(0, -1).join(" / ").slice(-300), quick = quickLook(question, page2), named = namedParts(question, page2), only = named.map((x2) => x2.sel).filter(Boolean);
-      let got = quick?.css || "";
-      s.send("working", { path: lookPage });
-      if (!quick) try {
-        await ask({ model, system: LOOK_PROMPT, signal, maxTokens: 500, messages: [{ role: "user", content: [{ type: "text", text: `The page:
-${page2.slice(0, 9e3)}
-
-${before ? `Said earlier: ${before}
-` : ""}Change to make: ${question}${only.length ? `
-Use only these selectors: ${only.join(", ")}` : ""}` }] }], onText: (t) => {
+    const rebuild = wantsBuild(question) && /\b(build|create|design|start|brand new|new (web)?site)\b/i.test(question), editable = p && small && !fresh && !files.length && !rebuild && (wantsLook(question) || wantsChange(question)) && paths(p.id).find((x2) => x2 === "index.html" || /\.html?$/i.test(x2));
+    if (editable) {
+      const page2 = read2(p.id, editable).toString("utf8"), users = msgs(v.id).filter((m) => m.role === "user").map((m) => m.content), before = users.slice(-3, -1).join(" / ").slice(-300);
+      const small1 = async (sys, text3, maxTokens = 2500) => {
+        let got = "";
+        await ask({ model, system: sys, signal, maxTokens, messages: [{ role: "user", content: [{ type: "text", text: text3 }] }], onText: (t) => {
           got += t;
         }, onStatus: (t) => s.send("status", { text: t }) });
+        if (signal.aborted) throw new DOMException("Stopped", "AbortError");
+        return got;
+      };
+      s.send("working", { path: editable });
+      try {
+        const done = await editPage(page2, question, small1, users.join(" ")), rest = [];
+        let now2 = done.html;
+        for (const c of done.left) {
+          if (!wantsLook(c)) {
+            rest.push(c);
+            continue;
+          }
+          const at = onlyThese(now2, c), got = addLook(at.html, await small1(LOOK_PROMPT, `The page:
+${at.html.slice(0, 9e3)}
+
+${before ? `Said earlier: ${before}
+` : ""}Change to make: ${c}${at.only.length ? `
+Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
+          if (got) {
+            now2 = got.html;
+            done.notes.push(`Look changed for: ${tell2(got.names)}.`);
+          } else done.notes.push("Claddy could not make that change, so your page is exactly as it was. Try saying it another way.");
+        }
+        if (done.notes.length) {
+          look2 = true;
+          if (now2 !== page2) parser_step(editable, (q) => {
+            write2(p.id, q, B(now2));
+            return "updated";
+          });
+          else s.send("file", { path: editable, action: "failed" });
+          problems.push(...done.notes);
+          if (rest.length) problems.push(`Not done yet: "${rest.join('", "')}". Ask for that on its own.`);
+        }
       } catch (e) {
-        error = e;
-      }
-      look2 = !error && !signal.aborted && addLook(page2, got, quick ? [] : only);
-      if (quick && !look2) {
-        look2 = { names: [] };
-        if (!quick.missing.length) problems.push("Your page already looks like that, so nothing was changed.");
-        s.send("file", { path: lookPage, action: "failed" });
-      }
-      if (quick?.missing.length) problems.push(`This page has no ${quick.missing.join(" or ")} yet. Ask me to add one first.`);
-      if (look2?.html) {
-        parser_step(lookPage, (q) => {
-          write2(p.id, q, B(look2.html));
-          return "updated";
-        });
-        problems.push(`Look changed for: ${look2.names.join(", ")}.`);
+        if (e.name !== "AbortError") error = e;
       }
     }
     if (!look2 && !error && !signal.aborted) try {
@@ -5272,7 +5620,7 @@ ${h2}
     if (method !== "GET") await saved();
     return out;
   }
-  var MAX_UPLOAD, B, ready, title, own, by, newest, bytes, filesOf, fkey, read, touch, removeFile, reader, paths, project, previewPage, urls, fileOut, convOut, itemOut, msgs, chatMd, profile, quota, used, personal, note, withSearch, addMsg, newConv, steps, esc2, R, on, OK, KINDS;
+  var MAX_UPLOAD, B, ready, title, own, by, newest, bytes, filesOf, fkey, read2, touch, removeFile, reader, paths, project, previewPage, urls, fileOut, convOut, itemOut, msgs, chatMd, profile, quota, used, personal, note, withSearch, addMsg, newConv, steps, esc2, R, on, OK, KINDS;
   var init_backend = __esm({
     "js/online/backend.js"() {
       init_config();
@@ -5280,7 +5628,7 @@ ${h2}
       init_formula();
       init_ai();
       init_build();
-      init_look();
+      init_pieces();
       init_intent();
       init_common();
       init_env();
@@ -5306,7 +5654,7 @@ ${h2}
       bytes = async (blob) => blob instanceof Blob ? export_Buffer.from(await blob.arrayBuffer()) : export_Buffer.from(blob);
       filesOf = (pid) => by("files", "pid", pid).sort((a, b) => a.path < b.path ? -1 : 1);
       fkey = (pid, p) => `${pid}|${p}`;
-      read = (pid, p) => {
+      read2 = (pid, p) => {
         const f = T.files.get(fkey(pid, p));
         return f ? export_Buffer.from(blobs.get(f.blob)) : null;
       };
@@ -5315,7 +5663,7 @@ ${h2}
         del("files", fkey(pid, path));
         touch(pid);
       };
-      reader = (pid) => (p) => read(pid, p);
+      reader = (pid) => (p) => read2(pid, p);
       paths = (pid) => filesOf(pid).map((f) => f.path);
       project = (id) => own("projects", id, "project");
       previewPage = (pid, page2) => pageHtml(reader(pid), paths(pid), page2);
@@ -5487,18 +5835,18 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         return T.projects.get(id);
       });
       on("GET", "/projects/:id/file", ({ p, q }) => {
-        const f = cleanPath(q.get("path")), d = read(project(p.id).id, f) || fail(404, "That file was not found.");
+        const f = cleanPath(q.get("path")), d = read2(project(p.id).id, f) || fail(404, "That file was not found.");
         return q.has("download") ? { name: f.split("/").pop(), data: d } : { path: f, text: d.toString("utf8") };
       });
       on("PUT", "/projects/:id/file", async ({ p, q, raw }) => {
         const x2 = project(p.id), f = cleanPath(q.get("path"));
-        if (q.has("new") && read(x2.id, f)) fail(409, "There is already a file with that name.");
+        if (q.has("new") && read2(x2.id, f)) fail(409, "There is already a file with that name.");
         write2(x2.id, f, await bytes(raw));
         return { path: f };
       });
       on("DELETE", "/projects/:id/file", ({ p, q }) => {
         const x2 = project(p.id), f = cleanPath(q.get("path"));
-        if (!read(x2.id, f)) fail(404, "That file was not found.");
+        if (!read2(x2.id, f)) fail(404, "That file was not found.");
         version(x2.id, `Before deleting ${f}`);
         removeFile(x2.id, f);
         return OK;
@@ -5529,7 +5877,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       on("GET", "/projects/:id/download/zip", ({ p }) => {
         const x2 = project(p.id), root = safeFileName(x2.name, "project"), f = filesOf(x2.id);
         if (!f.length) fail(400, "This project has no files to download yet.");
-        return { name: root + ".zip", data: makeZip(f.map((y) => ({ name: `${root}/${y.path}`, data: read(x2.id, y.path) }))) };
+        return { name: root + ".zip", data: makeZip(f.map((y) => ({ name: `${root}/${y.path}`, data: read2(x2.id, y.path) }))) };
       });
       on("GET", "/projects/:id/download/html", ({ p }) => {
         const x2 = project(p.id), r = singleHtml(reader(x2.id), paths(x2.id)) || fail(400, "This project needs an index.html page first.");
@@ -5544,7 +5892,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         const x2 = project(p.id), files = {};
         if (b.locked && String(b.password || "").length < 6) fail(400, "Choose a password of at least 6 characters.");
         for (const f of filesOf(x2.id)) {
-          const d = read(x2.id, f.path);
+          const d = read2(x2.id, f.path);
           files[f.path] = isText(f.path) ? d.toString("utf8") : { b: d.toString("base64") };
         }
         if (!files["index.html"]) fail(400, "This project needs an index.html page first.");
@@ -5637,10 +5985,10 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         setMe(await api("PATCH", "/me", { settings: { model: id } }));
       } finally {
         job = null;
-        tell2();
+        tell3();
       }
     })();
-    tell2();
+    tell3();
     return mine.done;
   }
   function brainBox(onReady) {
@@ -5674,7 +6022,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     if (job) queueMicrotask(draw);
     return el;
   }
-  var job, watchers, onJob, tell2, tick;
+  var job, watchers, onJob, tell3, tick;
   var init_brain = __esm({
     "js/brain.js"() {
       init_api();
@@ -5684,8 +6032,8 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       job = null;
       watchers = /* @__PURE__ */ new Set();
       onJob = (f) => (watchers.add(f), () => watchers.delete(f));
-      tell2 = () => watchers.forEach((f) => f());
-      tick = () => tell2();
+      tell3 = () => watchers.forEach((f) => f());
+      tick = () => tell3();
     }
   });
 
@@ -6042,10 +6390,10 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     const start3 = ordered ? +lines[0].match(/\d+/)[0] : 1;
     return `<${ordered ? `ol${start3 > 1 ? ` start="${start3}"` : ""}` : "ul"}>${items.map((i2) => {
       const task = i2.t.match(/^\[([ xX])\]\s+(.*)/);
-      return `<li>${task ? (task[1] === " " ? "☐ " : "☑ ") + inline(task[2]) : inline(i2.t)}${i2.sub.some((x2) => x2.trim()) ? blocks(dedent(i2.sub)) : ""}</li>`;
+      return `<li>${task ? (task[1] === " " ? "☐ " : "☑ ") + inline(task[2]) : inline(i2.t)}${i2.sub.some((x2) => x2.trim()) ? blocks2(dedent(i2.sub)) : ""}</li>`;
     }).join("")}</${ordered ? "ol" : "ul"}>`;
   }
-  function blocks(ls) {
+  function blocks2(ls) {
     let out = "", i2 = 0;
     while (i2 < ls.length) {
       const l = ls[i2];
@@ -6076,7 +6424,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       if (/^\s*>/.test(l)) {
         const b = [];
         while (i2 < ls.length && /^\s*>/.test(ls[i2])) b.push(ls[i2++].replace(/^\s*>\s?/, ""));
-        out += `<blockquote>${blocks(b)}</blockquote>`;
+        out += `<blockquote>${blocks2(b)}</blockquote>`;
         continue;
       }
       if (l.includes("|") && /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/.test(ls[i2 + 1] || "") && ls[i2 + 1].includes("-")) {
@@ -6147,7 +6495,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       };
       LIST = /^\s*(?:[-*+]|\d+[.)])\s+/;
       cells = (l) => l.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, "|"));
-      md2 = (s) => blocks(String(s).replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n"));
+      md2 = (s) => blocks2(String(s).replace(/\r\n?/g, "\n").replace(/\t/g, "    ").split("\n"));
       OK2 = new Set("H1 H2 H3 H4 P UL OL LI STRONG B EM I U S DEL A BLOCKQUOTE TABLE THEAD TBODY TR TH TD HR BR CODE PRE DIV SPAN".split(" "));
     }
   });
@@ -6746,12 +7094,12 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     default: () => analysis_default
   });
   function tableFacts(rows) {
-    const head = rows[0] || [], body = rows.slice(1).filter((r) => r.some((c) => String(c).trim()));
-    const cols = head.map((n, i2) => {
+    const head2 = rows[0] || [], body = rows.slice(1).filter((r) => r.some((c) => String(c).trim()));
+    const cols = head2.map((n, i2) => {
       const v = body.map((r) => parseValue(String(r[i2] ?? ""))), nums2 = v.filter((x2) => typeof x2 === "number"), full = v.filter((x2) => x2 !== "").length;
       return { n: String(n) || `Column ${i2 + 1}`, full, uniq: new Set(v.filter((x2) => x2 !== "")).size, nums: nums2.length && nums2.length >= full * 0.8 ? nums2 : null };
     });
-    return h("div", { class: "md" }, h("p", {}, `${body.length} rows and ${head.length} columns.`), h("div", { class: "tbl" }, h("table", {}, h("thead", {}, h("tr", {}, ["Column", "Filled", "Different values", "Lowest", "Highest", "Average", "Total"].map((x2) => h("th", {}, x2)))), h("tbody", {}, cols.map((c) => {
+    return h("div", { class: "md" }, h("p", {}, `${body.length} rows and ${head2.length} columns.`), h("div", { class: "tbl" }, h("table", {}, h("thead", {}, h("tr", {}, ["Column", "Filled", "Different values", "Lowest", "Highest", "Average", "Total"].map((x2) => h("th", {}, x2)))), h("tbody", {}, cols.map((c) => {
       const s = c.nums?.reduce((a, b) => a + b, 0);
       return h("tr", {}, [c.n, c.full, c.uniq, ...c.nums ? [c.nums.reduce((a, b) => Math.min(a, b)), c.nums.reduce((a, b) => Math.max(a, b)), +(s / c.nums.length).toFixed(2), s].map(showValue) : ["", "", "", ""]].map((x2) => h("td", {}, String(x2))));
     })))));
@@ -6776,11 +7124,11 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
       const t = await api("GET", `/files/${f.id}/text`);
       if (file !== f) return;
       const words = t.text.trim() ? t.text.trim().split(/\s+/).length : 0, out = h("div", { class: "result", "aria-live": "polite" }), q = h("input", { placeholder: "Ask anything about this file", "aria-label": "Question about this file" });
-      let facts = null;
-      if (/\.(csv|tsv)$/i.test(f.name)) facts = tableFacts(parseCsv(t.text));
+      let facts2 = null;
+      if (/\.(csv|tsv)$/i.test(f.name)) facts2 = tableFacts(parseCsv(t.text));
       else if (/\.xlsx$/i.test(f.name)) {
         const s = t.text.split("\n\nSheet: ")[0].split("\n").slice(1).map((l) => l.split("	"));
-        facts = tableFacts(s);
+        facts2 = tableFacts(s);
       }
       const ask2 = async (text2) => {
         ctl?.abort();
@@ -6796,10 +7144,10 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
       };
       main.replaceChildren(
         h("div", { class: "row tight" }, h("h2", { class: "grow trunc" }, f.name), iconBtn("Download file", "download", () => download(`/files/${f.id}/content`).catch(oops))),
-        h("p", { class: "soft small" }, [bytes2(f.size), t.pages && `${t.pages} page${t.pages > 1 ? "s" : ""}`, words && `${words.toLocaleString()} words`, words && !facts && `about ${Math.max(1, Math.round(words / 220))} min to read`].filter(Boolean).join(", ")),
+        h("p", { class: "soft small" }, [bytes2(f.size), t.pages && `${t.pages} page${t.pages > 1 ? "s" : ""}`, words && `${words.toLocaleString()} words`, words && !facts2 && `about ${Math.max(1, Math.round(words / 220))} min to read`].filter(Boolean).join(", ")),
         t.note && h("p", { class: "notice" }, icon("info"), t.note),
         /^image\/(png|jpeg|gif|webp)/.test(f.mime) && h("img", { class: "bigpic", src: f.url, alt: f.name }),
-        facts,
+        facts2,
         t.text && h("details", {}, h("summary", {}, "Show the text in this file"), h("pre", { class: "plain" }, t.text.slice(0, 6e4), t.length > 6e4 ? "\n…" : "")),
         needsAI(),
         h("div", { class: "row" }, QS.map((x2) => btn(x2, null, busy(() => ask2(x2)), "small"))),
@@ -7071,13 +7419,13 @@ ${safe}
       const a = e.target.closest("a[href]");
       if (a && (e.ctrlKey || e.metaKey)) window.open(a.href, "_blank", "noopener");
     });
-    const tool = (label, ic, fn) => iconBtn(label, ic, fn, "", { onmousedown: (e) => e.preventDefault() }), style = select([["p", "Normal text"], ["h1", "Title"], ["h2", "Heading"], ["h3", "Small heading"]], "p", (v) => {
+    const tool = (label, ic, fn) => iconBtn(label, ic, fn, "", { onmousedown: (e) => e.preventDefault() }), style2 = select([["p", "Normal text"], ["h1", "Title"], ["h2", "Heading"], ["h3", "Small heading"]], "p", (v) => {
       cmd("formatBlock", v);
     }, { "aria-label": "Text style" });
     const table = () => cmd("insertHTML", `<table><tbody>${["th", "td", "td"].map((t) => `<tr>${`<${t}><br></${t}>`.repeat(3)}</tr>`).join("")}</tbody></table><p><br></p>`);
     const sel = () => {
       const n = getSelection().anchorNode, b = n && page2.contains(n) && (n.nodeType === 1 ? n : n.parentElement).closest("h1,h2,h3");
-      style.value = b ? b.nodeName.toLowerCase() : "p";
+      style2.value = b ? b.nodeName.toLowerCase() : "p";
     };
     document.addEventListener("selectionchange", sel);
     const write3 = async (ask2) => {
@@ -7115,7 +7463,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
         { class: "wrap" },
         h("div", { class: "row noprint" }, h("a", { class: "btn small", href: "#/documents" }, "All documents"), h("div", { class: "grow" }, title2), words, save.el, exp),
         h("div", { class: "noprint stack" }, needsAI(), askBox("Ask Claddy to write or change this document, for example: a cover letter for a bakery job", "Write it", write3)),
-        h("div", { class: "panel docpanel" }, h("div", { class: "toolbar noprint", role: "toolbar", "aria-label": "Formatting" }, style, tool("Bold", "bold", () => cmd("bold")), tool("Italic", "italic", () => cmd("italic")), tool("Underline", "underline", () => cmd("underline")), tool("Bullet list", "ul", () => cmd("insertUnorderedList")), tool("Numbered list", "ol", () => cmd("insertOrderedList")), tool("Quote", "quote", () => cmd("formatBlock", "blockquote")), tool("Table", "table", table), tool("Undo", "undo", () => cmd("undo")), !embedded && tool("Print or save as PDF", "print", () => print())), page2)
+        h("div", { class: "panel docpanel" }, h("div", { class: "toolbar noprint", role: "toolbar", "aria-label": "Formatting" }, style2, tool("Bold", "bold", () => cmd("bold")), tool("Italic", "italic", () => cmd("italic")), tool("Underline", "underline", () => cmd("underline")), tool("Bullet list", "ul", () => cmd("insertUnorderedList")), tool("Numbered list", "ol", () => cmd("insertOrderedList")), tool("Quote", "quote", () => cmd("formatBlock", "blockquote")), tool("Table", "table", table), tool("Undo", "undo", () => cmd("undo")), !embedded && tool("Print or save as PDF", "print", () => print())), page2)
       ),
       async destroy() {
         document.removeEventListener("selectionchange", sel);
@@ -7341,12 +7689,12 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
         }
       })))) : [empty("Pictures you make or upload are kept here.")]);
     }
-    const prompt = h("textarea", { rows: 4, placeholder: "Describe the picture, for example: a watercolour lighthouse at sunrise, soft pinks, calm sea", "aria-label": "Describe the picture" }), result = h("div", { class: "result" }), style = select(["No set style", "Photo", "Watercolour", "Flat illustration", "3D render", "Pencil sketch", "Pixel art"], "No set style"), shape = select([["1024x1024", "Square"], ["1536x1024", "Wide"], ["1024x1536", "Tall"]], "1024x1024");
+    const prompt = h("textarea", { rows: 4, placeholder: "Describe the picture, for example: a watercolour lighthouse at sunrise, soft pinks, calm sea", "aria-label": "Describe the picture" }), result = h("div", { class: "result" }), style2 = select(["No set style", "Photo", "Watercolour", "Flat illustration", "3D render", "Pencil sketch", "Pixel art"], "No set style"), shape = select([["1024x1024", "Square"], ["1536x1024", "Wide"], ["1024x1536", "Tall"]], "1024x1024");
     const make = busy(async () => {
       if (!prompt.value.trim()) return prompt.focus();
       result.replaceChildren(h("p", { class: "soft typing" }, "Claddy is painting. This can take a minute"));
       try {
-        const p = await api("POST", "/images", { prompt: prompt.value.trim() + (style.selectedIndex ? `. Style: ${style.value}.` : ""), size: shape.value });
+        const p = await api("POST", "/images", { prompt: prompt.value.trim() + (style2.selectedIndex ? `. Style: ${style2.value}.` : ""), size: shape.value });
         result.replaceChildren(h("img", { class: "bigpic", src: p.url, alt: prompt.value }));
         refreshMe();
         await loadPics();
@@ -7355,7 +7703,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
         throw e;
       }
     });
-    const ai = h("section", { class: "panel stack" }, prompt, h("div", { class: "row" }, field("Style", style), field("Shape", shape), h("span", { class: "grow" }), btn("Create picture", "sparkle", make, "go")), result);
+    const ai = h("section", { class: "panel stack" }, prompt, h("div", { class: "row" }, field("Style", style2), field("Shape", shape), h("span", { class: "grow" }), btn("Create picture", "sparkle", make, "go")), result);
     const cv = h("canvas", { class: "studio", "aria-label": "Design preview" }), x2 = cv.getContext("2d");
     let img = null;
     const s = { size: "Square 1080 x 1080", a: "#5b1ce0", b: "#ff4fd8", angle: 45, head: "Your headline", sub: "Add a second line here", colour: "#ffffff", scale: 9, y: 50, align: "center", bright: 100, contrast: 100, sat: 100, hue: 0, blur: 0, shade: 25 };
@@ -8596,7 +8944,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 7"),
+      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 8"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -8681,7 +9029,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       undo.push(JSON.stringify(rows));
       if (undo.length > 60) undo.shift();
     };
-    const put2 = (r, c, v) => {
+    const put3 = (r, c, v) => {
       while (rows.length <= r) rows.push([]);
       while (rows[r].length <= c) rows[r].push("");
       rows[r][c] = v;
@@ -8691,7 +9039,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     function draw() {
       const total = Math.max(30, rows.length + 10, cur[0] + 5), R2 = Math.min(total, limit), C = Math.max(12, ...rows.map((r) => r.length + 2), cur[1] + 2), s = makeSheet(rows);
       shown = R2;
-      const head = h("thead", {}, h("tr", {}, h("th"), Array.from({ length: C }, (_, c) => h("th", { scope: "col" }, colName(c))))), body = h("tbody");
+      const head2 = h("thead", {}, h("tr", {}, h("th"), Array.from({ length: C }, (_, c) => h("th", { scope: "col" }, colName(c))))), body = h("tbody");
       for (let r = 0; r < R2; r++) {
         const tr = h("tr", {}, h("th", { scope: "row" }, String(r + 1)));
         for (let c = 0; c < C; c++) {
@@ -8708,7 +9056,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         }
         body.append(tr);
       }
-      table.replaceChildren(head, body);
+      table.replaceChildren(head2, body);
       more.hidden = R2 >= total;
       paint2();
     }
@@ -8756,7 +9104,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         editing = false;
         if (keep2 && inp.value !== at(r, c)) {
           remember();
-          put2(r, c, inp.value);
+          put3(r, c, inp.value);
           save.mark();
         }
         draw();
@@ -8778,7 +9126,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     const clear = () => {
       remember();
       const [a, b, x2, y] = box();
-      for (let r = a; r <= Math.min(x2, rows.length - 1); r++) for (let c = b; c <= y; c++) if (at(r, c)) put2(r, c, "");
+      for (let r = a; r <= Math.min(x2, rows.length - 1); r++) for (let c = b; c <= y; c++) if (at(r, c)) put3(r, c, "");
       save.mark();
       draw();
     };
@@ -8861,7 +9209,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       e.preventDefault();
       const p = e.clipboardData.getData("text/plain").replace(/\r/g, "").replace(/\n$/, "").split("\n").map((l) => l.split("	"));
       remember();
-      p.forEach((l, i2) => l.forEach((v, j) => put2(cur[0] + i2, cur[1] + j, v)));
+      p.forEach((l, i2) => l.forEach((v, j) => put3(cur[0] + i2, cur[1] + j, v)));
       save.mark();
       draw();
     });
@@ -8883,7 +9231,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       const [r, c] = (bar.dataset.at || "0,0").split(",").map(Number);
       if (bar.value !== at(r, c)) {
         remember();
-        put2(r, c, bar.value);
+        put3(r, c, bar.value);
         save.mark();
         draw();
       }
@@ -8909,7 +9257,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       const [a, b, x2, y] = box(), many = a !== x2 || b !== y, tr = many ? x2 + 1 : cur[0], tc = many ? b : cur[1];
       if (many) {
         remember();
-        for (let c = b; c <= y; c++) put2(tr, c, `=${fn}(${colName(c)}${a + 1}:${colName(c)}${x2 + 1})`);
+        for (let c = b; c <= y; c++) put3(tr, c, `=${fn}(${colName(c)}${a + 1}:${colName(c)}${x2 + 1})`);
         save.mark();
         draw();
         move(tr, tc);
@@ -8918,7 +9266,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         while (u >= 0 && at(u, tc) !== "" && typeof makeSheet(rows).value(u, tc) === "number") u--;
         if (u === tr - 1) return toast("Select the numbers first, then choose a calculation.", "info");
         remember();
-        put2(tr, tc, `=${fn}(${colName(tc)}${u + 2}:${colName(tc)}${tr})`);
+        put3(tr, tc, `=${fn}(${colName(tc)}${u + 2}:${colName(tc)}${tr})`);
         save.mark();
         draw();
       }
