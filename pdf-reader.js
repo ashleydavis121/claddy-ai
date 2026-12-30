@@ -5,7 +5,7 @@
       __defProp(target, name, { get: all[name], enumerable: true });
   };
 
-  // js/vendor/pdf.js
+  // claddy-online/js/vendor/pdf.js
   var pdf_exports = {};
   __export(pdf_exports, {
     AbortException: () => AbortException,
@@ -21646,7 +21646,7 @@
   globalThis._pdfjsTestingUtils = { HighlightOutliner };
   globalThis.pdfjsLib = { AbortException, AnnotationEditorLayer, AnnotationEditorParamsType: Pi, AnnotationEditorType: ki, AnnotationEditorUIManager, AnnotationLayer, AnnotationMode: Ei, AnnotationType: Ni, applyOpacity, build: Jn, ColorPicker, createValidAbsoluteUrl, CSSConstants, DOMSVGFactory, DrawLayer, FeatureTest, fetchData, findContrastColor, getDocument, getFilenameFromUrl, getPdfFilenameFromUrl, getRGB, getRGBA, getUuid, GlobalWorkerOptions, ImageKind: Li, InvalidPDFException, isDataScheme, isPdfFile, isValidExplicitDest: pn, makeArr, makeMap, makeObj, makeSet, MathClamp, noContextMenu, normalizeUnicode, OPS: Vi, OutputScale, PasswordException, PasswordResponses: Ji, PDFDataRangeTransport, PDFDateString, PDFWorker, PermissionFlag: Mi, PixelsPerInch, RenderingCancelledException, renderRichText, ResponseException, setLayerDimensions, shadow: util_shadow, SignatureExtractor, stopEvent, SupportedImageMimeTypes: an, TextLayer, TextLayerImages, TouchManager, updateUrlHash, Util, VerbosityLevel: ji, version: Yn, XfaLayer };
 
-  // js/vendor/pdf.worker.js
+  // claddy-online/js/vendor/pdf.worker.js
   var pdf_worker_exports = {};
   __export(pdf_worker_exports, {
     WorkerMessageHandler: () => WorkerMessageHandler
@@ -70524,7 +70524,7 @@
   };
   globalThis.pdfjsWorker = { WorkerMessageHandler };
 
-  // ../../../tmp/pdfentry.js
+  // ../../tmp/pdfentry.js
   globalThis.pdfjsWorker = pdf_worker_exports;
   window.CladdyPdf = pdf_exports;
 })();

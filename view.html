@@ -35,10 +35,10 @@ var __export = (target, all) => {
     __defProp(target, name, { get: all[name], enumerable: true });
 };
 
-// js/online/common.js
+// claddy-online/js/online/common.js
 var O, MIME, extOf, mimeOf, uid;
 var init_common = __esm({
-  "js/online/common.js"() {
+  "claddy-online/js/online/common.js"() {
     O = "application/vnd.openxmlformats-officedocument.";
     MIME = {
       html: "text/html; charset=utf-8",
@@ -86,7 +86,7 @@ var init_common = __esm({
   }
 });
 
-// js/online/store.js
+// claddy-online/js/online/store.js
 var store_exports = {};
 __export(store_exports, {
   T: () => T,
@@ -185,7 +185,7 @@ async function wipe() {
 }
 var TABLES, T, blobs, durable, db, queue, writing, lastError, me, bc, open, readAll, put, del, putBlob, last, now;
 var init_store = __esm({
-  "js/online/store.js"() {
+  "claddy-online/js/online/store.js"() {
     init_common();
     TABLES = ["projects", "files", "versions", "conversations", "messages", "items", "uploads", "meta"];
     T = Object.fromEntries(TABLES.map((t) => [t, /* @__PURE__ */ new Map()]));
@@ -254,7 +254,7 @@ var init_store = __esm({
   }
 });
 
-// js/vendor/buffer.js
+// claddy-online/js/vendor/buffer.js
 var __create = Object.create;
 var __defProp2 = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -2057,7 +2057,7 @@ var require_buffer = __commonJS({
 var import_buffer = __toESM(require_buffer());
 var export_Buffer = import_buffer.Buffer;
 
-// js/vendor/fflate.js
+// claddy-online/js/vendor/fflate.js
 var u8 = Uint8Array;
 var u16 = Uint16Array;
 var i32 = Int32Array;
@@ -2422,7 +2422,7 @@ try {
 } catch (e) {
 }
 
-// js/online/links.js
+// claddy-online/js/online/links.js
 var un64 = (s) => new Uint8Array(export_Buffer.from(s.replace(/-/g, "+").replace(/_/g, "/"), "base64"));
 var keyFrom = async (pw, salt) => crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt, iterations: 31e4 }, await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]), { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
 var locked = (s) => s.startsWith("p.");
@@ -2432,7 +2432,7 @@ async function unpack(s, password) {
   return JSON.parse(new TextDecoder().decode(inflateSync(b)));
 }
 
-// js/online/inline.js
+// claddy-online/js/online/inline.js
 init_common();
 var folder = (p) => p.split("/").slice(0, -1);
 var joinPath = (dir, ref) => {
@@ -2512,7 +2512,7 @@ ${js}
   return { html, warnings: [...new Set(warnings)] };
 }
 
-// js/online/preview.js
+// claddy-online/js/online/preview.js
 var SANDBOX = "allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock";
 var HELPER = `<script>(function(){function m(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}
 ["localStorage","sessionStorage"].forEach(function(n){try{window[n].length}catch(e){try{Object.defineProperty(window,n,{value:m(),configurable:true})}catch(x){}}});
@@ -2535,7 +2535,7 @@ var linkedPage = (from, href) => {
   return !p || href.endsWith("/") ? (p ? p + "/" : "") + "index.html" : /\.\w+$/.test(p) ? p : p + ".html";
 };
 
-// js/view.js
+// claddy-online/js/view.js
 var el = (t, p = {}, ...k) => {
   const e = Object.assign(document.createElement(t), p);
   e.append(...k);
