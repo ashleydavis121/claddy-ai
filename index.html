@@ -251,6 +251,8 @@ body, .main, .hero, [data-theme=light] .main { background: var(--bg); } .side, .
 [data-theme=light] .panel { border-color: #a578f0; box-shadow: 0 0 24px #8541ff2e; }
 @media (max-width: 720px) { .bannerbox { padding: 8px; } .hello { padding-bottom: 14px; } }
 
+.brain { display: grid; gap: 8px; justify-items: start; margin-top: 8px; min-width: 0; } .brain progress { width: min(420px, 100%); } .err { overflow-wrap: anywhere; }
+
   </style>
   <script>
 // Runs before the page is drawn so the right theme shows straight away.
@@ -413,20 +415,20 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     mod
   ));
 
-  // js/online/env.js
+  // ../claddy-online/js/online/env.js
   var embedded, memo, feature;
   var init_env = __esm({
-    "js/online/env.js"() {
+    "../claddy-online/js/online/env.js"() {
       embedded = !!window.CLADDY_PREVIEW || typeof window.claude?.use === "function";
       memo = {};
       feature = (name) => memo[name] ||= embedded && window.claude?.use ? Promise.resolve(window.claude.use(name)).catch(() => null) : Promise.resolve(null);
     }
   });
 
-  // js/nav.js
+  // ../claddy-online/js/nav.js
   var KEY, listeners, here, keep, tell, nav;
   var init_nav = __esm({
-    "js/nav.js"() {
+    "../claddy-online/js/nav.js"() {
       init_env();
       KEY = "claddy-page";
       listeners = [];
@@ -476,10 +478,10 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // js/config.js
+  // ../claddy-online/js/config.js
   var CONFIG;
   var init_config = __esm({
-    "js/config.js"() {
+    "../claddy-online/js/config.js"() {
       CONFIG = {
         // Leave empty: Claddy's AI runs on each visitor's own device (free, private, no accounts).
         // Or put the address of YOUR OWN AI server so every visitor uses it, for example 'https://ai.example.com/v1'.
@@ -501,10 +503,10 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // js/vendor/buffer.js
+  // ../claddy-online/js/vendor/buffer.js
   var __create2, __defProp2, __getOwnPropDesc2, __getOwnPropNames2, __getProtoOf2, __hasOwnProp2, __commonJS, __copyProps2, __toESM2, require_base64_js, require_ieee754, require_buffer, import_buffer, export_Buffer;
   var init_buffer = __esm({
-    "js/vendor/buffer.js"() {
+    "../claddy-online/js/vendor/buffer.js"() {
       __create2 = Object.create;
       __defProp2 = Object.defineProperty;
       __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -2309,7 +2311,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // js/shared/formula.js
+  // ../claddy-online/js/shared/formula.js
   function tokenize(src) {
     const re = /\s*(?:(\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|\.\d+)|"((?:[^"]|"")*)"|(\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?)(?![\w(])|([A-Za-z_][\w.]*)|(<=|>=|<>|[-+*/^&=<>(),%;]))/y;
     const out = [];
@@ -2566,7 +2568,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   var colName, colIndex, FormulaError, err, num, txt, nums, crit, round, FN, FUNCTIONS, toCsv;
   var init_formula = __esm({
-    "js/shared/formula.js"() {
+    "../claddy-online/js/shared/formula.js"() {
       colName = (n) => {
         let s = "";
         for (n++; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s;
@@ -2652,10 +2654,10 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // js/online/common.js
+  // ../claddy-online/js/online/common.js
   var AppError, fail, O, MIME, extOf, mimeOf, safeFileName, uid;
   var init_common = __esm({
-    "js/online/common.js"() {
+    "../claddy-online/js/online/common.js"() {
       AppError = class extends Error {
         constructor(status, message, code) {
           super(message);
@@ -2714,7 +2716,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // js/online/store.js
+  // ../claddy-online/js/online/store.js
   async function load() {
     try {
       const steps2 = (async () => {
@@ -2800,7 +2802,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   var TABLES, T, blobs, durable, db, queue, writing, lastError, me, bc, open, readAll, put, del, putBlob, last, now;
   var init_store = __esm({
-    "js/online/store.js"() {
+    "../claddy-online/js/online/store.js"() {
       init_common();
       TABLES = ["projects", "files", "versions", "conversations", "messages", "items", "uploads", "meta"];
       T = Object.fromEntries(TABLES.map((t) => [t, /* @__PURE__ */ new Map()]));
@@ -2869,7 +2871,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // js/online/ai.js
+  // ../claddy-online/js/online/ai.js
   function listModels() {
     const s = server();
     if (s && !embedded) return [{ id: "server", name: "Claddy AI (My server)", about: "Runs on your own AI server.", ready: true, kind: "server", model: s.model }];
@@ -2909,7 +2911,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       engine = null;
       loaded = "";
       const m = String(e?.message || e);
-      throw new AppError(502, /quota|storage/i.test(m) ? "There is not enough free space on this device for that model. Try a smaller one." : /memory|device.*lost|buffer/i.test(m) ? "This device does not have enough memory for that model. Try a smaller one." : /fetch|network|cache.*add|status/i.test(m) ? "The download stopped. Check your internet connection and try again. It carries on from where it got to." : "Claddy's AI could not start on this device. Try a smaller model, or restart your browser.", "ai_error");
+      throw Object.assign(new AppError(502, /quota|storage/i.test(m) ? "There is not enough free space on this device for that model. Try a smaller one." : /memory|device.*lost|buffer/i.test(m) ? "This device does not have enough memory for that model. Try a smaller one." : /fetch|network|cache.*add|status/i.test(m) ? "The download stopped. Check your internet connection and try again. It carries on from where it got to." : "Claddy's AI could not start on this device. Try a smaller model, or restart your browser.", "ai_error"), { detail: m.slice(0, 160) });
     } finally {
       loading = null;
     }
@@ -2982,7 +2984,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       }
     };
   }
-  async function onDevice({ model, system, messages, maxTokens, signal, onText, onStatus }) {
+  async function onDevice({ model, system, messages, examples = [], maxTokens, signal, onText, onStatus }) {
     const before = line;
     let release;
     line = new Promise((r) => {
@@ -3002,7 +3004,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       });
       try {
         await e.resetChat();
-        const s = await e.chat.completions.create({ messages: [{ role: "system", content: system }, ...fit(messages, Math.max(1500, (win - room) * 3 - system.length))], stream: true, max_tokens: room, temperature: 0.6, top_p: 0.95, extra_body: { enable_thinking: false } });
+        const s = await e.chat.completions.create({ messages: [{ role: "system", content: system }, ...examples, ...fit(messages, Math.max(1500, (win - room) * 3 - system.length - examples.reduce((n, m) => n + m.content.length, 0)))], stream: true, max_tokens: room, temperature: 0.7, top_p: 0.8, extra_body: { enable_thinking: false } });
         for await (const c of s) {
           const x2 = c.choices[0];
           if (x2?.delta?.content) push(x2.delta.content);
@@ -3074,7 +3076,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   var DEVICE, gpu, f16, aiCheck, installed, server, setServer, deviceProblem, hasAI, lib, engine, loaded, loading, report, line, fileId, text, ask;
   var init_ai = __esm({
-    "js/online/ai.js"() {
+    "../claddy-online/js/online/ai.js"() {
       init_config();
       init_common();
       init_env();
@@ -3118,15 +3120,28 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // js/online/build.js
+  // ../claddy-online/js/online/build.js
   function cleanPath(p) {
     const s = String(p || "").trim().replace(/\\/g, "/").replace(/^(\.?\/)+/, "").replace(/\/{2,}/g, "/");
     if (!s || s.length > 200 || s.endsWith("/") || /[\u0000-\u001f<>:"|?*#%]/.test(s) || s.split("/").some((x2) => x2 === ".." || x2 === "." || !x2.trim())) fail(400, `"${String(p).slice(0, 80)}" is not a usable file name.`);
     return s;
   }
-  var TEXT_EXT, isText, BUILD_PROMPT, BlockParser;
+  function closeOff(t) {
+    const at = t.search(/<body[\s>]/i);
+    if (at < 0) return "";
+    let b = t.slice(0, t.lastIndexOf(">") + 1);
+    for (const x2 of ["script", "style"]) {
+      const o = b.toLowerCase().lastIndexOf(`<${x2}`);
+      if (o >= 0 && b.toLowerCase().indexOf(`</${x2}>`, o) < 0) b = b.slice(0, o);
+    }
+    return b.slice(at).replace(/<[^>]*>/g, "").trim().length < 80 ? "" : `${b.trimEnd()}
+</body>
+</html>
+`;
+  }
+  var TEXT_EXT, isText, BUILD_PROMPT, BlockParser, SMALL_BUILD_PROMPT, BUILD_EXAMPLES, JUST_CODE;
   var init_build = __esm({
-    "js/online/build.js"() {
+    "../claddy-online/js/online/build.js"() {
       init_common();
       TEXT_EXT = /* @__PURE__ */ new Set(["html", "htm", "css", "js", "mjs", "json", "txt", "md", "svg", "xml", "csv", "webmanifest", "ts", "jsx", "tsx", "py", "yml", "yaml", ""]);
       isText = (p) => TEXT_EXT.has(extOf(p));
@@ -3166,7 +3181,15 @@ Rules:
               this.h.onFile(this.path, this.body.join("\n") + "\n");
               this.path = null;
               this.body = [];
-            } else this.body.push(l);
+            } else {
+              this.body.push(l);
+              if (this.bare && /<\/html>\s*$/i.test(l)) {
+                this.h.onFile(this.path, this.body.join("\n") + "\n");
+                this.path = null;
+                this.body = [];
+                this.bare = false;
+              }
+            }
             return;
           }
           const n = l.match(/^\W*FILE:?\W*\s*([\w./-]+\.\w+)\W*$/i);
@@ -3176,6 +3199,7 @@ Rules:
           }
           if (f) {
             const p = this.next || this.guess(f[1].toLowerCase());
+            this.bare = false;
             this.next = null;
             if (p) {
               this.path = p;
@@ -3183,6 +3207,14 @@ Rules:
               this.h.onStart("file", p);
               return;
             }
+          }
+          if (/^\s*<!doctype html|^\s*<html[\s>]/i.test(l)) {
+            this.path = this.next || "index.html";
+            this.next = null;
+            this.body = [l];
+            this.bare = true;
+            this.h.onStart("file", this.path);
+            return;
           }
           this.h.onText(l + "\n");
         }
@@ -3196,13 +3228,68 @@ Rules:
             this.h.onFile(this.path, this.body.join("\n") + "\n");
             return null;
           }
+          const part = this.h.salvage?.(this.path) && closeOff(this.body.join("\n"));
+          if (part) {
+            this.h.onFile(this.path, part);
+            this.h.onShort();
+            return null;
+          }
           return this.path;
         }
       };
+      SMALL_BUILD_PROMPT = `You are Claddy, a friendly purple dragon who builds web pages by writing the code.
+Rules:
+1. Write the whole page now. Do not only talk about it, and do not ask questions first. If a detail is missing, choose something sensible.
+2. Write one short sentence, then FILE: index.html, then the complete code in one html code block.
+3. Put the CSS in a <style> tag and any JavaScript in a <script> tag. No outside links or pictures.
+4. Make it colourful and complete: a header, two or three sections with real words, and a footer.
+5. When changing a page, write the whole page again with the change made.`;
+      BUILD_EXAMPLES = [{ role: "user", content: "Build a page for my bakery" }, { role: "assistant", content: `Here is a warm page for your bakery!
+FILE: index.html
+\`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Bakery</title>
+<style>
+body { margin: 0; font-family: sans-serif; background: #fff8f0; color: #3b2415; }
+header { background: #c8553d; color: white; padding: 60px 20px; text-align: center; }
+section { max-width: 800px; margin: 30px auto; padding: 0 20px; }
+footer { background: #3b2415; color: white; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+<header><h1>Our Bakery</h1><p>Fresh bread, baked every morning</p></header>
+<section><h2>What we bake</h2><p>Crusty loaves, soft rolls and birthday cakes.</p></section>
+<section><h2>Visit us</h2><p>Come in and say hello.</p></section>
+<footer>Thank you for visiting</footer>
+</body>
+</html>
+\`\`\`` }];
+      JUST_CODE = (what, page2) => `${page2 ? `${page2}
+` : ""}${page2 ? "Make this change" : "Build this web page"}: ${what}
+
+Write the complete index.html now. Reply with only the code, starting with \`\`\`html and <!DOCTYPE html>.`;
     }
   });
 
-  // js/vendor/fflate.js
+  // ../claddy-online/js/online/intent.js
+  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange;
+  var init_intent = __esm({
+    "../claddy-online/js/online/intent.js"() {
+      THING = String.raw`(web\s?-?sit\w*|web\s?-?pages?|home\s?page|landing page|web\s?-?apps?|apps?|games?|calculator|quiz|portfolio|online (?:shop|store)|(?:one|single)[- ]page\w*|html(?: page)?)`;
+      MAKE = String.raw`(?:build|biuld|bulid|buld|make|mak|create|creat|design|code|generate|develop|do|start)(?:ing)?`;
+      ASK = new RegExp(String.raw`\b${MAKE}\b[^.?!\n]{0,60}?\b${THING}\b`, "i");
+      WANT = new RegExp(String.raw`\b(?:i want|i need|i'd like|i would like|give me|can i have)\b[^.?!\n]{0,20}?\ban?\b[^.?!\n]{0,40}?\b${THING}\b`, "i");
+      TALK = new RegExp(String.raw`\b(?:how (?:do|does|can|would|should|to|much|long|did)|why|what (?:is|are|does|makes|should)|should i|tell me about|explain|(?:names?|ideas?|plan|text|words|slogans?|advice|tips?|list) (?:for|about|on))\b`, "i");
+      wantsBuild = (t) => t.length < 3e3 && !TALK.test(t) && (ASK.test(t) || WANT.test(t));
+      wantsChange = (t) => /\b(add|change|make|turn|put|remove|delete|move|fix|update|replace|build|create|design|write|use|give|bigger|smaller)\b/i.test(t) && !TALK.test(t);
+    }
+  });
+
+  // ../claddy-online/js/vendor/fflate.js
   function deflateSync(data, opts) {
     return dopt(data, opts || {}, 0, 0);
   }
@@ -3211,7 +3298,7 @@ Rules:
   }
   var u8, u16, i32, fleb, fdeb, clim, freb, _a, fl, revfl, _b, fd, revfd, rev, x, i, hMap, flt, i, i, i, i, fdt, i, flm, flrm, fdm, fdrm, max, bits, bits16, shft, slc, ec, err2, inflt, wbits, wbits16, hTree, ln, lc, clen, wfblk, wblk, deo, et, dflt, dopt, td, tds;
   var init_fflate = __esm({
-    "js/vendor/fflate.js"() {
+    "../claddy-online/js/vendor/fflate.js"() {
       u8 = Uint8Array;
       u16 = Uint16Array;
       i32 = Int32Array;
@@ -3884,7 +3971,7 @@ Rules:
     }
   });
 
-  // js/online/zip.js
+  // ../claddy-online/js/online/zip.js
   function makeZip(entries, date = /* @__PURE__ */ new Date()) {
     const time = date.getHours() << 11 | date.getMinutes() << 5 | date.getSeconds() >> 1;
     const day = Math.max(1980, date.getFullYear()) - 1980 << 9 | date.getMonth() + 1 << 5 | date.getDate();
@@ -3947,7 +4034,7 @@ Rules:
   }
   var TABLE, crc32, inflate;
   var init_zip = __esm({
-    "js/online/zip.js"() {
+    "../claddy-online/js/online/zip.js"() {
       init_fflate();
       init_buffer();
       TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
@@ -3966,7 +4053,7 @@ Rules:
     }
   });
 
-  // js/online/extract.js
+  // ../claddy-online/js/online/extract.js
   function xlsxRows(buf) {
     const z = readZip(buf), read2 = (n) => z.get(n)?.().toString("utf8") || "";
     const shared = [...read2("xl/sharedStrings.xml").matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map((m) => [...(m[1] || "").replace(/<rPh[\s\S]*?<\/rPh>/g, "").matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((t) => un(t[1])).join(""));
@@ -4040,7 +4127,7 @@ ${page2.trim()}`);
   }
   var un, TEXT, pdfLib, onePieceReader;
   var init_extract = __esm({
-    "js/online/extract.js"() {
+    "../claddy-online/js/online/extract.js"() {
       init_common();
       init_zip();
       un = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (_, h2) => String.fromCodePoint(parseInt(h2, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&amp;/g, "&");
@@ -4055,7 +4142,7 @@ ${page2.trim()}`);
     }
   });
 
-  // js/online/inline.js
+  // ../claddy-online/js/online/inline.js
   function singleHtml(read2, listAll, page2 = "index.html") {
     const warnings = [], used2 = /* @__PURE__ */ new Set([page2]);
     const load2 = (from, ref) => {
@@ -4126,7 +4213,7 @@ ${js}
   }
   var folder, joinPath;
   var init_inline = __esm({
-    "js/online/inline.js"() {
+    "../claddy-online/js/online/inline.js"() {
       init_common();
       folder = (p) => p.split("/").slice(0, -1);
       joinPath = (dir, ref) => {
@@ -4140,7 +4227,7 @@ ${js}
     }
   });
 
-  // js/online/links.js
+  // ../claddy-online/js/online/links.js
   async function pack(data, password) {
     const body = deflateSync(new TextEncoder().encode(JSON.stringify(data)), { level: 9 });
     if (!password) return "o." + url64(body);
@@ -4149,7 +4236,7 @@ ${js}
   }
   var url64, keyFrom;
   var init_links = __esm({
-    "js/online/links.js"() {
+    "../claddy-online/js/online/links.js"() {
       init_fflate();
       init_buffer();
       url64 = (u) => export_Buffer.from(u).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -4157,7 +4244,7 @@ ${js}
     }
   });
 
-  // js/online/ooxml.js
+  // ../claddy-online/js/online/ooxml.js
   function htmlBlocks(html) {
     const blocks2 = [];
     let cur = null, row = null, cell = null;
@@ -4412,7 +4499,7 @@ ${js}
   }
   var X, esc, REL, PKG, rels, types, ENT, unent, plain, htmlToText, md, htmlToMd, THEMES;
   var init_ooxml = __esm({
-    "js/online/ooxml.js"() {
+    "../claddy-online/js/online/ooxml.js"() {
       init_zip();
       init_formula();
       X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
@@ -4452,7 +4539,7 @@ ${js}
     }
   });
 
-  // js/online/preview.js
+  // ../claddy-online/js/online/preview.js
   function pageHtml(read2, list2, page2 = "index.html") {
     const r = singleHtml(read2, list2, page2);
     if (!r) return `<!doctype html><meta charset="utf-8"><body style="font:18px system-ui;display:grid;place-items:center;min-height:90vh;color:#4b3f70;text-align:center">${page2 === "index.html" ? "This project does not have an index.html page yet." : "This project has no page with that name."}`;
@@ -4461,7 +4548,7 @@ ${js}
   }
   var SANDBOX, HELPER, linkedPage;
   var init_preview = __esm({
-    "js/online/preview.js"() {
+    "../claddy-online/js/online/preview.js"() {
       init_inline();
       SANDBOX = "allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock";
       HELPER = `<script>(function(){function m(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}
@@ -4481,10 +4568,25 @@ addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a
     }
   });
 
-  // js/online/prompts.js
-  var CHAT_PROMPT, PLAIN, ASSIST;
+  // ../claddy-online/js/online/prompts.js
+  function chatHint(text2, name) {
+    const has = (re) => re.test(text2), todo = [];
+    const hello = has(/^\W*(hi|hiya|hello|hey|heya|yo|good (morning|afternoon|evening)|morning|evening|alright)\b/i), how = has(/\bhow('?s| is| are| r)?\s*(you|u|ya|it|things|your day|life)\b(?=\s*(doing|going|today|been|feeling|keeping|mate|friend|claddy|so far|this|\?|!|,|\.|$))/i);
+    const named = has(/\bmy name(?:'s| is|s)\b/i), nice = has(/\b(nice|good|great|lovely|pleased) to (meet|chat|talk|speak|see)/i), thanks = has(/\b(thanks|thank you|cheers)\b/i), bye = has(/\b(bye|goodbye|good night|see you later|see ya)\b/i);
+    if (text2.length > 300 || !(hello || how || named || nice || thanks || bye)) return "";
+    if (hello) todo.push(`say hello back${name ? ` to ${name}` : ""}`);
+    if (how) todo.push("say how you are doing today");
+    if (named && name) todo.push(`${hello ? "be glad to know" : "use"} their name, ${name}`);
+    if (nice) todo.push("say it is nice to chat with them too");
+    if (thanks && !how) todo.push("say they are welcome");
+    if (bye) todo.push("say a warm goodbye");
+    todo.push("answer anything else they said");
+    if (!bye) todo.push("then ask them one friendly question");
+    return `[Reply as Claddy, like a friend chatting. In your reply: ${todo.join("; ")}. Do not repeat their words back and do not mention this note.]`;
+  }
+  var CHAT_PROMPT, PLAIN, ASSIST, SMALL_CHAT_PROMPT, CHAT_EXAMPLES, NOT_NAMES, nameSaid;
   var init_prompts = __esm({
-    "js/online/prompts.js"() {
+    "../claddy-online/js/online/prompts.js"() {
       CHAT_PROMPT = (userName) => `You are Claddy AI, a friendly, capable assistant with a cheerful purple dragon personality. Be warm, clear and genuinely useful, and answer first without filler. Use Markdown when it helps. Put code in fenced code blocks with the language named.
 Be honest about what you can do in this chat: you can read attached files and pictures, write and explain. You cannot send messages, make purchases, or change anything outside this chat. If the customer wants a website or app built, tell them they can press "Live Preview" at the top of the chat to have you build it with a live view beside the conversation, or you can give them a single HTML file here - it is their choice.
 Today is ${(/* @__PURE__ */ new Date()).toDateString()}.${userName ? ` The customer's name is ${userName}.` : ""}`;
@@ -4501,13 +4603,38 @@ Today is ${(/* @__PURE__ */ new Date()).toDateString()}.${userName ? ` The custo
         prompt: `Improve the customer's prompt so that an AI assistant gives a better result. Keep their intent, add useful structure and leave [square brackets] where they need to add details. ${PLAIN}`,
         plan: "Break the customer's goal into 2 to 5 clear steps that an AI assistant can carry out in writing, one after another. Return only a JSON array of short strings, no code fence."
       };
+      SMALL_CHAT_PROMPT = (userName) => `You are Claddy, a cheerful purple dragon and AI assistant on the Claddy AI website.
+Rules:
+1. Always reply to every part of what the person just said, before anything else.
+2. After that, you may ask them one question back or offer help.
+3. If they make small talk, such as asking how you are, chat back like a friend. Never skip their question to say "How can I help you?".
+4. Use short, simple, friendly sentences.
+5. You cannot build websites, apps or games in this chat. If asked, say to open Live Preview with the button at the top.
+6. If you do not know something, or it is about recent news, say you are not sure.
+Today is ${(/* @__PURE__ */ new Date()).toDateString()}.${userName ? ` The person's name is ${userName}.` : ""}`;
+      CHAT_EXAMPLES = [
+        ["How are you doing today?", "I'm doing great, thank you! My wings are stretched and I'm ready for the day. How are you doing?"],
+        ["I'm good thanks. I had a long day at work, what about you?", "I'm glad you're good, even after a long day at work! My day has been fun, I've been chatting with lots of nice people. What made your day so long?"],
+        ["What is the capital of France?", "The capital of France is Paris."],
+        ["Can you make me a picture?", "I can't draw pictures in this chat, but you can design posters and banners in Image Maker, on the left. I can help you think of an idea for one. What is it for?"],
+        ["Tell me a joke", "Why do dragons sleep all day? So they can fight knights! Want another one?"],
+        ["Hello! How are you doing today? My name is Sam. Nice to meet you.", "Hello Sam! I'm doing really well today, thank you for asking. It's lovely to meet you too! How has your day been so far?"]
+      ].flatMap(([q, a]) => [{ role: "user", content: q }, { role: "assistant", content: a }]);
+      NOT_NAMES = /^(is|not|a|an|the|and|just|so|what|on|in|to|your|it)$/i;
+      nameSaid = (texts) => {
+        for (const t of [...texts].reverse()) {
+          const n = t.match(/\bmy name(?:'s| is|s)\s+([\p{L}][\p{L}'-]{1,24})/iu)?.[1];
+          if (n && !NOT_NAMES.test(n)) return n[0].toUpperCase() + n.slice(1);
+        }
+        return "";
+      };
     }
   });
 
-  // js/online/templates.js
+  // ../claddy-online/js/online/templates.js
   var TEMPLATES, FILES;
   var init_templates = __esm({
-    "js/online/templates.js"() {
+    "../claddy-online/js/online/templates.js"() {
       TEMPLATES = [
         {
           "id": "music-store",
@@ -4632,7 +4759,7 @@ showBasket();
     }
   });
 
-  // js/online/backend.js
+  // ../claddy-online/js/online/backend.js
   function write2(pid, path, data) {
     if (data.length > 25 * 1048576) fail(413, "That file is too large for a project (25 MB limit).");
     const k = fkey(pid, path), old = T.files.get(k), same = old && blobs.get(old.blob);
@@ -4772,7 +4899,7 @@ ${t}
     await saved();
     s.send("start", { conversationId: v.id, title: v.title });
     const model = pick(b.model), small = model.kind === "device", messages = await history2(v.id), question = msgs(v.id).findLast((m) => m.role === "user")?.content || "";
-    let out = "", sources = [], undo = null, parser = null, system = CHAT_PROMPT(profile().name === "Guest" ? "" : profile().name) + personal();
+    let out = "", sources = [], undo = null, parser = null, fresh = false, system = (small ? SMALL_CHAT_PROMPT : CHAT_PROMPT)(profile().name === "Guest" ? "" : profile().name) + personal();
     const changed = [], problems = [];
     if (b.webSearch) sources = await withSearch(messages, question, s);
     const onText = (t) => {
@@ -4780,7 +4907,8 @@ ${t}
       s.send("text", { text: t });
     };
     if (p) {
-      system = BUILD_PROMPT + personal();
+      fresh = !filesOf(p.id).length;
+      system = (small ? SMALL_BUILD_PROMPT : BUILD_PROMPT) + personal();
       messages.at(-1).content.unshift({ type: "text", text: projectText(p.id, small) });
       const before = () => {
         if (undo === null) undo = version(p.id, `Before: ${question.slice(0, 80) || "a change"}`) || "";
@@ -4813,15 +4941,39 @@ ${t}
         write2(p.id, q, B(body));
         return had ? "updated" : "created";
       }) };
+      if (small && fresh) {
+        h2.salvage = (path) => /\.html?$/i.test(path) && !changed.length && !signal.aborted;
+        h2.onShort = () => problems.push("Claddy ran out of room, so the end of this page may be missing. You can ask for a smaller page.");
+      }
       parser = new BlockParser(h2, () => paths(p.id));
+      parser.quiet = () => new BlockParser({ ...h2, onText() {
+      } }, () => paths(p.id));
+    }
+    if (small && !p) {
+      const name = nameSaid(msgs(v.id).filter((m) => m.role === "user").map((m) => m.content || "")) || (profile().name === "Guest" ? "" : profile().name), hint = files.length || b.webSearch ? "" : chatHint(question, name);
+      if (name) system += `
+You are talking to ${name}.`;
+      if (hint) messages.at(-1).content.unshift({ type: "text", text: hint });
     }
     let r = { stop: "end" }, error = null;
     try {
-      r = await ask({ model, system, messages, signal, maxTokens: p ? 4500 : 2500, onText: (t) => parser ? parser.push(t) : onText(t), onStatus: (t) => s.send("status", { text: t }) });
+      r = await ask({ model, system, messages, signal, examples: !small ? [] : !p ? CHAT_EXAMPLES : fresh ? BUILD_EXAMPLES : [], maxTokens: p ? 4500 : 1500, onText: (t) => parser ? parser.push(t) : onText(t), onStatus: (t) => s.send("status", { text: t }) });
     } catch (e) {
       error = e;
     }
-    const cut = parser?.end();
+    let cut = parser?.end();
+    const job2 = p && small && !changed.length && !cut && !error && !signal.aborted && (wantsBuild(question) || (fresh ? !question.trim().endsWith("?") && !chatHint(question, "") : wantsChange(question)));
+    if (job2) {
+      s.send("status", { text: "Writing the code" });
+      const again = parser.quiet(), asked = msgs(v.id).filter((m) => m.role === "user").slice(fresh ? -3 : -1).map((m) => m.content).join(". ");
+      try {
+        r = await ask({ model, system: SMALL_BUILD_PROMPT, signal, examples: fresh ? BUILD_EXAMPLES : [], maxTokens: 4500, messages: [{ role: "user", content: [{ type: "text", text: JUST_CODE(asked, fresh ? "" : projectText(p.id, true)) }] }], onText: (t) => again.push(t), onStatus: (t) => s.send("status", { text: t }) });
+      } catch (e) {
+        error = e;
+      }
+      cut = again.end();
+      if (!cut && !changed.length && !error && !signal.aborted) problems.push("Claddy did not write any code this time, so nothing was built. Press Try again, choose Smart or Expert in the top menu, or start from one of the ready-made designs.");
+    }
     if (cut) problems.push(`${cut} was not finished, so it was not saved.${small ? " Try asking for something smaller." : ""}`);
     if (p && !error && !changed.length && small && filesOf(p.id).some((f) => f.size > 9e3)) problems.push("This project has files that are too long for the AI on this device to change. You can edit them in Code view.");
     const n = [signal.aborted ? "Stopped." : error ? "" : note(r.stop), ...problems].filter(Boolean).join(" ");
@@ -4951,12 +5103,13 @@ ${h2}
   }
   var MAX_UPLOAD, B, ready, title, own, by, newest, bytes, filesOf, fkey, read, touch, removeFile, reader, paths, project, previewPage, urls, fileOut, convOut, itemOut, msgs, chatMd, profile, quota, used, personal, note, withSearch, addMsg, newConv, steps, esc2, R, on, OK, KINDS;
   var init_backend = __esm({
-    "js/online/backend.js"() {
+    "../claddy-online/js/online/backend.js"() {
       init_config();
       init_buffer();
       init_formula();
       init_ai();
       init_build();
+      init_intent();
       init_common();
       init_env();
       init_extract();
@@ -5250,7 +5403,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // js/api.js
+  // ../claddy-online/js/api.js
   async function assist2(mode, input, { attachments: attachments2, onText, signal } = {}) {
     let out = "", note2 = "";
     const status = (d) => dispatchEvent(new CustomEvent("claddy-status", { detail: d.text }));
@@ -5276,7 +5429,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var store, listeners2, onMe, setMe, timer, refreshMe, api, putRaw, stream2;
   var init_api = __esm({
-    "js/api.js"() {
+    "../claddy-online/js/api.js"() {
       init_backend();
       store = { me: null, pending: null };
       listeners2 = /* @__PURE__ */ new Set();
@@ -5297,7 +5450,74 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // js/ui.js
+  // ../claddy-online/js/brain.js
+  async function getBrain(id) {
+    if (job) return job.done;
+    job = { id, share: 0, text: "Starting" };
+    const mine = job;
+    mine.done = (async () => {
+      try {
+        await start(id, (p) => {
+          Object.assign(mine, p);
+          tick();
+        });
+        await saved();
+        setMe(await api("PATCH", "/me", { settings: { model: id } }));
+      } finally {
+        job = null;
+        tell2();
+      }
+    })();
+    tell2();
+    return mine.done;
+  }
+  function brainBox(onReady) {
+    const btn2 = h("button", { type: "button", class: "btn go" }, icon("download"), h("span", {}, "Download Claddy's brain")), bar = h("progress", { max: 1, value: 0, hidden: true }), msg = h("p", { class: "small soft", role: "status" }, "About 0.5 GB, one time only. It is free, and then Claddy can answer you.");
+    const off = onJob(draw);
+    function draw() {
+      if (!el.isConnected && !job) return off();
+      btn2.hidden = !!job;
+      bar.hidden = !job;
+      if (job) {
+        bar.value = job.share;
+        msg.className = "small";
+        msg.textContent = `${job.text} ${Math.round(job.share * 100)}%. Please keep this page open.`;
+      }
+    }
+    btn2.onclick = async () => {
+      try {
+        await getBrain("fast");
+        off();
+        el.replaceChildren(h("p", {}, h("strong", {}, "Claddy is ready! Say hello.")));
+        onReady?.();
+      } catch (e) {
+        btn2.hidden = false;
+        bar.hidden = true;
+        btn2.lastChild.textContent = "Try again";
+        msg.className = "small err";
+        msg.textContent = `${e.message}${e.detail ? ` (Details: ${e.detail})` : ""}`;
+      }
+    };
+    const el = h("div", { class: "brain" }, btn2, bar, msg);
+    if (job) queueMicrotask(draw);
+    return el;
+  }
+  var job, watchers, onJob, tell2, tick;
+  var init_brain = __esm({
+    "../claddy-online/js/brain.js"() {
+      init_api();
+      init_ui();
+      init_ai();
+      init_store();
+      job = null;
+      watchers = /* @__PURE__ */ new Set();
+      onJob = (f) => (watchers.add(f), () => watchers.delete(f));
+      tell2 = () => watchers.forEach((f) => f());
+      tick = () => tell2();
+    }
+  });
+
+  // ../claddy-online/js/ui.js
   function icon(name, cls = "") {
     const s = document.createElementNS(SVG, "svg"), u = document.createElementNS(SVG, "use");
     s.setAttribute("class", `i ${cls}`.trim());
@@ -5484,9 +5704,10 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var SVG, btn, iconBtn, field, select, bytes2, ago, oops, busy, confirmBox, askText, copyText, pickFiles, pickAndUpload, go, empty, debounce, needsAI;
   var init_ui = __esm({
-    "js/ui.js"() {
+    "../claddy-online/js/ui.js"() {
       init_nav();
       init_api();
+      init_brain();
       init_common();
       init_env();
       SVG = "http://www.w3.org/2000/svg";
@@ -5577,12 +5798,12 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       needsAI = () => {
         const m = store.me;
         if (!m || m.services.ai) return null;
-        return h("div", { class: "notice" }, icon("info"), h("div", {}, h("strong", {}, m.aiProblem ? "Claddy's AI cannot run here." : "Claddy's own AI is not set up on this device yet."), h("p", { class: "small soft" }, m.aiProblem || "It is free, private and runs on your own computer. It needs one download.", " ", h("a", { href: "#/models" }, m.aiProblem ? "See your options" : "Set it up"))));
+        return h("div", { class: "notice" }, icon("info"), h("div", {}, h("strong", {}, m.aiProblem ? "Claddy's AI cannot run here." : "Claddy needs one download before it can talk."), m.aiProblem ? h("p", { class: "small soft" }, m.aiProblem, " ", h("a", { href: "#/models" }, "See your options")) : brainBox()));
       };
     }
   });
 
-  // js/pages/account.js
+  // ../claddy-online/js/pages/account.js
   var account_exports = {};
   __export(account_exports, {
     default: () => account_default
@@ -5610,13 +5831,13 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     ) };
   }
   var init_account = __esm({
-    "js/pages/account.js"() {
+    "../claddy-online/js/pages/account.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // js/markdown.js
+  // ../claddy-online/js/markdown.js
   function inline(s) {
     const keep2 = [], hold = (x2) => `${keep2.push(x2) - 1}`;
     s = s.replace(/[\u0001\u0002]/g, "").replace(/(`+)([\s\S]*?[^`])\1(?!`)/g, (_, _t, c) => hold(`<code>${esc3(c.trim())}</code>`));
@@ -5734,7 +5955,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var esc3, dedent, LIST, cells, md2, OK2;
   var init_markdown = __esm({
-    "js/markdown.js"() {
+    "../claddy-online/js/markdown.js"() {
       esc3 = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       dedent = (ls) => {
         const n = Math.min(...ls.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length));
@@ -5747,7 +5968,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // js/chatpanel.js
+  // ../claddy-online/js/chatpanel.js
   function richText(text2, { preview = true } = {}) {
     const el = h("div", { class: "md", innerHTML: md2(text2) });
     for (const c of el.querySelectorAll(".code")) {
@@ -5916,6 +6137,20 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       list2.append(userMsg(text2, files));
       stuck = true;
       down(true);
+      if (!o.live && o.onBuild && wantsBuild(text2)) {
+        const send = () => {
+          ask2.remove();
+          return run({ text: text2, attachments: files.map((f) => f.id) });
+        };
+        const ask2 = bubble("bot offer", h("strong", { class: "who" }, "Claddy AI"), h("p", {}, "Yes, let's build it! I make websites in Live Preview, so you can watch it appear."), h("div", { class: "row tight" }, btn("Build it now", "eye", () => {
+          if (!abort) o.onBuild(text2, files);
+        }, "go small"), btn("Just answer here", "chat", () => {
+          if (!abort) send();
+        }, "small")));
+        list2.append(ask2);
+        down(true);
+        return;
+      }
       const ok = await run({ text: text2, attachments: files.map((f) => f.id) });
       if (ok === "unsent") {
         input.value = text2;
@@ -5949,7 +6184,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         }
         return r;
       };
-      const tick = (r, ok) => r.firstChild.replaceWith(h("span", { class: "tick " + (ok ? "yes" : "no") }, icon(ok ? "check" : "x")));
+      const tick2 = (r, ok) => r.firstChild.replaceWith(h("span", { class: "tick " + (ok ? "yes" : "no") }, icon(ok ? "check" : "x")));
       try {
         let projectId;
         try {
@@ -5986,7 +6221,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
             down();
           },
           file: (d) => {
-            tick(step(d.path), d.action !== "failed");
+            tick2(step(d.path), d.action !== "failed");
             down();
             o.onFile?.(d);
           },
@@ -5995,7 +6230,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
           }
         }, mine.signal);
         if (steps2 && saved2?.files?.length) {
-          tick(step("*"), true);
+          tick2(step("*"), true);
         }
       } catch (e) {
         if (!started && e.name !== "AbortError") {
@@ -6005,7 +6240,14 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         }
         if (e.name !== "AbortError") {
           saved2 ||= {};
-          live.after(bubble("bot fail", h("p", { class: "mnote" }, icon("alert"), e.message), h("div", { class: "acts" }, btn("Try again", "retry", (ev) => {
+          const setup2 = e.code === "ai_not_configured" && !store.me.aiProblem;
+          if (setup2) {
+            const m = bubble("bot fail", h("strong", { class: "who" }, "Claddy AI"), h("p", {}, "I need one download before I can answer. Press the button, and I will reply to your message when it is done."), brainBox(() => {
+              m.remove();
+              if (el.isConnected && !abort) run({ retry: true });
+            }));
+            live.after(m);
+          } else live.after(bubble("bot fail", h("p", { class: "mnote" }, icon("alert"), e.message), h("div", { class: "acts" }, btn("Try again", "retry", (ev) => {
             ev.currentTarget.closest(".msg").remove();
             run({ retry: true });
           }, "small"))));
@@ -6017,7 +6259,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         sendB.title = "Send";
         sendB.setAttribute("aria-label", "Send");
         steps2?.el.querySelector("progress")?.remove();
-        for (const r of steps2?.rows.values() || []) if (r.querySelector(".wait")) tick(r, false);
+        for (const r of steps2?.rows.values() || []) if (r.querySelector(".wait")) tick2(r, false);
         refreshMe();
         if (text2.trim() || saved2?.files?.length || saved2?.note) live.replaceWith(botMsg(text2.trim(), saved2 || {}, true));
         else live.remove();
@@ -6076,10 +6318,12 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var AV, EXT, stepName;
   var init_chatpanel = __esm({
-    "js/chatpanel.js"() {
+    "../claddy-online/js/chatpanel.js"() {
       init_api();
       init_ui();
+      init_brain();
       init_markdown();
+      init_intent();
       AV = CLADDY_IMG['claddy-avatar.webp'];
       EXT = { javascript: "js", js: "js", typescript: "ts", python: "py", html: "html", css: "css", json: "json", bash: "sh", shell: "sh", java: "java", php: "php", sql: "sql", csv: "csv", markdown: "md", ruby: "rb", go: "go", rust: "rs", csharp: "cs", cpp: "cpp", c: "c", svg: "svg", xml: "xml", yaml: "yml" };
       stepName = (p) => {
@@ -6089,7 +6333,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // js/pages/library.js
+  // ../claddy-online/js/pages/library.js
   var library_exports = {};
   __export(library_exports, {
     askBox: () => askBox,
@@ -6163,14 +6407,14 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   }
   var init_library = __esm({
-    "js/pages/library.js"() {
+    "../claddy-online/js/pages/library.js"() {
       init_nav();
       init_api();
       init_ui();
     }
   });
 
-  // js/pages/agents.js
+  // ../claddy-online/js/pages/agents.js
   var agents_exports = {};
   __export(agents_exports, {
     default: () => agents_default
@@ -6262,7 +6506,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var EX;
   var init_agents = __esm({
-    "js/pages/agents.js"() {
+    "../claddy-online/js/pages/agents.js"() {
       init_api();
       init_ui();
       init_chatpanel();
@@ -6275,7 +6519,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // js/pages/aitools.js
+  // ../claddy-online/js/pages/aitools.js
   var aitools_exports = {};
   __export(aitools_exports, {
     default: () => aitools_default,
@@ -6286,7 +6530,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var CARDS, toolCards;
   var init_aitools = __esm({
-    "js/pages/aitools.js"() {
+    "../claddy-online/js/pages/aitools.js"() {
       init_ui();
       CARDS = [
         ["live", "Live Preview", "eye", "#2ee66b", "Build a website or app and watch it appear"],
@@ -6312,7 +6556,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // js/pages/analysis.js
+  // ../claddy-online/js/pages/analysis.js
   var analysis_exports = {};
   __export(analysis_exports, {
     default: () => analysis_default
@@ -6392,7 +6636,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var QS;
   var init_analysis = __esm({
-    "js/pages/analysis.js"() {
+    "../claddy-online/js/pages/analysis.js"() {
       init_nav();
       init_api();
       init_ui();
@@ -6402,7 +6646,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // js/pages/chat.js
+  // ../claddy-online/js/pages/chat.js
   var chat_exports = {};
   __export(chat_exports, {
     default: () => chat_default
@@ -6412,7 +6656,10 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     const pending = store.pending;
     store.pending = null;
     const title2 = h("h2", { class: "grow trunc" }, conv?.title || "New chat");
-    const p = chatPanel({ conversationId: conv?.id, onConversation: (cid, t) => {
+    const p = chatPanel({ conversationId: conv?.id, onBuild: (text2, files) => {
+      store.pending = { text: text2, files, send: true };
+      go("#/live");
+    }, onConversation: (cid, t) => {
       conv = { id: cid, title: t };
       title2.textContent = t;
       nav.replace(`#/chat/${cid}`);
@@ -6477,7 +6724,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     };
   }
   var init_chat = __esm({
-    "js/pages/chat.js"() {
+    "../claddy-online/js/pages/chat.js"() {
       init_nav();
       init_api();
       init_ui();
@@ -6485,7 +6732,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // js/pages/code.js
+  // ../claddy-online/js/pages/code.js
   var code_exports = {};
   __export(code_exports, {
     default: () => code_default
@@ -6590,7 +6837,7 @@ ${safe}
   }
   var LANGS, EXT2, DO;
   var init_code = __esm({
-    "js/pages/code.js"() {
+    "../claddy-online/js/pages/code.js"() {
       init_api();
       init_ui();
       init_chatpanel();
@@ -6600,7 +6847,7 @@ ${safe}
     }
   });
 
-  // js/pages/documents.js
+  // ../claddy-online/js/pages/documents.js
   var documents_exports = {};
   __export(documents_exports, {
     default: () => documents_default
@@ -6693,7 +6940,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     };
   }
   var init_documents = __esm({
-    "js/pages/documents.js"() {
+    "../claddy-online/js/pages/documents.js"() {
       init_api();
       init_ui();
       init_env();
@@ -6702,7 +6949,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     }
   });
 
-  // js/pages/files.js
+  // ../claddy-online/js/pages/files.js
   var files_exports = {};
   __export(files_exports, {
     default: () => files_default
@@ -6760,13 +7007,13 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     }), "go")), list2) };
   }
   var init_files = __esm({
-    "js/pages/files.js"() {
+    "../claddy-online/js/pages/files.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // js/pages/history.js
+  // ../claddy-online/js/pages/history.js
   var history_exports = {};
   __export(history_exports, {
     default: () => history_default
@@ -6819,13 +7066,13 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     })), list2) };
   }
   var init_history = __esm({
-    "js/pages/history.js"() {
+    "../claddy-online/js/pages/history.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // js/pages/home.js
+  // ../claddy-online/js/pages/home.js
   var home_exports = {};
   __export(home_exports, {
     default: () => home_default
@@ -6868,7 +7115,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
             h("div", { class: "chead" }, icon("star4", "pic"), h("div", {}, h("h2", {}, "Chat with Claddy AI"), h("p", { class: "soft" }, "What would you like to work on today?")), h("span", { class: "autosave" }, icon("folder"), "Projects save automatically"), h("a", { class: "btn go", href: "#/live" }, icon("eye"), "Open Live Preview")),
             h("div", { class: "hello" }, h("img", { src: CLADDY_IMG['claddy-avatar.webp'], alt: "", width: 40, height: 40 }), h("div", {}, h("strong", {}, "Claddy AI"), h("p", {}, `Hello${u.name === "Guest" ? "" : " " + u.name}! I'm Claddy AI. Tell me what you'd like to create, explore or work on today.`))),
             bar,
-            h("p", { class: "footnote" }, "Your work is saved in this browser on this device. ", !store.me.services.ai && [store.me.aiProblem || "Claddy's AI needs one download before it can answer.", " ", h("a", { href: "#/models" }, store.me.aiProblem ? "See your options" : "Set it up")])
+            h("p", { class: "footnote" }, "Your work is saved in this browser on this device. ", !store.me.services.ai && [store.me.aiProblem || "Claddy needs one free download before it can talk.", " ", h("a", { href: "#/models" }, store.me.aiProblem ? "See your options" : "Set it up")])
           ),
           h("section", {}, h("h2", {}, "Your tools"), toolCards()),
           recent.length ? h("section", {}, h("h2", {}, "Carry on where you left off"), h("div", { class: "cards" }, recent.slice(0, 6).map((r) => h("a", { class: "card", href: PATH[r.type](r) }, icon(IC[r.type]), h("span", { class: "grow" }, h("strong", { class: "trunc block" }, r.name), h("span", { class: "soft small block" }, ago(r.updated))))))) : null
@@ -6877,7 +7124,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     };
   }
   var init_home = __esm({
-    "js/pages/home.js"() {
+    "../claddy-online/js/pages/home.js"() {
       init_api();
       init_ui();
       init_aitools();
@@ -6885,7 +7132,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     }
   });
 
-  // js/pages/images.js
+  // ../claddy-online/js/pages/images.js
   var images_exports = {};
   __export(images_exports, {
     default: () => images_default
@@ -7041,14 +7288,14 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
   }
   var SIZES;
   var init_images = __esm({
-    "js/pages/images.js"() {
+    "../claddy-online/js/pages/images.js"() {
       init_api();
       init_ui();
       SIZES = { "Square 1080 x 1080": [1080, 1080], "Wide banner 1600 x 900": [1600, 900], "Story 1080 x 1920": [1080, 1920], "Poster 1240 x 1754": [1240, 1754], "Cover 1500 x 500": [1500, 500] };
     }
   });
 
-  // js/deliver.js
+  // ../claddy-online/js/deliver.js
   async function deliver(proj) {
     let chk;
     try {
@@ -7102,7 +7349,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     ], { wide: true });
   }
   var init_deliver = __esm({
-    "js/deliver.js"() {
+    "../claddy-online/js/deliver.js"() {
       init_nav();
       init_api();
       init_ui();
@@ -7110,7 +7357,7 @@ Change it as follows and return the whole updated document: ${ask2}` : ask2, { o
     }
   });
 
-  // js/pages/live.js
+  // ../claddy-online/js/pages/live.js
   var live_exports = {};
   __export(live_exports, {
     default: () => live_default
@@ -7424,6 +7671,7 @@ ${problems.join("\n")}`);
         if (proj) reload();
         chat2.down();
         if (q.get("deliver") && proj) deliver(proj);
+        if (pending?.files?.length) chat2.attach(pending.files);
         if (pending?.text) {
           if (pending.send) chat2.submit(pending.text);
           else chat2.fill(pending.text);
@@ -7441,7 +7689,7 @@ ${problems.join("\n")}`);
   }
   var SIZES2;
   var init_live = __esm({
-    "js/pages/live.js"() {
+    "../claddy-online/js/pages/live.js"() {
       init_nav();
       init_api();
       init_app();
@@ -7455,7 +7703,7 @@ ${problems.join("\n")}`);
     }
   });
 
-  // js/pages/media.js
+  // ../claddy-online/js/pages/media.js
   var media_exports = {};
   __export(media_exports, {
     default: () => media_default
@@ -7499,14 +7747,14 @@ ${problems.join("\n")}`);
     const stamp = () => (/* @__PURE__ */ new Date()).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }).replace(/[:/]/g, "-");
     function recorder(kind) {
       const screen = kind === "screen", out = h("div", { class: "stack" }), time = h("p", { class: "clock" }, "0:00");
-      let rec = null, stream3 = null, t0 = 0, tick;
+      let rec = null, stream3 = null, t0 = 0, tick2;
       const stop = () => {
         if (rec?.state === "recording") rec.stop();
       };
       clean.push(() => {
         rec && (rec.onstop = null);
         stop();
-        clearInterval(tick);
+        clearInterval(tick2);
         stream3?.getTracks().forEach((t) => t.stop());
       });
       const start3 = busy(async () => {
@@ -7520,7 +7768,7 @@ ${problems.join("\n")}`);
         rec = new MediaRecorder(stream3, type ? { mimeType: type } : {});
         rec.ondataavailable = (e) => e.data.size && parts.push(e.data);
         rec.onstop = () => {
-          clearInterval(tick);
+          clearInterval(tick2);
           stream3.getTracks().forEach((t) => t.stop());
           b.lastChild.replaceWith("Start recording");
           b.classList.remove("bad");
@@ -7534,7 +7782,7 @@ ${problems.join("\n")}`);
         stream3.getVideoTracks()[0]?.addEventListener("ended", stop);
         rec.start(1e3);
         t0 = Date.now();
-        tick = setInterval(() => {
+        tick2 = setInterval(() => {
           time.textContent = clock((Date.now() - t0) / 1e3);
         }, 250);
         b.lastChild.replaceWith("Stop recording");
@@ -7673,7 +7921,7 @@ ${problems.join("\n")}`);
   }
   var clock;
   var init_media = __esm({
-    "js/pages/media.js"() {
+    "../claddy-online/js/pages/media.js"() {
       init_api();
       init_env();
       init_ui();
@@ -7681,34 +7929,27 @@ ${problems.join("\n")}`);
     }
   });
 
-  // js/pages/models.js
+  // ../claddy-online/js/pages/models.js
   var models_exports = {};
   __export(models_exports, {
     default: () => models_default
   });
   async function models_default() {
     const el = h("div", { class: "wrap" }), bar = h("progress", { max: 1 }), msg = h("p", { class: "small", role: "status" });
+    let trouble = null;
     const get = (m) => async () => {
       if (job) return toast("One download at a time, please.", "info");
-      job = { id: m.id, share: 0, text: "Starting" };
-      draw();
+      trouble = null;
       try {
-        await start(m.id, (p) => {
-          Object.assign(job, p);
-          tick();
-        });
-        await saved();
-        await saveSettings({ model: m.id });
+        await getBrain(m.id);
         toast(`${m.name} is ready. Say hello!`, "ok", ["Chat", () => go("#/chat")]);
       } catch (e) {
-        oops(e);
-      } finally {
-        job = null;
-        refreshMe();
-        draw();
+        trouble = { id: m.id, text: `${e.message}${e.detail ? ` (Details: ${e.detail})` : ""}` };
       }
+      refreshMe();
+      draw();
     };
-    const tick = () => {
+    const tick2 = () => {
       if (!job) return;
       bar.value = job.share;
       msg.textContent = `${job.text} ${Math.round(job.share * 100)}%. Keep this tab open.`;
@@ -7724,6 +7965,7 @@ ${problems.join("\n")}`);
           h("div", { class: "row" }, icon("bot", "pic"), h("h2", { class: "grow" }, m.name)),
           h("p", {}, m.about),
           m.kind === "device" ? h("p", { class: "soft small" }, `Download: ${m.size}. Needs: ${m.needs[0].toLowerCase()}${m.needs.slice(1)}.`) : h("p", { class: "soft small" }, `Model: ${m.model || "server default"}`),
+          trouble?.id === m.id && h("p", { class: "small err", role: "alert" }, trouble.text),
           job?.id === m.id ? h("div", { class: "stack tightg" }, bar, msg) : h("div", { class: "row" }, m.ready ? h("span", { class: "badge ok" }, "Ready") : h("span", { class: "badge no" }, "Not downloaded"), h("span", { class: "grow" }), m.kind === "device" && !m.ready && btn("Download", "download", get(m), "go", { disabled: !!me3.aiProblem || !!job }), m.ready && (m === cur ? h("strong", {}, "In use") : btn("Use this", "check", busy(async () => {
             await saveSettings({ model: m.id });
             toast(`Now using ${m.name}`);
@@ -7742,25 +7984,34 @@ ${problems.join("\n")}`);
         ))),
         h("p", { class: "soft small" }, "Claddy's AI uses the open Qwen3 models (Apache 2.0 licence). Models this size are helpful but make more mistakes than the biggest AI services, so check important facts.")
       );
-      tick();
+      tick2();
     }
     draw();
-    const off = onMe(draw);
-    return { title: "AI Models", el, destroy: off };
+    let was = job;
+    const off = onMe(draw), off2 = onJob(() => {
+      if (was === job) tick2();
+      else {
+        was = job;
+        draw();
+      }
+    });
+    return { title: "AI Models", el, destroy() {
+      off();
+      off2();
+    } };
   }
-  var job;
   var init_models = __esm({
-    "js/pages/models.js"() {
+    "../claddy-online/js/pages/models.js"() {
       init_api();
       init_app();
       init_ui();
+      init_brain();
       init_ai();
       init_store();
-      job = null;
     }
   });
 
-  // js/pages/presentations.js
+  // ../claddy-online/js/pages/presentations.js
   var presentations_exports = {};
   __export(presentations_exports, {
     default: () => presentations_default
@@ -7928,7 +8179,7 @@ Return the whole presentation with this change: ${t}` : t));
   }
   var THEMES2, LAYOUTS, blank, pts;
   var init_presentations = __esm({
-    "js/pages/presentations.js"() {
+    "../claddy-online/js/pages/presentations.js"() {
       init_api();
       init_ui();
       init_library();
@@ -7939,7 +8190,7 @@ Return the whole presentation with this change: ${t}` : t));
     }
   });
 
-  // js/pages/pro.js
+  // ../claddy-online/js/pages/pro.js
   var pro_exports = {};
   __export(pro_exports, {
     default: () => pro_default
@@ -7959,13 +8210,13 @@ Return the whole presentation with this change: ${t}` : t));
     ) };
   }
   var init_pro = __esm({
-    "js/pages/pro.js"() {
+    "../claddy-online/js/pages/pro.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // js/pages/projects.js
+  // ../claddy-online/js/pages/projects.js
   var projects_exports = {};
   __export(projects_exports, {
     default: () => projects_default
@@ -8014,14 +8265,14 @@ Return the whole presentation with this change: ${t}` : t));
     return { title: "Projects", el: h("div", { class: "wrap" }, h("div", { class: "row" }, h("p", { class: "soft grow" }, "Everything is saved as you work, so you can close the browser and come back."), btn("New project", "plus", create, "go")), grid) };
   }
   var init_projects = __esm({
-    "js/pages/projects.js"() {
+    "../claddy-online/js/pages/projects.js"() {
       init_api();
       init_ui();
       init_deliver();
     }
   });
 
-  // js/pages/prompts.js
+  // ../claddy-online/js/pages/prompts.js
   var prompts_exports = {};
   __export(prompts_exports, {
     default: () => prompts_default
@@ -8078,14 +8329,14 @@ Return the whole presentation with this change: ${t}` : t));
   }
   var STARTERS;
   var init_prompts2 = __esm({
-    "js/pages/prompts.js"() {
+    "../claddy-online/js/pages/prompts.js"() {
       init_api();
       init_ui();
       STARTERS = [["Polite follow-up email", "Write a short, polite follow-up email to [name] about [topic]. I last heard from them on [date]. Keep it friendly and end with one clear question."], ["Explain simply", "Explain [topic] in plain language, using one everyday example. Then list the three things people most often get wrong about it."], ["Social media post", "Write three versions of a social media post announcing [news]. Audience: [who]. Tone: warm and confident. Under 60 words each."], ["Compare options", "Compare [option A] and [option B] for someone who cares most about [priority]. Use a table, then give your recommendation and what would change it."], ["Meeting notes to actions", "Turn these meeting notes into a list of decisions and a list of actions with an owner and due date for each. Notes: [paste notes]"]];
     }
   });
 
-  // js/pages/search.js
+  // ../claddy-online/js/pages/search.js
   var search_exports = {};
   __export(search_exports, {
     default: () => search_default
@@ -8131,14 +8382,14 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     } }, q, h("button", { class: "btn go" }, icon("search"), "Search")), store.me.embedded && h("div", { class: "notice" }, icon("info"), "Searching is blocked inside this preview page. It works once Claddy AI is on your own web address."), h("p", { class: "soft small" }, "Searches Wikipedia, which is free and needs no account."), needsAI(), ans, out), ready: () => q.focus(), destroy: () => ctl?.abort() };
   }
   var init_search = __esm({
-    "js/pages/search.js"() {
+    "../claddy-online/js/pages/search.js"() {
       init_api();
       init_ui();
       init_chatpanel();
     }
   });
 
-  // js/pages/settings.js
+  // ../claddy-online/js/pages/settings.js
   var settings_exports = {};
   __export(settings_exports, {
     default: () => settings_default
@@ -8161,6 +8412,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
+      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 4"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -8196,7 +8448,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     ) };
   }
   var init_settings = __esm({
-    "js/pages/settings.js"() {
+    "../claddy-online/js/pages/settings.js"() {
       init_api();
       init_app();
       init_ui();
@@ -8206,7 +8458,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     }
   });
 
-  // js/pages/spreadsheets.js
+  // ../claddy-online/js/pages/spreadsheets.js
   var spreadsheets_exports = {};
   __export(spreadsheets_exports, {
     default: () => spreadsheets_default
@@ -8521,7 +8773,7 @@ Request: ${t}` : t));
   }
   var str, trim;
   var init_spreadsheets = __esm({
-    "js/pages/spreadsheets.js"() {
+    "../claddy-online/js/pages/spreadsheets.js"() {
       init_api();
       init_ui();
       init_formula();
@@ -8540,7 +8792,7 @@ Request: ${t}` : t));
     }
   });
 
-  // js/pages/tools.js
+  // ../claddy-online/js/pages/tools.js
   var tools_exports = {};
   __export(tools_exports, {
     default: () => tools_default
@@ -8626,7 +8878,7 @@ Request: ${t}` : t));
   }
   var EX2, names;
   var init_tools = __esm({
-    "js/pages/tools.js"() {
+    "../claddy-online/js/pages/tools.js"() {
       init_api();
       init_ui();
       init_chatpanel();
@@ -8635,7 +8887,7 @@ Request: ${t}` : t));
     }
   });
 
-  // js/pages/writing.js
+  // ../claddy-online/js/pages/writing.js
   var writing_exports = {};
   __export(writing_exports, {
     default: () => writing_default
@@ -8700,7 +8952,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
   }
   var DO2;
   var init_writing = __esm({
-    "js/pages/writing.js"() {
+    "../claddy-online/js/pages/writing.js"() {
       init_api();
       init_ui();
       init_markdown();
@@ -8708,10 +8960,10 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
     }
   });
 
-  // import("./pages/**/*.js") in js/app.js
+  // import("./pages/**/*.js") in ../claddy-online/js/app.js
   var globImport_pages_js;
   var init_ = __esm({
-    'import("./pages/**/*.js") in js/app.js'() {
+    'import("./pages/**/*.js") in ../claddy-online/js/app.js'() {
       globImport_pages_js = __glob({
         "./pages/account.js": () => Promise.resolve().then(() => (init_account(), account_exports)),
         "./pages/agents.js": () => Promise.resolve().then(() => (init_agents(), agents_exports)),
@@ -8741,7 +8993,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
     }
   });
 
-  // js/app.js
+  // ../claddy-online/js/app.js
   function navLink([r, label, ic, group]) {
     const a = h("a", { href: "#/" + r, "data-r": r }, icon(ic), label);
     if (r === "chat") a.addEventListener("click", (e) => {
@@ -8765,9 +9017,15 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
     setMe(await api("PATCH", "/me", { settings }));
   }
   async function setModel(id) {
+    const m = store.me.models.find((x2) => x2.id === id);
+    if (!m?.ready) {
+      setMe(store.me);
+      nav.go("#/models");
+      return toast(`Press Download on ${m?.name} to use it.`, "info");
+    }
     try {
       await saveSettings({ model: id });
-      toast(`Now using ${store.me.models.find((m) => m.id === id)?.name}`);
+      toast(`Now using ${store.me.models.find((m2) => m2.id === id)?.name}`);
     } catch (e) {
       oops(e);
     }
@@ -8925,7 +9183,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
   }
   var P, ROUTES, NAV, MORE, app, els, page, seq, fullscreen;
   var init_app = __esm({
-    "js/app.js"() {
+    "../claddy-online/js/app.js"() {
       init_nav();
       init_api();
       init_ui();
