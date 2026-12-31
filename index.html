@@ -11900,7 +11900,7 @@ ${after}` : ""));
         x2.beginPath();
         x2.roundRect(a, b, w, h2, r);
       };
-      PLACES = { wide: { lead: [0.25, 0.75, 4.15], back: [[3.55, 0.5, 2.25], [5.15, 0.5, 2.25], [6.75, 0.5, 2.25]], drums: [-4.75, 0.485, 2.55], guitar: [-6, 0.79, 2.7], keys: [5.95, 0.79, 2.6], floor: 0.47, crowd: 0.82 }, narrow: { lead: [0, 0.735, 4.3], back: [[-2.5, 0.335, 2.15], [0, 0.315, 2.15], [2.5, 0.335, 2.15]], drums: [-2.85, 0.505, 2.5], guitar: [2.95, 0.515, 2.5], keys: null, floor: 0.4, crowd: 0.79 }, square: { lead: [0, 0.8, 3.6], back: [[-1.75, 0.365, 1.75], [0, 0.345, 1.75], [1.75, 0.365, 1.75]], drums: [-3.35, 0.56, 2.2], guitar: [3.3, 0.6, 2.35], keys: null, floor: 0.44, crowd: 0.84 } };
+      PLACES = { wide: { lead: [0.25, 0.75, 4.15], back: [[3.55, 0.5, 2.25], [5.15, 0.5, 2.25], [6.5, 0.5, 2.25]], drums: [-4.75, 0.485, 2.55], guitar: [-6, 0.79, 2.7], keys: [5.95, 0.79, 2.6], floor: 0.47, crowd: 0.82 }, narrow: { lead: [0, 0.735, 4.3], back: [[-2.5, 0.335, 2.15], [0, 0.315, 2.15], [2.5, 0.335, 2.15]], drums: [-2.85, 0.505, 2.5], guitar: [2.95, 0.515, 2.5], keys: null, floor: 0.4, crowd: 0.79 }, square: { lead: [0, 0.8, 3.6], back: [[-1.75, 0.365, 1.75], [0, 0.345, 1.75], [1.75, 0.365, 1.75]], drums: [-3.35, 0.56, 2.2], guitar: [3.3, 0.6, 2.35], keys: null, floor: 0.44, crowd: 0.84 } };
     }
   });
 
@@ -19060,7 +19060,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 31 December 2026, update 19"),
+      h("p", { class: "muted" }, "Claddy version: 31 December 2026, update 19.1"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy2(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
