@@ -270,6 +270,10 @@ body, .main, .hero, [data-theme=light] .main { background: var(--bg); } .side, .
 @media (max-width: 760px) { .mouthpart { grid-template-columns: 1fr; } .mvideo .face { width: 68px; height: 68px; } }
 .kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; } .kind { display: flex; gap: 12px; align-items: center; text-align: left; padding: 12px 14px; border: 2px solid var(--line); border-radius: 14px; background: var(--raise); color: inherit; font: inherit; cursor: pointer; } .kind[aria-pressed=true] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); } .looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; align-items: end; } .look { display: grid; gap: 6px; justify-items: center; padding: 8px; border: 2px solid var(--line); border-radius: 14px; background: var(--raise); color: inherit; font: inherit; cursor: pointer; } .look canvas { max-width: 100%; max-height: 260px; border-radius: 8px; display: block; } .look[aria-pressed=true] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); font-weight: 600; } .designs .face span { padding: 4px; line-height: 1.15; display: block; }
 @media (max-width: 520px) { .looks { grid-template-columns: 1fr 1fr; } .kinds { grid-template-columns: 1fr; } }
+/* Storyboard */
+.scenes { display: grid; gap: 14px; } .scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; } .scenepic { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--raise); border: 1px solid var(--line); display: grid; place-items: center; } .scenepic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.boardshow { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; padding: 18px 26px; background: #0b0320; color: #fff; } .boardshow[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 14px; } .boardshow .stagepic { display: grid; place-items: center; min-height: 0; } .boardshow .stagepic img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 14px; } .boardshow .words { text-align: center; max-width: 1100px; margin: 0 auto; } .boardshow .what { font-size: clamp(18px, 2.2vw, 30px); margin: 0; } .boardshow .says { font-size: clamp(16px, 1.8vw, 25px); color: #ffd66b; font-weight: 600; margin: 6px 0 0; white-space: pre-line; }
+.boardshow [hidden], .scene [hidden] { display: none !important; } @media (max-width: 760px) { .scene { grid-template-columns: 1fr; } .boardshow { padding: 12px; } }
 
   </style>
   <script>
@@ -1383,7 +1387,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
           function ucs2Write(buf, string, offset, length) {
             return blitBuffer(utf16leToBytes(string, buf.length - offset), buf, offset, length);
           }
-          Buffer3.prototype.write = function write3(string, offset, length, encoding) {
+          Buffer3.prototype.write = function write4(string, offset, length, encoding) {
             if (offset === void 0) {
               encoding = "utf8";
               length = this.length;
@@ -2834,7 +2838,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   }
   async function wipe() {
-    for (const t9 of TABLES) for (const id of [...T[t9].keys()]) del(t9, id);
+    for (const t9 of TABLES) for (const id2 of [...T[t9].keys()]) del(t9, id2);
     for (const k2 of [...blobs.keys()]) {
       blobs.delete(k2);
       write({ s: "blobs", k: k2 });
@@ -2893,19 +2897,19 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
           else t9?.set(k2.slice(i2 + 1), v);
         }
       });
-      put = (t9, id, row) => {
-        T[t9].set(id, row);
-        write({ s: "rows", k: `${t9}/${id}`, v: row });
+      put = (t9, id2, row) => {
+        T[t9].set(id2, row);
+        write({ s: "rows", k: `${t9}/${id2}`, v: row });
         return row;
       };
-      del = (t9, id) => {
-        if (T[t9].delete(id)) write({ s: "rows", k: `${t9}/${id}` });
+      del = (t9, id2) => {
+        if (T[t9].delete(id2)) write({ s: "rows", k: `${t9}/${id2}` });
       };
       putBlob = (data) => {
-        const id = uid();
-        blobs.set(id, data);
-        write({ s: "blobs", k: id, v: data });
-        return id;
+        const id2 = uid();
+        blobs.set(id2, data);
+        write({ s: "blobs", k: id2, v: data });
+        return id2;
       };
       last = 0;
       now = () => last = Math.max(Date.now(), last + 1);
@@ -2948,10 +2952,10 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   function listModels() {
     const s = server();
     if (s && !embedded) return [{ id: "server", name: "Claddy AI (My server)", about: "Runs on your own AI server.", ready: true, kind: "server", model: s.model }];
-    return ["smart", "fast", "expert"].map((id) => ({ id, ...DEVICE[id], kind: "device", ready: !!installed()[id] && gpu !== false }));
+    return ["smart", "fast", "expert"].map((id2) => ({ id: id2, ...DEVICE[id2], kind: "device", ready: !!installed()[id2] && gpu !== false }));
   }
-  function pick(id) {
-    const l = listModels(), m = l.find((x2) => x2.id === id && x2.ready) || l.find((x2) => x2.ready);
+  function pick(id2) {
+    const l = listModels(), m = l.find((x2) => x2.id === id2 && x2.ready) || l.find((x2) => x2.ready);
     if (!m) throw new AppError(503, deviceProblem() || "Claddy's AI is not set up on this device yet. Open AI Models and choose one to download.", "ai_not_configured");
     return m;
   }
@@ -2960,7 +2964,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     const want = Object.keys(DEVICE).map(fileId), list2 = lib.prebuiltAppConfig.model_list.filter((m) => want.includes(m.model_id)).map((m) => CONFIG.modelFiles ? { ...m, model: `${CONFIG.modelFiles.replace(/\/+$/, "")}/${m.model_id}` } : m);
     return { appConfig: { ...lib.prebuiltAppConfig, model_list: list2 } };
   }
-  async function start(id, onProgress = () => {
+  async function start(id2, onProgress = () => {
   }) {
     await recheck();
     if (deviceProblem()) throw new AppError(503, deviceProblem(), "ai_not_configured");
@@ -2969,14 +2973,14 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     report = onProgress;
     if (loading) await loading.catch(() => {
     });
-    if (loaded === id) return engine;
+    if (loaded === id2) return engine;
     loading = (async () => {
       const cfg = await setup();
       if (!engine) worker = new Worker(new URL("./engine-worker.js", document.baseURI), { type: "module" }), engine = new lib.WebWorkerMLCEngine(worker, { ...cfg, initProgressCallback: (p2) => report({ share: p2.progress || 0, text: /fetching|loading model from cache|cache/i.test(p2.text) ? /from cache/i.test(p2.text) ? "Waking Claddy up" : "Downloading" : "Getting ready" }) });
       loaded = "";
-      await engine.reload(fileId(id), { context_window_size: DEVICE[id].window });
-      loaded = id;
-      if (!installed()[id]) put("meta", "installed", { ...installed(), [id]: Date.now() });
+      await engine.reload(fileId(id2), { context_window_size: DEVICE[id2].window });
+      loaded = id2;
+      if (!installed()[id2]) put("meta", "installed", { ...installed(), [id2]: Date.now() });
       return engine;
     })();
     try {
@@ -3014,16 +3018,16 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       release();
     }
   }
-  async function remove(id) {
+  async function remove(id2) {
     const cfg = await setup();
-    if (loaded === id) {
+    if (loaded === id2) {
       await engine.unload().catch(() => {
       });
       loaded = "";
     }
-    await lib.deleteModelAllInfoInCache(fileId(id), cfg.appConfig);
+    await lib.deleteModelAllInfoInCache(fileId(id2), cfg.appConfig);
     const i2 = { ...installed() };
-    delete i2[id];
+    delete i2[id2];
     put("meta", "installed", i2);
   }
   function fit(messages, chars) {
@@ -3214,7 +3218,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       report = () => {
       };
       line = Promise.resolve();
-      fileId = (id) => `${DEVICE[id].file}-${f16 ? "q4f16_1" : "q4f32_1"}-MLC`;
+      fileId = (id2) => `${DEVICE[id2].file}-${f16 ? "q4f16_1" : "q4f32_1"}-MLC`;
       text = (c) => c.map((b) => b.text).join("\n\n");
       specialist = (job4) => {
         const c = !embedded && CONFIG.specialists?.[job4];
@@ -3568,7 +3572,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     const secs = blocks(d).filter((e) => isBox(e) && head(e)), old = d.querySelector(SEL.menu), top = d.querySelector(SEL.header), low = t9.toLowerCase(), was = d.body.innerHTML;
     if (!secs.length && !old) return { problem: "There are no sections to link to yet. Add a section first." };
     const asked = (rest.match(/\b(?:with|saying|for|called)\s+(?:links? (?:to|for)\s+)?(.+)$/i)?.[1] || "").split(/\s*(?:,|&|\band\b)\s*/i).map((x2) => x2.replace(/^(the|a|my)\s+/i, "").replace(/\s+(links?|sections?|please)$/i, "").replace(/[.!"“”]/g, "").trim()).filter((x2) => x2 && x2.length < 30 && !/^(links?|sections?|all.*|every.*|it|them)$/i.test(x2)), links = [], none = [];
-    const id = (e) => {
+    const id2 = (e) => {
       if (!/^[a-z][\w-]*$/i.test(e.id)) e.id = slug(e);
       return e.id;
     };
@@ -3580,10 +3584,10 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
         continue;
       }
       const w = (n.match(/[a-z]{3,}/gi) || []).map(stem), e = secs.find((x2) => (textOf(head(x2)).match(/[a-z]{3,}/gi) || []).map(stem).some((y2) => w.includes(y2)));
-      if (e) links.push([n[0].toUpperCase() + n.slice(1), id(e)]);
+      if (e) links.push([n[0].toUpperCase() + n.slice(1), id2(e)]);
       else none.push(n);
     }
-    else if (!/\bmove\b/.test(low) || !old) for (const e of secs) links.push([textOf(head(e)).slice(0, 30), id(e)]);
+    else if (!/\bmove\b/.test(low) || !old) for (const e of secs) links.push([textOf(head(e)).slice(0, 30), id2(e)]);
     const nav2 = old || d.createElement("nav");
     if (links.length) {
       nav2.replaceChildren(...links.flatMap(([n, to2]) => {
@@ -5972,15 +5976,15 @@ ${js2}
       return x2;
     }).join("");
     const lvls = (f) => Array.from({ length: 6 }, (_2, i2) => `<w:lvl w:ilvl="${i2}"><w:start w:val="1"/><w:numFmt w:val="${f ? "decimal" : "bullet"}"/><w:lvlText w:val="${f ? `%${i2 + 1}.` : i2 % 2 ? "◦" : "•"}"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="${720 + i2 * 360}" w:hanging="360"/></w:pPr></w:lvl>`).join("");
-    const W3 = `xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="${REL}"`;
+    const W4 = `xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="${REL}"`;
     const h2 = (n, sz) => `<w:style w:type="paragraph" w:styleId="Heading${n}"><w:name w:val="heading ${n}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="${360 - n * 60}" w:after="120"/><w:outlineLvl w:val="${n - 1}"/></w:pPr><w:rPr><w:b/><w:color w:val="3B1A8F"/><w:sz w:val="${sz}"/></w:rPr></w:style>`;
     return makeZip([
       { name: "[Content_Types].xml", data: types([], [["/word/document.xml", "wordprocessingml.document.main"], ["/word/styles.xml", "wordprocessingml.styles"], ["/word/numbering.xml", "wordprocessingml.numbering"]]) },
       { name: "_rels/.rels", data: rels([["rId1", "officeDocument", "word/document.xml"]]) },
       { name: "word/_rels/document.xml.rels", data: rels([["rId1", "styles", "styles.xml"], ["rId2", "numbering", "numbering.xml"], ...links.map((l, i2) => [`rL${i2 + 1}`, "hyperlink", l, 1])]) },
-      { name: "word/document.xml", data: `${X}<w:document ${W3}><w:body>${body || "<w:p/>"}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>` },
-      { name: "word/styles.xml", data: `${X}<w:styles ${W3}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${h2(1, 36)}${h2(2, 28)}${h2(3, 24)}<w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="567" w:right="567"/></w:pPr><w:rPr><w:i/><w:color w:val="555555"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="ListParagraph"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="60"/></w:pPr></w:style><w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="0563C1"/><w:u w:val="single"/></w:rPr></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/><w:tblPr><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map((s) => `<w:${s} w:val="single" w:sz="4" w:space="0" w:color="B8B0CC"/>`).join("")}</w:tblBorders></w:tblPr></w:style></w:styles>` },
-      { name: "word/numbering.xml", data: `${X}<w:numbering ${W3}><w:abstractNum w:abstractNumId="0">${lvls(0)}</w:abstractNum><w:abstractNum w:abstractNumId="1">${lvls(1)}</w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>${nums2.map((_2, i2) => `<w:num w:numId="${i2 + 2}"><w:abstractNumId w:val="1"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>`).join("")}</w:numbering>` }
+      { name: "word/document.xml", data: `${X}<w:document ${W4}><w:body>${body || "<w:p/>"}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>` },
+      { name: "word/styles.xml", data: `${X}<w:styles ${W4}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="160" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>${h2(1, 36)}${h2(2, 28)}${h2(3, 24)}<w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="567" w:right="567"/></w:pPr><w:rPr><w:i/><w:color w:val="555555"/></w:rPr></w:style><w:style w:type="paragraph" w:styleId="ListParagraph"><w:name w:val="List Paragraph"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="60"/></w:pPr></w:style><w:style w:type="character" w:styleId="Hyperlink"><w:name w:val="Hyperlink"/><w:rPr><w:color w:val="0563C1"/><w:u w:val="single"/></w:rPr></w:style><w:style w:type="table" w:styleId="TableGrid"><w:name w:val="Table Grid"/><w:tblPr><w:tblBorders>${["top", "left", "bottom", "right", "insideH", "insideV"].map((s) => `<w:${s} w:val="single" w:sz="4" w:space="0" w:color="B8B0CC"/>`).join("")}</w:tblBorders></w:tblPr></w:style></w:styles>` },
+      { name: "word/numbering.xml", data: `${X}<w:numbering ${W4}><w:abstractNum w:abstractNumId="0">${lvls(0)}</w:abstractNum><w:abstractNum w:abstractNumId="1">${lvls(1)}</w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>${nums2.map((_2, i2) => `<w:num w:numId="${i2 + 2}"><w:abstractNumId w:val="1"/><w:lvlOverride w:ilvl="0"><w:startOverride w:val="1"/></w:lvlOverride></w:num>`).join("")}</w:numbering>` }
     ]);
   }
   function makeXlsx(title3, rows) {
@@ -6011,14 +6015,14 @@ ${js2}
     ]);
   }
   function makePptx(title3, slides, themeId) {
-    const th = THEMES[themeId] || THEMES.claddy, IN = 914400, W3 = 12192e3, H2 = 6858e3;
+    const th = THEMES[themeId] || THEMES.claddy, IN = 914400, W4 = 12192e3, H3 = 6858e3;
     const NS = `xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="${REL}" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"`;
     const fill2 = (c) => `<a:solidFill><a:srgbClr val="${c}"/></a:solidFill>`;
-    const box2 = (id, name, x2, y2, w, h2, text2, o = {}) => `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${Math.round(x2 * IN)}" y="${Math.round(y2 * IN)}"/><a:ext cx="${Math.round(w * IN)}" cy="${Math.round(h2 * IN)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" anchor="${o.anchor || "t"}"><a:normAutofit/></a:bodyPr><a:lstStyle/>${String(text2 || "").split("\n").filter((l, i2, a) => l.trim() || a.length === 1).map((l) => `<a:p><a:pPr algn="${o.align || "l"}"${o.bullets ? ' marL="342900" indent="-342900"' : ""}><a:spcAft><a:spcPts val="${o.bullets ? 1e3 : 0}"/></a:spcAft>${o.bullets ? `<a:buClr><a:srgbClr val="${th.accent}"/></a:buClr><a:buFont typeface="Arial"/><a:buChar char="•"/>` : "<a:buNone/>"}</a:pPr>${l.trim() ? `<a:r><a:rPr lang="en-GB" sz="${o.size * 100}"${o.bold ? ' b="1"' : ""}${o.italic ? ' i="1"' : ""} dirty="0">${fill2(o.color || th.text)}<a:latin typeface="Calibri"/></a:rPr><a:t>${esc2(l.replace(/^\s*[-•*]\s+/, ""))}</a:t></a:r>` : ""}</a:p>`).join("")}</p:txBody></p:sp>`;
-    const bar = (id, x2, y2, w) => `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="Accent"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${Math.round(x2 * IN)}" y="${Math.round(y2 * IN)}"/><a:ext cx="${Math.round(w * IN)}" cy="54864"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>${fill2(th.accent)}<a:ln><a:noFill/></a:ln></p:spPr></p:sp>`;
-    const pic = (id, p2, x2, y2, w, h2) => {
+    const box2 = (id2, name, x2, y2, w, h2, text2, o = {}) => `<p:sp><p:nvSpPr><p:cNvPr id="${id2}" name="${name}"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${Math.round(x2 * IN)}" y="${Math.round(y2 * IN)}"/><a:ext cx="${Math.round(w * IN)}" cy="${Math.round(h2 * IN)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr><p:txBody><a:bodyPr wrap="square" anchor="${o.anchor || "t"}"><a:normAutofit/></a:bodyPr><a:lstStyle/>${String(text2 || "").split("\n").filter((l, i2, a) => l.trim() || a.length === 1).map((l) => `<a:p><a:pPr algn="${o.align || "l"}"${o.bullets ? ' marL="342900" indent="-342900"' : ""}><a:spcAft><a:spcPts val="${o.bullets ? 1e3 : 0}"/></a:spcAft>${o.bullets ? `<a:buClr><a:srgbClr val="${th.accent}"/></a:buClr><a:buFont typeface="Arial"/><a:buChar char="•"/>` : "<a:buNone/>"}</a:pPr>${l.trim() ? `<a:r><a:rPr lang="en-GB" sz="${o.size * 100}"${o.bold ? ' b="1"' : ""}${o.italic ? ' i="1"' : ""} dirty="0">${fill2(o.color || th.text)}<a:latin typeface="Calibri"/></a:rPr><a:t>${esc2(l.replace(/^\s*[-•*]\s+/, ""))}</a:t></a:r>` : ""}</a:p>`).join("")}</p:txBody></p:sp>`;
+    const bar = (id2, x2, y2, w) => `<p:sp><p:nvSpPr><p:cNvPr id="${id2}" name="Accent"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="${Math.round(x2 * IN)}" y="${Math.round(y2 * IN)}"/><a:ext cx="${Math.round(w * IN)}" cy="54864"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>${fill2(th.accent)}<a:ln><a:noFill/></a:ln></p:spPr></p:sp>`;
+    const pic = (id2, p2, x2, y2, w, h2) => {
       const k2 = Math.min(w / p2.w, h2 / p2.h), pw = p2.w * k2, ph = p2.h * k2;
-      return `<p:pic><p:nvPicPr><p:cNvPr id="${id}" name="Picture"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rIdP"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${Math.round((x2 + (w - pw) / 2) * IN)}" y="${Math.round((y2 + (h2 - ph) / 2) * IN)}"/><a:ext cx="${Math.round(pw * IN)}" cy="${Math.round(ph * IN)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
+      return `<p:pic><p:nvPicPr><p:cNvPr id="${id2}" name="Picture"/><p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed="rIdP"/><a:stretch><a:fillRect/></a:stretch></p:blipFill><p:spPr><a:xfrm><a:off x="${Math.round((x2 + (w - pw) / 2) * IN)}" y="${Math.round((y2 + (h2 - ph) / 2) * IN)}"/><a:ext cx="${Math.round(pw * IN)}" cy="${Math.round(ph * IN)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>`;
     };
     const shape2 = (s) => {
       if (s.layout === "title") return box2(2, "Title", 1, 2, 11.33, 1.7, s.title, { size: 48, bold: 1, color: th.title, align: "ctr", anchor: "b" }) + bar(3, 5.67, 3.9, 2) + box2(4, "Subtitle", 1.5, 4.15, 10.33, 1.5, s.body, { size: 24, align: "ctr" });
@@ -6056,7 +6060,7 @@ ${js2}
     return makeZip([
       { name: "[Content_Types].xml", data: types([["png", "image/png"], ["jpg", "image/jpeg"], ["jpeg", "image/jpeg"], ["gif", "image/gif"]], over) },
       { name: "_rels/.rels", data: rels([["rId1", "officeDocument", "ppt/presentation.xml"]]) },
-      { name: "ppt/presentation.xml", data: `${X}<p:presentation ${NS}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rIdM"/></p:sldMasterIdLst>${notes ? '<p:notesMasterIdLst><p:notesMasterId r:id="rIdNM"/></p:notesMasterIdLst>' : ""}<p:sldIdLst>${slides.map((_2, i2) => `<p:sldId id="${256 + i2}" r:id="rId${i2 + 1}"/>`).join("")}</p:sldIdLst><p:sldSz cx="${W3}" cy="${H2}"/><p:notesSz cx="${H2}" cy="9144000"/></p:presentation>` },
+      { name: "ppt/presentation.xml", data: `${X}<p:presentation ${NS}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rIdM"/></p:sldMasterIdLst>${notes ? '<p:notesMasterIdLst><p:notesMasterId r:id="rIdNM"/></p:notesMasterIdLst>' : ""}<p:sldIdLst>${slides.map((_2, i2) => `<p:sldId id="${256 + i2}" r:id="rId${i2 + 1}"/>`).join("")}</p:sldIdLst><p:sldSz cx="${W4}" cy="${H3}"/><p:notesSz cx="${H3}" cy="9144000"/></p:presentation>` },
       { name: "ppt/_rels/presentation.xml.rels", data: rels([...slides.map((_2, i2) => [`rId${i2 + 1}`, "slide", `slides/slide${i2 + 1}.xml`]), ["rIdM", "slideMaster", "slideMasters/slideMaster1.xml"], [`rId${base + 1}`, "theme", "theme/theme1.xml"], ...notes ? [["rIdNM", "notesMaster", "notesMasters/notesMaster1.xml"]] : []]) },
       { name: "ppt/slideMasters/slideMaster1.xml", data: `${X}<p:sldMaster ${NS}><p:cSld><p:bg><p:bgPr>${fill2(th.bg)}<a:effectLst/></p:bgPr></p:bg>${tree2("")}</p:cSld>${map}<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst></p:sldMaster>` },
       { name: "ppt/slideMasters/_rels/slideMaster1.xml.rels", data: rels([["rId1", "slideLayout", "../slideLayouts/slideLayout1.xml"], ["rId2", "theme", "../theme/theme1.xml"]]) },
@@ -6090,7 +6094,7 @@ ${js2}
       esc2 = (s) => String(s ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
       PKG = "http://schemas.openxmlformats.org/package/2006";
-      rels = (list2) => `${X}<Relationships xmlns="${PKG}/relationships">${list2.map(([id, type, target, ext]) => `<Relationship Id="${id}" Type="${REL}/${type}" Target="${esc2(target)}"${ext ? ' TargetMode="External"' : ""}/>`).join("")}</Relationships>`;
+      rels = (list2) => `${X}<Relationships xmlns="${PKG}/relationships">${list2.map(([id2, type, target, ext]) => `<Relationship Id="${id2}" Type="${REL}/${type}" Target="${esc2(target)}"${ext ? ' TargetMode="External"' : ""}/>`).join("")}</Relationships>`;
       types = (defs, over) => `${X}<Types xmlns="${PKG}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>${defs.map(([e, t9]) => `<Default Extension="${e}" ContentType="${t9}"/>`).join("")}${over.map(([p2, t9]) => `<Override PartName="${p2}" ContentType="application/vnd.openxmlformats-officedocument.${t9}+xml"/>`).join("")}</Types>`;
       ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", bull: "•", pound: "£", euro: "€", copy: "©" };
       unent = (s) => s.replace(/&(#x?[0-9a-f]+|\w+);/gi, (m, e) => {
@@ -6375,13 +6379,13 @@ showBasket();
     if (!manifest.length) return null;
     const all = by("versions", "pid", pid).sort((a, b) => b.created - a.created);
     if (all[0] && JSON.stringify(all[0].manifest) === JSON.stringify(manifest)) return all[0].id;
-    const id = uid();
-    put("versions", id, { id, pid, label: label.slice(0, 120), manifest, created: now() });
+    const id2 = uid();
+    put("versions", id2, { id: id2, pid, label: label.slice(0, 120), manifest, created: now() });
     all.slice(49).forEach((v) => del("versions", v.id));
-    return id;
+    return id2;
   }
-  function fileUrl(id) {
-    const f = T.uploads.get(id), b = f && blobs.get(f.blob);
+  function fileUrl(id2) {
+    const f = T.uploads.get(id2), b = f && blobs.get(f.blob);
     if (!b) return "";
     if (!urls.has(f.blob)) urls.set(f.blob, URL.createObjectURL(new Blob([b], { type: f.mime })));
     return urls.get(f.blob);
@@ -6404,8 +6408,8 @@ showBasket();
     };
   }
   function saveUpload(name, mime, blob, source = "upload") {
-    const id = uid(), t9 = now();
-    return put("uploads", id, { id, name: safeFileName(name), mime, blob: putBlob(blob), size: blob.size, source, created: t9, updated: t9 });
+    const id2 = uid(), t9 = now();
+    return put("uploads", id2, { id: id2, name: safeFileName(name), mime, blob: putBlob(blob), size: blob.size, source, created: t9, updated: t9 });
   }
   async function search(q2) {
     if (embedded) fail(503, "Web search is switched off inside this preview page. It works once Claddy AI is on your own web address.");
@@ -6420,8 +6424,8 @@ showBasket();
   async function attachments(ids) {
     const out = [];
     let left = 15e4;
-    for (const id of ids) {
-      const f = T.uploads.get(id);
+    for (const id2 of ids) {
+      const f = T.uploads.get(id2);
       if (!f) {
         out.push({ type: "text", text: "[An attached file has since been deleted.]" });
         continue;
@@ -6483,7 +6487,7 @@ ${t9}
     return out;
   }
   async function chat(b, s, signal) {
-    const text2 = String(b.text || "").trim().slice(0, 1e5), ids = (b.attachments || []).slice(0, 10), files = ids.map((id) => own("uploads", id, "attachment")).map(({ id, name, mime, size }) => ({ id, name, mime, size }));
+    const text2 = String(b.text || "").trim().slice(0, 1e5), ids = (b.attachments || []).slice(0, 10), files = ids.map((id2) => own("uploads", id2, "attachment")).map(({ id: id2, name, mime, size }) => ({ id: id2, name, mime, size }));
     let v = b.conversationId ? own("conversations", b.conversationId, "chat") : null;
     const p2 = b.projectId ? project(b.projectId) : null;
     if (b.retry) {
@@ -6698,7 +6702,7 @@ Use only these selectors: ${at2.only.join(", ")}` : ""}`, 500), at2.only);
     return null;
   }
   async function finishDesk(v, model2, text2, results, note3, s) {
-    const meta = { model: model2.name, results: results.map(({ kind, ok: ok2, title: t9, id, problem, undo }) => ({ kind, ok: ok2, title: t9, id, problem, undo })), ...note3 && { note: note3 } };
+    const meta = { model: model2.name, results: results.map(({ kind, ok: ok2, title: t9, id: id2, problem, undo }) => ({ kind, ok: ok2, title: t9, id: id2, problem, undo })), ...note3 && { note: note3 } };
     addMsg(v.id, "assistant", text2, [], meta);
     await saved();
     s.send("saved", { ...meta, files: [] });
@@ -6746,7 +6750,7 @@ Use the customer's file "${f.name}":
 ${f.text.slice(0, Math.max(1500, roomFor(model2, 3500)))}`;
       }
     }
-    const picture2 = async (blob, name) => {
+    const picture3 = async (blob, name) => {
       const u = saveUpload(name, "image/png", blob, "ai");
       await saved();
       return { title: name.replace(/\.png$/, ""), id: u.id };
@@ -6764,20 +6768,20 @@ ${f.text.slice(0, Math.max(1500, roomFor(model2, 3500)))}`;
       plan: (tasks) => s.send("plan", { tasks }),
       state: (i2, state) => s.send("task", { i: i2, state }),
       async save(kind, name, data) {
-        const id = uid(), t9 = now();
-        put("items", id, { id, kind, title: title(name, "Untitled"), data, created: t9, updated: t9 });
+        const id2 = uid(), t9 = now();
+        put("items", id2, { id: id2, kind, title: title(name, "Untitled"), data, created: t9, updated: t9 });
         await saved();
-        return T.items.get(id)?.data ? id : null;
+        return T.items.get(id2)?.data ? id2 : null;
       },
       async paint(text2) {
         if (notAllowed(text2)) return { problem: "I keep pictures friendly for everyone, so I cannot paint that." };
         const kind = styleIn(text2) || "colour", status = (g) => s.send("status", { text: `${g.text} ${Math.round(g.share * 100)}%` }), name = `${safeFileName(subject(text2).slice(0, 40))}.png`;
-        if (CONFIG.imageServer && !embedded) return picture2(await makePicture(text2, "1024x1024"), name);
+        if (CONFIG.imageServer && !embedded) return picture3(await makePicture(text2, "1024x1024"), name);
         await checkFlux();
         let sorry = "";
         if (engine2(hasPainter()) === "flux") try {
           const r = await fluxPaint(text2, { kind }, status, signal), f2 = await finishPicture(r.blob, { kind, native: true }, status, signal);
-          return { ...await picture2(f2.blob, name), warn: `FLUX painted this in ${r.seconds} seconds. AI pictures can have odd shapes, so look closely before you use it.` };
+          return { ...await picture3(f2.blob, name), warn: `FLUX painted this in ${r.seconds} seconds. AI pictures can have odd shapes, so look closely before you use it.` };
         } catch (e) {
           if (e.name === "AbortError") throw e;
           if (!hasPainter()) return { problem: e.message };
@@ -6785,38 +6789,38 @@ ${f.text.slice(0, Math.max(1500, roomFor(model2, 3500)))}`;
         }
         if (!hasPainter()) return { problem: "My picture brain is not on this computer yet. Open Image Maker to download it, then ask me again." };
         const f = await finishPicture(await paint(text2, { kind }, status, signal), { kind }, status, signal);
-        return { ...await picture2(f.blob, name), warn: sorry + (f.rebuilt ? "AI pictures can have odd shapes, so look closely before you use it." : `The picture is a little soft, because ${f.why[0].toLowerCase()}${f.why.slice(1)}`) };
+        return { ...await picture3(f.blob, name), warn: sorry + (f.rebuilt ? "AI pictures can have odd shapes, so look closely before you use it." : `The picture is a little soft, because ${f.why[0].toLowerCase()}${f.why.slice(1)}`) };
       },
       async photo(text2) {
         const f = files.find((q2) => /^image\//.test(q2.mime)) || T.uploads.get(jobs[0].pic), d = blobs.get(T.uploads.get(f.id).blob), src = d instanceof Blob ? d : new Blob([d], { type: f.mime }), k2 = kindIn(text2) || (/\b(dark|darker|darken)\b/i.test(text2) ? "dark" : /\b(bright\w*|lighter)\b/i.test(text2) ? "bright" : "better");
         s.send("status", { text: "Changing the picture" });
         if (k2 === "better") {
           const g = await improve(src, (z2) => s.send("status", { text: `${z2.text} ${Math.round(z2.share * 100)}%` }), signal);
-          return { ...await picture2(g.blob, `${f.name.replace(/\.\w+$/, "").replace(/ improved$/, "")} improved.png`), warn: g.rebuilt ? "I rebuilt the edges and detail and lifted the colours. I cannot fix wrong shapes this way, so for those ask me to paint it again." : "That picture was already sharp, so I only lifted its colours a little." };
+          return { ...await picture3(g.blob, `${f.name.replace(/\.\w+$/, "").replace(/ improved$/, "")} improved.png`), warn: g.rebuilt ? "I rebuilt the edges and detail and lifted the colours. I cannot fix wrong shapes this way, so for those ask me to paint it again." : "That picture was already sharp, so I only lifted its colours a little." };
         }
-        return picture2(k2 === "outline" ? await toOutline(src) : await tone(src, k2), `${f.name.replace(/\.\w+$/, "")} ${{ outline: "colouring sheet", mono: "black and white", bright: "brighter", dark: "darker" }[k2]}.png`);
+        return picture3(k2 === "outline" ? await toOutline(src) : await tone(src, k2), `${f.name.replace(/\.\w+$/, "")} ${{ outline: "colouring sheet", mono: "black and white", bright: "brighter", dark: "darker" }[k2]}.png`);
       },
       async website(text2) {
-        const id = uid(), t9 = now(), name = title(question.length && jobs.length === 1 ? question.slice(0, 48) : text2.split("\n")[0].replace(/^.*?\b(?:build|make|create|design)\b\s*(?:me\s+)?(?:an?\s+)?/i, "").slice(0, 48), "My website").replace(/^./, (c) => c.toUpperCase());
-        put("projects", id, { id, name, created: t9, updated: t9 });
+        const id2 = uid(), t9 = now(), name = title(question.length && jobs.length === 1 ? question.slice(0, 48) : text2.split("\n")[0].replace(/^.*?\b(?:build|make|create|design)\b\s*(?:me\s+)?(?:an?\s+)?/i, "").slice(0, 48), "My website").replace(/^./, (c) => c.toUpperCase());
+        put("projects", id2, { id: id2, name, created: t9, updated: t9 });
         await saved();
         let error = null;
         try {
-          await chat({ text: text2.split("\nThis is part of")[0], projectId: id, model: b.model }, { send: (type, d) => type === "status" && s.send("status", d) }, signal);
+          await chat({ text: text2.split("\nThis is part of")[0], projectId: id2, model: b.model }, { send: (type, d) => type === "status" && s.send("status", d) }, signal);
         } catch (e) {
           error = e;
         }
-        const page2 = read2(id, "index.html");
+        const page2 = read2(id2, "index.html");
         if (!page2) {
-          by("conversations", "projectId", id).forEach((c) => {
+          by("conversations", "projectId", id2).forEach((c) => {
             msgs(c.id).forEach((m) => del("messages", m.id));
             del("conversations", c.id);
           });
-          del("projects", id);
+          del("projects", id2);
           if (error) throw error;
           return { problem: "I tried twice, but no page was made. Ask for it again on its own." };
         }
-        return { title: name, id, html: page2.toString("utf8") };
+        return { title: name, id: id2, html: page2.toString("utf8") };
       }
     };
     const results = await runJobs(jobs, x2);
@@ -6857,8 +6861,8 @@ ${talk}` }] }], onText: (t9) => {
     const r = await ask({ model: model2, system: ASSIST[b.mode] + (["writing", "document"].includes(b.mode) ? personal() : ""), messages: [{ role: "user", content: [...await attachments(b.attachments || []), { type: "text", text: input }] }], maxTokens: 3500, signal, onText: (t9) => s.send("text", { text: t9 }), onStatus: (t9) => s.send("status", { text: t9 }) });
     s.send("done", { note: note(r.stop) });
   }
-  async function runAgent(id, b, s, signal) {
-    const it2 = own("items", id, "agent"), a = it2.data, goal = String(b.input || "").trim() || fail(400, "Tell the agent what to do first."), list2 = (a.steps || []).filter(Boolean).slice(0, 10);
+  async function runAgent(id2, b, s, signal) {
+    const it2 = own("items", id2, "agent"), a = it2.data, goal = String(b.input || "").trim() || fail(400, "Tell the agent what to do first."), list2 = (a.steps || []).filter(Boolean).slice(0, 10);
     if (!list2.length) list2.push("Complete the task.");
     if (!server()) await recheck();
     const model2 = pick(a.model || b.model), v = newConv(`${it2.title}: ${goal}`, model2.id);
@@ -6955,7 +6959,7 @@ ${h2}
       ids.set(k2, putBlob(up3.has(k2) ? new Blob([d], { type: up3.get(k2) }) : d));
     }
     for (const [t9, rows] of Object.entries(j.rows)) if (T[t9]) {
-      for (const [id, r] of rows) if (t9 !== "meta" || !T.meta.has(id)) put(t9, id, t9 === "files" || t9 === "uploads" ? ref(r) : t9 === "versions" ? { ...r, manifest: r.manifest.map(ref) } : r);
+      for (const [id2, r] of rows) if (t9 !== "meta" || !T.meta.has(id2)) put(t9, id2, t9 === "files" || t9 === "uploads" ? ref(r) : t9 === "versions" ? { ...r, manifest: r.manifest.map(ref) } : r);
     }
     await saved();
   }
@@ -7001,7 +7005,7 @@ ${h2}
         await aiCheck;
       })();
       title = (v, d) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, 120) || d;
-      own = (t9, id, what) => T[t9].get(id) || fail(404, `That ${what} was not found.`);
+      own = (t9, id2, what) => T[t9].get(id2) || fail(404, `That ${what} was not found.`);
       by = (t9, k2, v) => [...T[t9].values()].filter((r) => r[k2] === v);
       newest = (l) => l.sort((a, b) => b.updated - a.updated);
       bytes = async (blob) => blob instanceof Blob ? export_Buffer.from(await blob.arrayBuffer()) : export_Buffer.from(blob);
@@ -7018,11 +7022,11 @@ ${h2}
       };
       reader = (pid) => (p2) => read2(pid, p2);
       paths = (pid) => filesOf(pid).map((f) => f.path);
-      project = (id) => own("projects", id, "project");
+      project = (id2) => own("projects", id2, "project");
       previewPage = (pid, page2) => pageHtml(reader(pid), paths(pid), page2);
       urls = /* @__PURE__ */ new Map();
       fileOut = ({ blob, ...f }) => ({ ...f, url: /^(image\/(png|jpeg|gif|webp|avif)|audio|video)/.test(f.mime) ? fileUrl(f.id) : "" });
-      convOut = ({ id, title: t9, projectId, model: model2, created, updated }) => ({ id, title: t9, projectId, model: model2, created, updated });
+      convOut = ({ id: id2, title: t9, projectId, model: model2, created, updated }) => ({ id: id2, title: t9, projectId, model: model2, created, updated });
       itemOut = (i2, full) => ({ id: i2.id, kind: i2.kind, title: i2.title, created: i2.created, updated: i2.updated, ...full && { data: structuredClone(i2.data) } });
       msgs = (cid) => by("messages", "cid", cid).sort((a, b) => a.created - b.created);
       chatMd = (v) => `# ${v.title}
@@ -7055,14 +7059,14 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         return r.map(({ title: t9, url }) => ({ title: t9, url }));
       };
       addMsg = (cid, role, content, atts = [], meta = {}) => {
-        const id = uid(), t9 = now();
-        put("messages", id, { id, cid, role, content, attachments: atts, meta, created: t9 });
+        const id2 = uid(), t9 = now();
+        put("messages", id2, { id: id2, cid, role, content, attachments: atts, meta, created: t9 });
         put("conversations", cid, { ...T.conversations.get(cid), updated: t9 });
-        return id;
+        return id2;
       };
       newConv = (text2, model2, projectId = null) => {
-        const id = uid(), t9 = now();
-        return put("conversations", id, { id, projectId, title: title(text2.length > 60 ? text2.slice(0, 57) + "..." : text2, "New chat"), model: model2, created: t9, updated: t9 });
+        const id2 = uid(), t9 = now();
+        return put("conversations", id2, { id: id2, projectId, title: title(text2.length > 60 ? text2.slice(0, 57) + "..." : text2, "New chat"), model: model2, created: t9, updated: t9 });
       };
       steps = (m) => ({ role: "user", content: [{ type: "text", text: m }] });
       asker = (model2, s, signal, notes) => async (job4, sys, text2, max2 = 2e3, onText) => {
@@ -7178,16 +7182,16 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         return { ...p2, files: f.length, size: f.reduce((n, x2) => n + x2.size, 0), links: 0 };
       }));
       on("POST", "/projects", ({ b }) => {
-        const id = uid(), t9 = now(), tpl = b.template && TEMPLATES.find((x2) => x2.id === b.template);
-        put("projects", id, { id, name: title(b.name, tpl?.name || "My project"), created: t9, updated: t9 });
+        const id2 = uid(), t9 = now(), tpl = b.template && TEMPLATES.find((x2) => x2.id === b.template);
+        put("projects", id2, { id: id2, name: title(b.name, tpl?.name || "My project"), created: t9, updated: t9 });
         if (tpl) {
-          for (const [k2, v] of Object.entries(FILES[tpl.id])) write2(id, k2, B(v));
-          version(id, "Starting point");
+          for (const [k2, v] of Object.entries(FILES[tpl.id])) write2(id2, k2, B(v));
+          version(id2, "Starting point");
         } else if (b.html?.trim()) {
-          write2(id, "index.html", B(b.html));
-          version(id, "From chat");
+          write2(id2, "index.html", B(b.html));
+          version(id2, "From chat");
         }
-        return { ...T.projects.get(id) };
+        return { ...T.projects.get(id2) };
       });
       on("GET", "/projects/:id", ({ p: p2 }) => {
         const x2 = project(p2.id);
@@ -7206,10 +7210,10 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         return OK2;
       });
       on("POST", "/projects/:id/duplicate", ({ p: p2 }) => {
-        const x2 = project(p2.id), id = uid(), t9 = now();
-        put("projects", id, { id, name: title(x2.name + " (copy)"), created: t9, updated: t9 });
-        for (const f of filesOf(x2.id)) put("files", fkey(id, f.path), { ...f, pid: id });
-        return T.projects.get(id);
+        const x2 = project(p2.id), id2 = uid(), t9 = now();
+        put("projects", id2, { id: id2, name: title(x2.name + " (copy)"), created: t9, updated: t9 });
+        for (const f of filesOf(x2.id)) put("files", fkey(id2, f.path), { ...f, pid: id2 });
+        return T.projects.get(id2);
       });
       on("GET", "/projects/:id/file", ({ p: p2, q: q2 }) => {
         const f = cleanPath(q2.get("path")), d = read2(project(p2.id).id, f) || fail(404, "That file was not found.");
@@ -7236,12 +7240,12 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         touch(x2.id);
         return { path: z2 };
       });
-      on("GET", "/projects/:id/versions", ({ p: p2 }) => by("versions", "pid", p2.id).sort((a, b) => b.created - a.created).map(({ id, label, created, manifest }) => ({ id, label, created, files: manifest.length })));
+      on("GET", "/projects/:id/versions", ({ p: p2 }) => by("versions", "pid", p2.id).sort((a, b) => b.created - a.created).map(({ id: id2, label, created, manifest }) => ({ id: id2, label, created, files: manifest.length })));
       on("POST", "/projects/:id/versions", ({ p: p2, b }) => {
-        const x2 = project(p2.id), t9 = title(b.label, "Saved"), id = version(x2.id, t9) || fail(400, "There is nothing in this project to save yet.");
-        put("versions", id, { ...T.versions.get(id), label: t9 });
+        const x2 = project(p2.id), t9 = title(b.label, "Saved"), id2 = version(x2.id, t9) || fail(400, "There is nothing in this project to save yet.");
+        put("versions", id2, { ...T.versions.get(id2), label: t9 });
         touch(x2.id);
-        return { id };
+        return { id: id2 };
       });
       on("POST", "/projects/:id/versions/:vid/restore", ({ p: p2 }) => {
         const x2 = project(p2.id), v = own("versions", p2.vid, "version");
@@ -7281,8 +7285,8 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       on("GET", "/items", ({ q: q2 }) => newest(by("items", "kind", q2.get("kind"))).map((i2) => itemOut(i2, ["prompt", "agent", "tool"].includes(i2.kind))));
       on("POST", "/items", ({ b }) => {
         if (!KINDS.has(b.kind)) fail(400, "Unknown kind.");
-        const id = uid(), t9 = now();
-        return itemOut(put("items", id, { id, kind: b.kind, title: title(b.title, "Untitled"), data: b.data, created: t9, updated: t9 }), true);
+        const id2 = uid(), t9 = now();
+        return itemOut(put("items", id2, { id: id2, kind: b.kind, title: title(b.title, "Untitled"), data: b.data, created: t9, updated: t9 }), true);
       });
       on("GET", "/items/:id", ({ p: p2 }) => itemOut(own("items", p2.id, "item"), true));
       on("PUT", "/items/:id", ({ p: p2, b }) => {
@@ -7379,19 +7383,19 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   });
 
   // ../claddy-online/js/brain.js
-  async function getBrain(id) {
+  async function getBrain(id2) {
     if (job3) return job3.done;
-    job3 = { id, share: 0, text: "Starting" };
+    job3 = { id: id2, share: 0, text: "Starting" };
     const mine = job3;
     mine.done = (async () => {
       try {
-        await mustFit(SIZE2[id] || 1);
-        await start(id, (p2) => {
+        await mustFit(SIZE2[id2] || 1);
+        await start(id2, (p2) => {
           Object.assign(mine, p2);
           tick();
         });
         await saved();
-        setMe(await api("PATCH", "/me", { settings: { model: id } }));
+        setMe(await api("PATCH", "/me", { settings: { model: id2 } }));
       } finally {
         job3 = null;
         tell3();
@@ -8445,6 +8449,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
         ["music", "Music Creator", "music", "#ff7ad9", "Write lyrics and make songs that are really sung"],
         ["musicvideo", "Music Video", "video", "#ffb04a", "Make a character sing your song in a video"],
         ["designs", "Easy Designs", "star", "#ffd24d", "Thumbnails, posters, leaflets and posts, designed for you"],
+        ["storyboard", "Storyboard", "slides", "#ff8a5c", "Turn your film or story into painted scenes, in order"],
         ["analysis", "File Analysis", "filetext", "#a78bfa", "Get answers from PDFs, Word and Excel files"],
         ["documents", "Documents", "doc", "#4a86ff", "Write and export to Word"],
         ["spreadsheets", "Spreadsheets", "sheet", "#27d865", "Tables with formulas, export to Excel"],
@@ -8479,7 +8484,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
       return h("tr", {}, [c.n, c.full, c.uniq, ...c.nums ? [c.nums.reduce((a, b) => Math.min(a, b)), c.nums.reduce((a, b) => Math.max(a, b)), +(s / c.nums.length).toFixed(2), s].map(showValue) : ["", "", "", ""]].map((x2) => h("td", {}, String(x2))));
     })))));
   }
-  async function analysis_default({ id }) {
+  async function analysis_default({ id: id2 }) {
     let file = null, ctl = null;
     const list2 = h("div", { class: "list" }), main = h("section", { class: "panel stack" }), all = await api("GET", "/files");
     const up3 = busy2(async () => {
@@ -8536,8 +8541,8 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
       );
     }
     drawList();
-    const first = id && all.find((f) => f.id === id);
-    if (id && !first) toast("That file was not found.", "bad");
+    const first = id2 && all.find((f) => f.id === id2);
+    if (id2 && !first) toast("That file was not found.", "bad");
     if (first) await open3(first);
     else main.replaceChildren(empty("Choose a file to analyse. Claddy reads PDF, Word, Excel, PowerPoint, CSV and text files, and can look at pictures.", btn("Upload a file", "upload", up3, "go")));
     return { title: "File Analysis", el: h("div", { class: "wrap widew" }, h("div", { class: "sidebyside" }, h("div", { class: "stack" }, btn("Upload files", "upload", up3, "go"), list2), main)), destroy: () => ctl?.abort() };
@@ -8559,8 +8564,8 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   __export(chat_exports, {
     default: () => chat_default
   });
-  async function chat_default({ id }) {
-    let conv = id ? await api("GET", "/conversations/" + id) : null;
+  async function chat_default({ id: id2 }) {
+    let conv = id2 ? await api("GET", "/conversations/" + id2) : null;
     const pending = store.pending;
     store.pending = null;
     const title3 = h("h2", { class: "grow trunc" }, conv?.title || "New chat");
@@ -8870,43 +8875,43 @@ ${safe2}
     x2.drawImage(pic.img, bx + (bw - sw) / 2, by2 + (bh - sh) * 0.42, sw, sh, R3.x, R3.y, R3.w, R3.h);
   }
   function drawDesign(cv, kindId, lookId, words, pic, colourId = "own") {
-    const K = KINDS2[kindId], [W3, H2] = K.size, x2 = cv.getContext("2d"), c = (COLOURS2[colourId]?.[1] ? COLOURS2[colourId] : COLOURS2[LOOKS[lookId][1]]).slice(1), w = Object.fromEntries(Object.keys(ASK2).map((k2) => [k2, K.ask.includes(k2) ? (words[k2] || "").trim() : ""])), m = Math.min(W3, H2);
-    x2.setTransform(cv.width / W3, 0, 0, cv.height / H2, 0, 0);
+    const K = KINDS2[kindId], [W4, H3] = K.size, x2 = cv.getContext("2d"), c = (COLOURS2[colourId]?.[1] ? COLOURS2[colourId] : COLOURS2[LOOKS[lookId][1]]).slice(1), w = Object.fromEntries(Object.keys(ASK2).map((k2) => [k2, K.ask.includes(k2) ? (words[k2] || "").trim() : ""])), m = Math.min(W4, H3);
+    x2.setTransform(cv.width / W4, 0, 0, cv.height / H3, 0, 0);
     x2.globalAlpha = 1;
     x2.shadowColor = "transparent";
-    x2.clearRect(0, 0, W3, H2);
-    const pad = K.safe ? 0 : m * 0.055, S = K.safe ? { x: W3 * K.safe[0], y: H2 * K.safe[1], w: W3 * K.safe[2], h: H2 * K.safe[3] } : { x: pad, y: pad, w: W3 - pad * 2, h: H2 - pad * 2 }, wide = S.w / S.h > 1.15, full = lookId === "photo" && pic && !pic.cut;
+    x2.clearRect(0, 0, W4, H3);
+    const pad = K.safe ? 0 : m * 0.055, S = K.safe ? { x: W4 * K.safe[0], y: H3 * K.safe[1], w: W4 * K.safe[2], h: H3 * K.safe[3] } : { x: pad, y: pad, w: W4 - pad * 2, h: H3 - pad * 2 }, wide = S.w / S.h > 1.15, full = lookId === "photo" && pic && !pic.cut;
     const footH = w.foot ? S.h * (wide ? 0.11 : 0.062) : 0;
     let Tx, Fx;
     const inner = { x: S.x, y: S.y, w: S.w, h: S.h - footH * 1.15 };
     if (full) {
       Tx = wide ? { x: inner.x, y: inner.y + inner.h * (w.info ? 0.4 : 0.55), w: inner.w * 0.94, h: inner.h * (w.info ? 0.6 : 0.45) } : { x: inner.x, y: inner.y + inner.h * 0.54, w: inner.w, h: inner.h * 0.46 };
-      Fx = { x: 0, y: 0, w: W3, h: H2 };
+      Fx = { x: 0, y: 0, w: W4, h: H3 };
     } else if (!pic) {
       Tx = { ...inner, w: lookId === "clean" && wide ? inner.w * 0.5 : inner.w };
-      Fx = lookId === "clean" ? { x: 0, y: H2 * 0.76, w: W3, h: H2 * 0.24 } : { x: W3 * 0.12, y: H2 * 0.1, w: W3 * 0.76, h: H2 * 0.8 };
+      Fx = lookId === "clean" ? { x: 0, y: H3 * 0.76, w: W4, h: H3 * 0.24 } : { x: W4 * 0.12, y: H3 * 0.1, w: W4 * 0.76, h: H3 * 0.8 };
     } else if (wide) {
       const p2 = Math.min(0.5, 0.36 + 0.1 * (S.h / S.w));
       Tx = { x: inner.x, y: inner.y, w: inner.w * (1 - p2) - S.w * 0.01, h: inner.h };
-      Fx = { x: inner.x + inner.w * (1 - p2), y: S.y - (K.safe ? S.h * 0.12 : 0), w: inner.w * p2 + (K.safe ? 0 : pad * 0.4), h: K.safe ? S.h * 1.2 : H2 - S.y - (w.foot ? footH * 1.4 : 0) };
+      Fx = { x: inner.x + inner.w * (1 - p2), y: S.y - (K.safe ? S.h * 0.12 : 0), w: inner.w * p2 + (K.safe ? 0 : pad * 0.4), h: K.safe ? S.h * 1.2 : H3 - S.y - (w.foot ? footH * 1.4 : 0) };
     } else {
       const top = w.info ? 0.27 : 0.33, mid2 = w.info ? 0.43 : 0.66;
       Tx = { x: inner.x, y: inner.y, w: inner.w, h: inner.h * top };
       Fx = { x: inner.x, y: inner.y + inner.h * (top + 0.015), w: inner.w, h: inner.h * (mid2 - 0.015) };
     }
-    if (pic?.cut && wide && !K.safe && W3 / H2 > 1.6) Fx = { x: W3 * 0.4, y: H2 * 0.05, w: W3 * 0.61, h: H2 * 0.95 - (w.foot ? footH * 1.4 : 0) };
+    if (pic?.cut && wide && !K.safe && W4 / H3 > 1.6) Fx = { x: W4 * 0.4, y: H3 * 0.05, w: W4 * 0.61, h: H3 * 0.95 - (w.foot ? footH * 1.4 : 0) };
     if (full) {
       cover(x2, pic, Fx);
-      const g = x2.createLinearGradient(0, H2 * (wide ? 0.38 : 0.4), 0, H2);
+      const g = x2.createLinearGradient(0, H3 * (wide ? 0.38 : 0.4), 0, H3);
       g.addColorStop(0, c[1] + "00");
       g.addColorStop(0.55, c[1] + "b8");
       g.addColorStop(1, c[1] + "f5");
       x2.fillStyle = g;
-      x2.fillRect(0, 0, W3, H2);
-    } else (BACK[lookId] || BACK.stage)(x2, W3, H2, c, Fx, wide);
+      x2.fillRect(0, 0, W4, H3);
+    } else (BACK[lookId] || BACK.stage)(x2, W4, H3, c, Fx, wide);
     if (pic && !full) picture(x2, pic, lookId === "comic" && pic.cut ? { x: Fx.x + Fx.w * 0.04, y: Fx.y + Fx.h * 0.04, w: Fx.w * 0.92, h: Fx.h * 0.94 } : Fx, { tilt: lookId === "comic" ? 0.05 : lookId === "sunny" ? -0.035 : 0, foot: wide && !K.safe, glow: lookId === "stage" ? c[2] : void 0, frame: lookId === "stage" ? c[2] : "#fff" });
     const shout = lookId === "burst" || lookId === "comic" || lookId === "photo", big = shout ? w.big.toUpperCase() : w.big, align = wide || full ? pic || lookId === "clean" && wide ? "left" : "center" : "center", X3 = align === "left" ? Tx.x : Tx.x + Tx.w / 2, infoInside = w.info && (wide || full || !pic);
-    const parts = [], share2 = infoInside ? w.small ? [0.46, 0.15, 0.31] : [0.56, 0, 0.36] : w.small ? K.safe && wide ? [0.62, 0.32, 0] : [0.72, 0.22, 0] : [0.95, 0, 0], gap = Tx.h * 0.03, tw = Tx.w * (lookId === "comic" ? 0.93 : lookId === "clean" && wide && pic?.cut ? 0.84 : 0.97), most = Math.min(Tx.h * 0.42, W3 * (wide ? full ? 0.115 : 0.13 : 0.17));
+    const parts = [], share2 = infoInside ? w.small ? [0.46, 0.15, 0.31] : [0.56, 0, 0.36] : w.small ? K.safe && wide ? [0.62, 0.32, 0] : [0.72, 0.22, 0] : [0.95, 0, 0], gap = Tx.h * 0.03, tw = Tx.w * (lookId === "comic" ? 0.93 : lookId === "clean" && wide && pic?.cut ? 0.84 : 0.97), most = Math.min(Tx.h * 0.42, W4 * (wide ? full ? 0.115 : 0.13 : 0.17));
     if (big) parts.push(["big", fit2(x2, big, tw, Tx.h * share2[0], most, 700, 1.02)]);
     if (w.small) parts.push(["small", fit2(x2, w.small, tw, Tx.h * share2[1], Math.min(m * 0.075, most * 0.5), 600)]);
     if (infoInside) parts.push(["info", fit2(x2, w.info, tw, Tx.h * share2[2], Math.min(m * 0.06, most * 0.42), 500, 1.22)]);
@@ -9028,12 +9033,12 @@ ${start3}
         p2.forEach(([a, b], i2) => i2 ? x2.lineTo(a, b) : x2.moveTo(a, b));
         x2.closePath();
       };
-      wash = (x2, W3, H2, a, b, ang = 1) => {
-        const g = x2.createLinearGradient(0, 0, ang ? W3 * 0.6 : 0, H2);
+      wash = (x2, W4, H3, a, b, ang = 1) => {
+        const g = x2.createLinearGradient(0, 0, ang ? W4 * 0.6 : 0, H3);
         g.addColorStop(0, a);
         g.addColorStop(1, b);
         x2.fillStyle = g;
-        x2.fillRect(0, 0, W3, H2);
+        x2.fillRect(0, 0, W4, H3);
       };
       outlined = (x2, fill2, edge, k2 = 0.16) => (r, X3, Y, s) => {
         x2.lineJoin = "round";
@@ -9049,13 +9054,13 @@ ${start3}
         x2.fillText(r, X3, Y);
       };
       BACK = {
-        burst(x2, W3, H2, c, F2) {
-          wash(x2, W3, H2, c[0], c[1]);
+        burst(x2, W4, H3, c, F2) {
+          wash(x2, W4, H3, c[0], c[1]);
           x2.save();
           x2.translate(F2.x + F2.w / 2, F2.y + F2.h * 0.55);
           x2.globalAlpha = 0.16;
           x2.fillStyle = c[2];
-          const R3 = Math.hypot(W3, H2);
+          const R3 = Math.hypot(W4, H3);
           for (let i2 = 0; i2 < 18; i2++) {
             x2.rotate(TAU / 18);
             poly(x2, [[0, 0], [R3, -R3 * 0.085], [R3, R3 * 0.085]]);
@@ -9066,86 +9071,86 @@ ${start3}
           g.addColorStop(0, c[2] + "cc");
           g.addColorStop(1, c[2] + "00");
           x2.fillStyle = g;
-          x2.fillRect(0, 0, W3, H2);
+          x2.fillRect(0, 0, W4, H3);
         },
-        stage(x2, W3, H2, c) {
-          wash(x2, W3, H2, c[0], c[1], 0);
+        stage(x2, W4, H3, c) {
+          wash(x2, W4, H3, c[0], c[1], 0);
           x2.save();
           x2.globalCompositeOperation = "lighter";
           for (let i2 = 0; i2 < 6; i2++) {
-            const X3 = W3 * (0.05 + i2 * 0.18), e = X3 + (hash(i2) - 0.5) * W3 * 0.7, g = x2.createLinearGradient(X3, 0, e, H2);
+            const X3 = W4 * (0.05 + i2 * 0.18), e = X3 + (hash(i2) - 0.5) * W4 * 0.7, g = x2.createLinearGradient(X3, 0, e, H3);
             g.addColorStop(0, i2 % 2 ? c[2] : "#a86bff");
             g.addColorStop(1, "rgba(0,0,0,0)");
             x2.globalAlpha = 0.28;
             x2.fillStyle = g;
-            poly(x2, [[X3 - W3 * 6e-3, 0], [X3 + W3 * 6e-3, 0], [e + W3 * 0.09, H2], [e - W3 * 0.09, H2]]);
+            poly(x2, [[X3 - W4 * 6e-3, 0], [X3 + W4 * 6e-3, 0], [e + W4 * 0.09, H3], [e - W4 * 0.09, H3]]);
             x2.fill();
           }
           for (let i2 = 0; i2 < 46; i2++) {
             x2.globalAlpha = 0.15 + hash(i2 + 7) * 0.5;
             x2.fillStyle = i2 % 3 ? c[2] : "#fff";
             x2.beginPath();
-            x2.arc(hash(i2) * W3, hash(i2 + 50) * H2, Math.min(W3, H2) * (2e-3 + hash(i2 + 90) * 7e-3), 0, TAU);
+            x2.arc(hash(i2) * W4, hash(i2 + 50) * H3, Math.min(W4, H3) * (2e-3 + hash(i2 + 90) * 7e-3), 0, TAU);
             x2.fill();
           }
           x2.restore();
         },
-        sunny(x2, W3, H2, c) {
-          const g = x2.createLinearGradient(0, 0, 0, H2);
+        sunny(x2, W4, H3, c) {
+          const g = x2.createLinearGradient(0, 0, 0, H3);
           g.addColorStop(0, c[0]);
           g.addColorStop(1, "#c9efff");
           x2.fillStyle = g;
-          x2.fillRect(0, 0, W3, H2);
-          const m = Math.min(W3, H2), sx = W3 * 0.9, sy = H2 * 0.08;
+          x2.fillRect(0, 0, W4, H3);
+          const m = Math.min(W4, H3), sx = W4 * 0.9, sy = H3 * 0.08;
           x2.save();
           x2.translate(sx, sy);
           x2.fillStyle = "rgba(255,240,150,.5)";
           for (let i2 = 0; i2 < 20; i2++) {
             x2.rotate(TAU / 20);
-            poly(x2, [[m * 0.17, -m * 0.018], [Math.hypot(W3, H2) * 0.95, -m * 0.09], [Math.hypot(W3, H2) * 0.95, m * 0.09], [m * 0.17, m * 0.018]]);
+            poly(x2, [[m * 0.17, -m * 0.018], [Math.hypot(W4, H3) * 0.95, -m * 0.09], [Math.hypot(W4, H3) * 0.95, m * 0.09], [m * 0.17, m * 0.018]]);
             x2.globalAlpha = 0.45;
             x2.fill();
           }
           x2.globalAlpha = 1;
           x2.fillStyle = "#ffe14d";
           x2.beginPath();
-          x2.arc(0, 0, m * (H2 > W3 ? 0.115 : 0.16), 0, TAU);
+          x2.arc(0, 0, m * (H3 > W4 ? 0.115 : 0.16), 0, TAU);
           x2.fill();
           x2.restore();
           x2.fillStyle = "rgba(255,255,255,.9)";
           for (const [a, b, s] of [[0.13, 0.12, 0.09], [0.62, 0.06, 0.06], [0.04, 0.5, 0.06]]) {
             x2.beginPath();
             for (const [p2, q2, r] of [[-0.9, 0, 0.5], [-0.2, -0.35, 0.7], [0.6, -0.1, 0.55]]) {
-              x2.moveTo(W3 * a + (p2 + r) * m * s, H2 * b + q2 * m * s);
-              x2.arc(W3 * a + p2 * m * s, H2 * b + q2 * m * s, r * m * s, 0, TAU);
+              x2.moveTo(W4 * a + (p2 + r) * m * s, H3 * b + q2 * m * s);
+              x2.arc(W4 * a + p2 * m * s, H3 * b + q2 * m * s, r * m * s, 0, TAU);
             }
             x2.fill();
           }
           x2.fillStyle = "#7ed06f";
           x2.beginPath();
-          x2.moveTo(0, H2);
-          x2.lineTo(0, H2 * 0.93);
-          x2.quadraticCurveTo(W3 * 0.3, H2 * 0.86, W3 * 0.6, H2 * 0.93);
-          x2.quadraticCurveTo(W3 * 0.85, H2 * 0.97, W3, H2 * 0.9);
-          x2.lineTo(W3, H2);
+          x2.moveTo(0, H3);
+          x2.lineTo(0, H3 * 0.93);
+          x2.quadraticCurveTo(W4 * 0.3, H3 * 0.86, W4 * 0.6, H3 * 0.93);
+          x2.quadraticCurveTo(W4 * 0.85, H3 * 0.97, W4, H3 * 0.9);
+          x2.lineTo(W4, H3);
           x2.fill();
           for (let i2 = 0; i2 < 34; i2++) {
             x2.save();
-            x2.translate(hash(i2 + 3) * W3, hash(i2 + 33) * H2 * 0.85);
+            x2.translate(hash(i2 + 3) * W4, hash(i2 + 33) * H3 * 0.85);
             x2.rotate(hash(i2) * 6);
             x2.fillStyle = ["#ff5d8f", "#ffd23f", "#43b96b", "#ff8a3d", "#fff"][i2 % 5];
             x2.fillRect(0, 0, m * 0.018, m * 9e-3);
             x2.restore();
           }
         },
-        comic(x2, W3, H2, c, F2) {
+        comic(x2, W4, H3, c, F2) {
           x2.fillStyle = c[2];
-          x2.fillRect(0, 0, W3, H2);
-          const m = Math.min(W3, H2), st2 = m * 0.034;
+          x2.fillRect(0, 0, W4, H3);
+          const m = Math.min(W4, H3), st2 = m * 0.034;
           x2.fillStyle = c[0];
-          for (let i2 = 0; i2 * st2 < W3 + H2; i2++) for (let j = 0; j * st2 < H2 + st2; j++) {
-            const X3 = i2 * st2 + j % 2 * st2 * 0.5, Y = j * st2, q2 = 1 - Math.min(1, Math.hypot(X3 - W3, Y - H2) / (Math.hypot(W3, H2) * 0.95));
-            if (X3 < W3 + st2 && q2 > 0.02) {
+          for (let i2 = 0; i2 * st2 < W4 + H3; i2++) for (let j = 0; j * st2 < H3 + st2; j++) {
+            const X3 = i2 * st2 + j % 2 * st2 * 0.5, Y = j * st2, q2 = 1 - Math.min(1, Math.hypot(X3 - W4, Y - H3) / (Math.hypot(W4, H3) * 0.95));
+            if (X3 < W4 + st2 && q2 > 0.02) {
               x2.beginPath();
               x2.arc(X3, Y, st2 * 0.62 * q2, 0, TAU);
               x2.fill();
@@ -9163,22 +9168,22 @@ ${start3}
           }
           x2.restore();
         },
-        clean(x2, W3, H2, c, F2, wide) {
+        clean(x2, W4, H3, c, F2, wide) {
           x2.fillStyle = "#fbf8f1";
-          x2.fillRect(0, 0, W3, H2);
+          x2.fillRect(0, 0, W4, H3);
           x2.fillStyle = c[0];
           if (wide) {
-            poly(x2, [[W3 * 0.64, 0], [W3, 0], [W3, H2], [W3 * 0.54, H2]]);
+            poly(x2, [[W4 * 0.64, 0], [W4, 0], [W4, H3], [W4 * 0.54, H3]]);
             x2.fill();
             x2.fillStyle = c[2];
-            poly(x2, [[W3 * 0.625, 0], [W3 * 0.64, 0], [W3 * 0.54, H2], [W3 * 0.525, H2]]);
+            poly(x2, [[W4 * 0.625, 0], [W4 * 0.64, 0], [W4 * 0.54, H3], [W4 * 0.525, H3]]);
             x2.fill();
           } else {
             const y2 = F2.y + F2.h * 0.5;
-            poly(x2, [[0, y2], [W3, y2 - H2 * 0.07], [W3, H2], [0, H2]]);
+            poly(x2, [[0, y2], [W4, y2 - H3 * 0.07], [W4, H3], [0, H3]]);
             x2.fill();
             x2.fillStyle = c[2];
-            poly(x2, [[0, y2 - H2 * 0.012], [W3, y2 - H2 * 0.082], [W3, y2 - H2 * 0.07], [0, y2]]);
+            poly(x2, [[0, y2 - H3 * 0.012], [W4, y2 - H3 * 0.082], [W4, y2 - H3 * 0.07], [0, y2]]);
             x2.fill();
           }
         }
@@ -9302,25 +9307,25 @@ ${start3}
       x2.restore();
     }
   }
-  function still(W3, H2, U, floor, kind) {
-    const key = [W3, H2, kind].join();
+  function still(W4, H3, U, floor, kind) {
+    const key = [W4, H3, kind].join();
     if (kept?.key === key) return kept;
     const c = document.createElement("canvas");
-    c.width = W3 * 2;
-    c.height = H2 * 2;
+    c.width = W4 * 2;
+    c.height = H3 * 2;
     const x2 = c.getContext("2d"), panes = [];
     x2.scale(2, 2);
     x2.fillStyle = down(x2, 0, floor * 1.05, "#070d33", "#1c2768", "#5b4a9a", "#c07a9a");
-    x2.fillRect(0, 0, W3, floor * 1.1);
+    x2.fillRect(0, 0, W4, floor * 1.1);
     for (let i2 = 0; i2 < 130; i2++) {
       x2.globalAlpha = 0.3 + hash2(i2) * 0.7;
       x2.fillStyle = "#fff";
       x2.beginPath();
-      x2.arc(hash2(i2 + 300) * W3, hash2(i2 + 600) * floor * 0.7, U * (8e-3 + hash2(i2 + 900) * 0.014), 0, TAU2);
+      x2.arc(hash2(i2 + 300) * W4, hash2(i2 + 600) * floor * 0.7, U * (8e-3 + hash2(i2 + 900) * 0.014), 0, TAU2);
       x2.fill();
     }
     x2.globalAlpha = 1;
-    const mx = W3 * (kind === "wide" ? 0.62 : 0.85), my = H2 * (kind === "wide" ? 0.13 : 0.075), mr2 = U * 0.42;
+    const mx = W4 * (kind === "wide" ? 0.62 : 0.85), my = H3 * (kind === "wide" ? 0.13 : 0.075), mr2 = U * 0.42;
     glow(x2, mx, my, mr2 * 4.5, "#cfe0ff", 0.45);
     x2.fillStyle = "#f6f3e2";
     x2.beginPath();
@@ -9336,34 +9341,34 @@ ${start3}
       x2.fillStyle = col;
       x2.beginPath();
       x2.moveTo(0, floor + 4);
-      for (let i2 = 0; i2 <= 24; i2++) x2.lineTo(W3 * i2 / 24, floor - U * d * (0.62 + 0.38 * Math.sin(i2 * 0.62 + d * 3)));
-      x2.lineTo(W3, floor + 4);
+      for (let i2 = 0; i2 <= 24; i2++) x2.lineTo(W4 * i2 / 24, floor - U * d * (0.62 + 0.38 * Math.sin(i2 * 0.62 + d * 3)));
+      x2.lineTo(W4, floor + 4);
       x2.fill();
     }
     for (let i2 = 0; i2 < 26; i2++) {
-      const X3 = W3 * hash2(i2 + 40), Y = floor - U * (0.5 + hash2(i2 + 70) * 0.5), h2 = U * (0.5 + hash2(i2 + 90) * 0.4);
+      const X3 = W4 * hash2(i2 + 40), Y = floor - U * (0.5 + hash2(i2 + 70) * 0.5), h2 = U * (0.5 + hash2(i2 + 90) * 0.4);
       x2.fillStyle = "#2c4a78";
       poly2(x2, [[X3, Y - h2], [X3 + h2 * 0.28, Y], [X3 - h2 * 0.28, Y]]);
       x2.fill();
     }
-    church(x2, W3 * (kind === "wide" ? 0.735 : 0.24), floor + U * 0.05, Math.min(U * (kind === "wide" ? 3.9 : 4.4), floor * 0.88), panes);
-    const w = U * 1.95, n = Math.ceil(W3 / (w * 0.98)) + 1;
+    church(x2, W4 * (kind === "wide" ? 0.735 : 0.24), floor + U * 0.05, Math.min(U * (kind === "wide" ? 3.9 : 4.4), floor * 0.88), panes);
+    const w = U * 1.95, n = Math.ceil(W4 / (w * 0.98)) + 1;
     for (let i2 = 0; i2 < n; i2++) cottage(x2, (i2 + 0.35) * w * 0.98, floor + U * 0.08, w * (0.9 + hash2(i2 + 5) * 0.12), U * (2.5 + hash2(i2 + 11) * 0.75), i2, panes);
-    x2.fillStyle = down(x2, floor, H2, "#c9d4ff", "#8c97dc", "#474c96");
-    x2.fillRect(0, floor, W3, H2 - floor);
+    x2.fillStyle = down(x2, floor, H3, "#c9d4ff", "#8c97dc", "#474c96");
+    x2.fillRect(0, floor, W4, H3 - floor);
     x2.save();
     x2.strokeStyle = "rgba(70,80,160,.28)";
     x2.lineWidth = 1.2;
     for (let r = 0; r < 14; r++) {
-      const y2 = floor + (H2 - floor) * ((r + 0.5) / 14) ** 1.5, s = U * (0.16 + r * 0.045);
-      for (let i2 = -1; i2 < W3 / s; i2++) {
+      const y2 = floor + (H3 - floor) * ((r + 0.5) / 14) ** 1.5, s = U * (0.16 + r * 0.045);
+      for (let i2 = -1; i2 < W4 / s; i2++) {
         x2.beginPath();
         x2.ellipse((i2 + r % 2 * 0.5) * s, y2, s * 0.44, s * 0.15, 0, 0, TAU2);
         x2.stroke();
       }
     }
     x2.restore();
-    const T3 = kind === "wide" ? { X: W3 / 2 - U * 2.15, Y: floor + U * 0.55, h: U * 4.35 } : { X: W3 / 2, Y: floor - U * 0.3, h: (floor - U * 0.3) * 0.86 };
+    const T3 = kind === "wide" ? { X: W4 / 2 - U * 2.15, Y: floor + U * 0.55, h: U * 4.35 } : { X: W4 / 2, Y: floor - U * 0.3, h: (floor - U * 0.3) * 0.86 };
     if (kind === "wide") {
       x2.fillStyle = "rgba(40,46,110,.35)";
       x2.beginPath();
@@ -9373,12 +9378,12 @@ ${start3}
     tree(x2, T3.X, T3.Y, T3.h);
     return kept = { key, c, panes, T: T3 };
   }
-  function backdrop(x2, W3, H2, t9, { U, floor, beat, kind }) {
-    const s = still(W3, H2, U, floor, kind);
-    x2.drawImage(s.c, 0, 0, W3, H2);
+  function backdrop(x2, W4, H3, t9, { U, floor, beat, kind }) {
+    const s = still(W4, H3, U, floor, kind);
+    x2.drawImage(s.c, 0, 0, W4, H3);
     s.panes.forEach(([a, b, c], i2) => glow(x2, a, b, c * 1.9, "#ffb84d", 0.32 + 0.1 * Math.sin(t9 * 1.7 + i2 * 2.1)));
     for (let i2 = 0; i2 < 4; i2++) {
-      const X4 = W3 * (0.13 + i2 * 0.26);
+      const X4 = W4 * (0.13 + i2 * 0.26);
       for (let k2 = 0; k2 < 5; k2++) {
         const a = (t9 * 0.16 + k2 / 5 + i2 * 0.13) % 1;
         x2.globalAlpha = 0.2 * (1 - a);
@@ -9410,8 +9415,8 @@ ${start3}
     }
     x2.closePath();
     x2.fill();
-    for (const q2 of [0.05, 0.95]) lamp(x2, W3 * q2, floor + U * 0.75, U * 2.7, t9);
-    lines2(x2, W3, H2, U, t9, beat, [[0, 0.035, 0.52, 0.02, 0.1], [0.48, 0.02, 1, 0.035, 0.1], [0, 0.17, 0.36, 0.03, 0.07], [0.64, 0.03, 1, 0.17, 0.07]]);
+    for (const q2 of [0.05, 0.95]) lamp(x2, W4 * q2, floor + U * 0.75, U * 2.7, t9);
+    lines2(x2, W4, H3, U, t9, beat, [[0, 0.035, 0.52, 0.02, 0.1], [0.48, 0.02, 1, 0.035, 0.1], [0, 0.17, 0.36, 0.03, 0.07], [0.64, 0.03, 1, 0.17, 0.07]]);
   }
   function lamp(x2, X3, Y, h2, t9) {
     x2.strokeStyle = "#1d1c3a";
@@ -9430,15 +9435,15 @@ ${start3}
     poly2(x2, [[X3 - h2 * 0.08, Y - h2 * 0.935], [X3, Y - h2 * 1.01], [X3 + h2 * 0.08, Y - h2 * 0.935]]);
     x2.fill();
   }
-  function lines2(x2, W3, H2, U, t9, beat, list2) {
+  function lines2(x2, W4, H3, U, t9, beat, list2) {
     list2.forEach(([a, b, c, d, sag], k2) => {
-      const at2 = (q2) => [W3 * (a + (c - a) * q2), H2 * (b + (d - b) * q2 + sag * 4 * q2 * (1 - q2)) + Math.sin(t9 * 0.9 + k2) * U * 0.03 * Math.sin(q2 * Math.PI)];
+      const at2 = (q2) => [W4 * (a + (c - a) * q2), H3 * (b + (d - b) * q2 + sag * 4 * q2 * (1 - q2)) + Math.sin(t9 * 0.9 + k2) * U * 0.03 * Math.sin(q2 * Math.PI)];
       x2.strokeStyle = "#1a2a3a";
       x2.lineWidth = 1.6;
       x2.beginPath();
       for (let i2 = 0; i2 <= 24; i2++) x2.lineTo(...at2(i2 / 24));
       x2.stroke();
-      const n = Math.round(W3 * (c - a) / (U * 0.42));
+      const n = Math.round(W4 * (c - a) / (U * 0.42));
       for (let i2 = 0; i2 <= n; i2++) {
         const [X3, Y] = at2(i2 / n), on3 = 0.55 + 0.45 * Math.sin(t9 * 3.2 + i2 * 1.6 + k2), col = BULBS[(i2 + k2) % 6];
         glow(x2, X3, Y + U * 0.05, U * (0.26 + beat * 0.08), col, on3 * 0.75);
@@ -9488,11 +9493,11 @@ ${start3}
     }
     snowCap(x2, X3 - w / 2 - d * 0.3, X3 + w / 2 + d * 0.3, Y, d * 0.6, seed);
   }
-  function snow(x2, W3, H2, U, t9) {
+  function snow(x2, W4, H3, U, t9) {
     x2.save();
     x2.fillStyle = "#fff";
     for (let i2 = 0; i2 < 150; i2++) {
-      const z2 = hash2(i2 + 20), y2 = (hash2(i2) + t9 * (0.035 + z2 * 0.07)) % 1.05 * H2, X3 = ((hash2(i2 + 500) + Math.sin(t9 * 0.5 + i2) * 0.012 + t9 * 6e-3 * z2) % 1 + 1) % 1 * W3;
+      const z2 = hash2(i2 + 20), y2 = (hash2(i2) + t9 * (0.035 + z2 * 0.07)) % 1.05 * H3, X3 = ((hash2(i2 + 500) + Math.sin(t9 * 0.5 + i2) * 0.012 + t9 * 6e-3 * z2) % 1 + 1) % 1 * W4;
       x2.globalAlpha = 0.45 + z2 * 0.5;
       x2.beginPath();
       x2.arc(X3, y2, U * (0.012 + z2 * z2 * 0.042), 0, TAU2);
@@ -9740,13 +9745,13 @@ ${start3}
       x2.fill();
     }
   }
-  function skyline(x2, W3, H2, U, floor, kind) {
-    const w = U * 1.12, n = Math.ceil(W3 / w) + 1;
+  function skyline(x2, W4, H3, U, floor, kind) {
+    const w = U * 1.12, n = Math.ceil(W4 / w) + 1;
     for (let i2 = 0; i2 < n; i2++) {
-      const dip = kind === "wide" ? Math.abs(i2 * w - W3 * 0.34) < U * 1.5 ? 0.72 : 1 : i2 * w < W3 * 0.42 ? 0.72 : 1;
+      const dip = kind === "wide" ? Math.abs(i2 * w - W4 * 0.34) < U * 1.5 ? 0.72 : 1 : i2 * w < W4 * 0.42 ? 0.72 : 1;
       if (hash3(i2 + 77) > 0.2) tower(x2, i2 * w + w * 0.4, floor, w * (0.82 + hash3(i2 + 21) * 0.14), U * (2.75 + hash3(i2 + 31) * 1.05) * dip, i2);
     }
-    const s = U * 2.75, m = Math.ceil(W3 / s) + 1;
+    const s = U * 2.75, m = Math.ceil(W4 / s) + 1;
     for (let i2 = 0; i2 < m; i2++) store2(x2, (i2 + 0.36) * s, floor + U * 0.06, s * 0.985, U * (2.18 + hash3(i2 + 41) * 0.2), i2);
   }
   function screen(x2, X3, Y, w, h2, t9, beat) {
@@ -9801,55 +9806,55 @@ ${start3}
     }
     x2.restore();
   }
-  function still2(W3, H2, U, floor, kind) {
-    const key = [W3, H2, kind].join();
+  function still2(W4, H3, U, floor, kind) {
+    const key = [W4, H3, kind].join();
     if (kept2?.key === key) return kept2.c;
     const c = document.createElement("canvas");
-    c.width = W3 * 2;
-    c.height = H2 * 2;
+    c.width = W4 * 2;
+    c.height = H3 * 2;
     const x2 = c.getContext("2d");
     x2.scale(2, 2);
     x2.fillStyle = down(x2, 0, floor, "#1f8fe8", "#5dbcf7", "#bfe8ff");
-    x2.fillRect(0, 0, W3, floor + 2);
+    x2.fillRect(0, 0, W4, floor + 2);
     return kept2 = { key, c }, c;
   }
-  function street(W3, H2, U, floor, kind, city) {
-    const key = [W3, H2, kind, city].join();
+  function street(W4, H3, U, floor, kind, city) {
+    const key = [W4, H3, kind, city].join();
     if (near2?.key === key) return near2.c;
     const c = document.createElement("canvas");
-    c.width = W3 * 2;
-    c.height = H2 * 2;
+    c.width = W4 * 2;
+    c.height = H3 * 2;
     const x2 = c.getContext("2d");
     x2.scale(2, 2);
-    if (city) skyline(x2, W3, H2, U, floor, kind);
+    if (city) skyline(x2, W4, H3, U, floor, kind);
     else {
       for (const [d, a, b] of [[2.1, "#8fcf8a", "#6fb56e"], [1.5, "#6dbb63", "#4e9a4c"]]) {
         x2.fillStyle = down(x2, floor - U * d, floor, a, b);
         x2.beginPath();
         x2.moveTo(0, floor + 4);
-        for (let i2 = 0; i2 <= 30; i2++) x2.lineTo(W3 * i2 / 30, floor - U * d * (0.72 + 0.28 * Math.sin(i2 * 0.45 + d * 4)));
-        x2.lineTo(W3, floor + 4);
+        for (let i2 = 0; i2 <= 30; i2++) x2.lineTo(W4 * i2 / 30, floor - U * d * (0.72 + 0.28 * Math.sin(i2 * 0.45 + d * 4)));
+        x2.lineTo(W4, floor + 4);
         x2.fill();
       }
-      hall(x2, W3 * (kind === "wide" ? 0.6 : 0.79), floor, U * (kind === "wide" ? 4.05 : 4.3));
-      const w = U * 1.85, n = Math.ceil(W3 / w) + 1;
+      hall(x2, W4 * (kind === "wide" ? 0.6 : 0.79), floor, U * (kind === "wide" ? 4.05 : 4.3));
+      const w = U * 1.85, n = Math.ceil(W4 / w) + 1;
       for (let i2 = 0; i2 < n; i2++) leafy(x2, i2 * w + w * 0.98, floor - U * 0.9, U * 0.62, i2);
       for (let i2 = 0; i2 < n; i2++) shop(x2, (i2 + 0.42) * w, floor + U * 0.06, w * 0.94, U * (1.85 + hash3(i2 + 3) * 0.42), i2);
     }
-    x2.fillStyle = down(x2, floor, H2, "#efe4cd", "#d8c7a4", "#b59f78");
-    x2.fillRect(0, floor + U * 0.05, W3, H2 - floor);
+    x2.fillStyle = down(x2, floor, H3, "#efe4cd", "#d8c7a4", "#b59f78");
+    x2.fillRect(0, floor + U * 0.05, W4, H3 - floor);
     x2.fillStyle = "#c9bda6";
-    x2.fillRect(0, floor + U * 0.05, W3, U * 0.07);
+    x2.fillRect(0, floor + U * 0.05, W4, U * 0.07);
     x2.strokeStyle = "rgba(130,105,70,.28)";
     x2.lineWidth = 1.4;
     for (let r = 0; r < 12; r++) {
-      const y0 = floor + U * 0.12 + (H2 - floor) * (r / 12) ** 1.4, y1 = floor + U * 0.12 + (H2 - floor) * ((r + 1) / 12) ** 1.4;
+      const y0 = floor + U * 0.12 + (H3 - floor) * (r / 12) ** 1.4, y1 = floor + U * 0.12 + (H3 - floor) * ((r + 1) / 12) ** 1.4;
       x2.beginPath();
       x2.moveTo(0, y0);
-      x2.lineTo(W3, y0);
+      x2.lineTo(W4, y0);
       x2.stroke();
       for (let k2 = -14; k2 <= 14; k2++) {
-        const q2 = k2 + r % 2 * 0.5, f = (y2) => W3 / 2 + q2 * U * (0.6 + 1.5 * (y2 - floor) / (H2 - floor));
+        const q2 = k2 + r % 2 * 0.5, f = (y2) => W4 / 2 + q2 * U * (0.6 + 1.5 * (y2 - floor) / (H3 - floor));
         x2.beginPath();
         x2.moveTo(f(y0), y0);
         x2.lineTo(f(y1), y1);
@@ -9871,8 +9876,8 @@ ${start3}
     x2.roundRect(X3 - s * 1.3, Y - s * 0.02, s * 2.55, s * 0.42, s * 0.21);
     x2.fill();
   }
-  function friend(x2, X3, Y, s, id, t9, joy) {
-    const skin = pick2(SKIN, id), hair = pick2(HAIR, id + 31), top = pick2(TOPS, id + 62), bob = Math.abs(Math.sin(t9 * (3.4 + hash3(id) * 1.2) + id)) * s * (0.05 + joy * 0.09), r = s * 0.24, style2 = Math.floor(hash3(id + 93) * 5), up3 = hash3(id + 7), wave = Math.sin(t9 * 5 + id * 2) * 0.25;
+  function friend(x2, X3, Y, s, id2, t9, joy) {
+    const skin = pick2(SKIN, id2), hair = pick2(HAIR, id2 + 31), top = pick2(TOPS, id2 + 62), bob = Math.abs(Math.sin(t9 * (3.4 + hash3(id2) * 1.2) + id2)) * s * (0.05 + joy * 0.09), r = s * 0.24, style2 = Math.floor(hash3(id2 + 93) * 5), up3 = hash3(id2 + 7), wave = Math.sin(t9 * 5 + id2 * 2) * 0.25;
     x2.save();
     x2.fillStyle = "rgba(90,65,35,.25)";
     x2.beginPath();
@@ -9880,7 +9885,7 @@ ${start3}
     x2.fill();
     x2.translate(X3, Y - bob);
     x2.lineCap = "round";
-    x2.strokeStyle = pick2(["#34508a", "#4a4a5a", "#c9a86a", "#7a4a6a"], id + 5);
+    x2.strokeStyle = pick2(["#34508a", "#4a4a5a", "#c9a86a", "#7a4a6a"], id2 + 5);
     x2.lineWidth = s * 0.17;
     for (const q2 of [-1, 1]) {
       x2.beginPath();
@@ -9898,7 +9903,7 @@ ${start3}
     x2.beginPath();
     x2.roundRect(-s * 0.27, -s * 1.3, s * 0.54, s * 0.68, s * 0.14);
     x2.fill();
-    if (id % 3 === 0) {
+    if (id2 % 3 === 0) {
       x2.fillStyle = "rgba(255,255,255,.55)";
       x2.fillRect(-s * 0.27, -s * 1.08, s * 0.54, s * 0.08);
       x2.fillRect(-s * 0.27, -s * 0.9, s * 0.54, s * 0.08);
@@ -9924,7 +9929,7 @@ ${start3}
       arm(1, s * (0.44 + wave * 0.4), -s * 1.9);
       arm(-1, -s * 0.34, -s * 0.72);
     } else {
-      const c = Math.abs(Math.sin(t9 * 7 + id)) * s * 0.13;
+      const c = Math.abs(Math.sin(t9 * 7 + id2)) * s * 0.13;
       arm(-1, -c, -s * 1.02);
       arm(1, c, -s * 1.02);
     }
@@ -9972,9 +9977,9 @@ ${start3}
     x2.fillRect(-r * 0.34, -s * 1.485, r * 0.68, r * 0.11);
     x2.restore();
   }
-  function backdrop2(x2, W3, H2, t9, { U, floor, beat, kind, joy, city }) {
-    x2.drawImage(still2(W3, H2, U, floor, kind), 0, 0, W3, H2);
-    const sx = W3 * (kind === "wide" ? 0.34 : 0.2), sy = H2 * (kind === "wide" ? 0.105 : 0.07), r = U * 0.52;
+  function backdrop2(x2, W4, H3, t9, { U, floor, beat, kind, joy, city }) {
+    x2.drawImage(still2(W4, H3, U, floor, kind), 0, 0, W4, H3);
+    const sx = W4 * (kind === "wide" ? 0.34 : 0.2), sy = H3 * (kind === "wide" ? 0.105 : 0.07), r = U * 0.52;
     glow(x2, sx, sy, r * 7, "#fff2b0", 0.75);
     x2.save();
     x2.translate(sx, sy);
@@ -9996,27 +10001,27 @@ ${start3}
     x2.arc(sx - r * 0.18, sy - r * 0.18, r * 0.62, 0, TAU3);
     x2.fill();
     for (let i2 = 0; i2 < 5; i2++) {
-      const s = U * (0.34 + hash3(i2) * 0.3), span = W3 + s * 6;
-      cloud(x2, (hash3(i2 + 9) * span + t9 * U * (0.05 + i2 * 0.012)) % span - s * 3, H2 * (0.045 + hash3(i2 + 19) * (kind === "wide" ? 0.12 : 0.13)), s);
+      const s = U * (0.34 + hash3(i2) * 0.3), span = W4 + s * 6;
+      cloud(x2, (hash3(i2 + 9) * span + t9 * U * (0.05 + i2 * 0.012)) % span - s * 3, H3 * (0.045 + hash3(i2 + 19) * (kind === "wide" ? 0.12 : 0.13)), s);
     }
     x2.strokeStyle = "#35506b";
     x2.lineWidth = U * 0.022;
     for (let i2 = 0; i2 < 5; i2++) {
-      const X3 = (hash3(i2 + 50) + t9 * 0.018) % 1.1 * W3, Y = H2 * (0.06 + hash3(i2 + 60) * 0.1) + Math.sin(t9 + i2) * U * 0.1, w = U * 0.13, f = Math.sin(t9 * 7 + i2 * 2) * w * 0.6;
+      const X3 = (hash3(i2 + 50) + t9 * 0.018) % 1.1 * W4, Y = H3 * (0.06 + hash3(i2 + 60) * 0.1) + Math.sin(t9 + i2) * U * 0.1, w = U * 0.13, f = Math.sin(t9 * 7 + i2 * 2) * w * 0.6;
       x2.beginPath();
       x2.moveTo(X3 - w, Y - f);
       x2.quadraticCurveTo(X3 - w * 0.4, Y - w * 0.5, X3, Y);
       x2.quadraticCurveTo(X3 + w * 0.4, Y - w * 0.5, X3 + w, Y - f);
       x2.stroke();
     }
-    x2.drawImage(street(W3, H2, U, floor, kind, city), 0, 0, W3, H2);
+    x2.drawImage(street(W4, H3, U, floor, kind, city), 0, 0, W4, H3);
     if (city) {
-      const span = W3 + U * 9;
-      bus(x2, W3 + U * 3 - (t9 * U * 0.95 + U * 3) % span, floor + U * 0.12, U * 1.95, t9);
+      const span = W4 + U * 9;
+      bus(x2, W4 + U * 3 - (t9 * U * 0.95 + U * 3) % span, floor + U * 0.12, U * 1.95, t9);
     }
-    balloons(x2, W3, H2, U, t9);
+    balloons(x2, W4, H3, U, t9);
     const line3 = (a, b, c, d, sag, k2) => {
-      const p2 = (q2) => [W3 * (a + (c - a) * q2), H2 * (b + (d - b) * q2 + sag * 4 * q2 * (1 - q2))], n2 = Math.round(W3 * (c - a) / (U * 0.4));
+      const p2 = (q2) => [W4 * (a + (c - a) * q2), H3 * (b + (d - b) * q2 + sag * 4 * q2 * (1 - q2))], n2 = Math.round(W4 * (c - a) / (U * 0.4));
       x2.strokeStyle = "#fffaf0";
       x2.lineWidth = 2;
       x2.beginPath();
@@ -10032,21 +10037,21 @@ ${start3}
     line3(-0.02, 0.1, 0.5, 0.13, 0.055, 0);
     line3(0.5, 0.13, 1.02, 0.1, 0.055, 3);
     if (city) {
-      const [a, b, w] = { wide: [0.565, 0.2, 1.9], tall: [0.5, 0.15, 2.7], square: [0.5, 0.105, 2.2] }[kind], X3 = W3 * a, Y = H2 * b, w2 = U * w, h2 = w2 * 0.5;
+      const [a, b, w] = { wide: [0.565, 0.2, 1.9], tall: [0.5, 0.15, 2.7], square: [0.5, 0.105, 2.2] }[kind], X3 = W4 * a, Y = H3 * b, w2 = U * w, h2 = w2 * 0.5;
       x2.fillStyle = "#5a657a";
       for (const q2 of [-0.32, 0.32]) x2.fillRect(X3 + w2 * q2 - U * 0.05, Y, U * 0.1, floor - Y);
       screen(x2, X3, Y, w2, h2, t9, beat);
     }
-    const n = Math.round(W3 / (U * 0.62));
+    const n = Math.round(W4 / (U * 0.62));
     const hidden = { wide: 0, tall: 3.85, square: 3.05 }[kind] * U;
     for (let row = city ? -1 : 0; row < 2; row++) for (let i2 = 0; i2 <= n; i2++) {
-      const X3 = (i2 + (row === 1 ? 0.5 : row ? 0.25 : 0)) * (W3 / n) + (hash3(i2 + row * 50) - 0.5) * U * 0.2;
-      if (Math.abs(X3 - W3 / 2) > hidden) friend(x2, X3, floor + U * (0.42 + row * 0.42), U * (0.66 + hash3(i2 + 200 + row * 40) * 0.12), i2 + row * 100, t9, joy);
+      const X3 = (i2 + (row === 1 ? 0.5 : row ? 0.25 : 0)) * (W4 / n) + (hash3(i2 + row * 50) - 0.5) * U * 0.2;
+      if (Math.abs(X3 - W4 / 2) > hidden) friend(x2, X3, floor + U * (0.42 + row * 0.42), U * (0.66 + hash3(i2 + 200 + row * 40) * 0.12), i2 + row * 100, t9, joy);
     }
   }
-  function gather(x2, W3, H2, t9, { U, kind, joy, city }) {
+  function gather(x2, W4, H3, t9, { U, kind, joy, city }) {
     (city ? [...MORE[kind], ...GROUPS[kind]] : GROUPS[kind]).forEach(([a, b, y2, n], g) => {
-      for (let row = 0; row < 2; row++) for (let i2 = 0; i2 < n - row; i2++) friend(x2, W3 / 2 + U * (a + (b - a) * (i2 + 0.5 + row * 0.5) / n), H2 * y2 + U * (row * 0.42 + 0.1), U * (0.8 + hash3(g * 20 + i2 + row * 9) * 0.14), 300 + g * 40 + row * 17 + i2, t9, joy);
+      for (let row = 0; row < 2; row++) for (let i2 = 0; i2 < n - row; i2++) friend(x2, W4 / 2 + U * (a + (b - a) * (i2 + 0.5 + row * 0.5) / n), H3 * y2 + U * (row * 0.42 + 0.1), U * (0.8 + hash3(g * 20 + i2 + row * 9) * 0.14), 300 + g * 40 + row * 17 + i2, t9, joy);
     });
   }
   function stand(x2, X3, Y, w, h2, t9, beat, seed, taper = 0) {
@@ -10087,12 +10092,12 @@ ${start3}
       x2.fill();
     }
   }
-  function crowd(x2, W3, H2, U, base, t9, beat, joy) {
-    const rows = Math.max(3, Math.ceil((H2 - base) / (U * 0.52)) + 1);
+  function crowd(x2, W4, H3, U, base, t9, beat, joy) {
+    const rows = Math.max(3, Math.ceil((H3 - base) / (U * 0.52)) + 1);
     for (let row = 0; row < rows; row++) {
-      const s = U * (0.66 + Math.min(row, 4) * 0.2), gap = s * 0.98, n = Math.ceil(W3 / gap) + 4, y0 = base + row * U * 0.52;
+      const s = U * (0.66 + Math.min(row, 4) * 0.2), gap = s * 0.98, n = Math.ceil(W4 / gap) + 4, y0 = base + row * U * 0.52;
       for (let i2 = 0; i2 < n; i2++) {
-        const id = 700 + row * 97 + i2, a = hash3(id), b = hash3(id + 500), X3 = W3 / 2 + (i2 - (n - 1) / 2) * gap + (a - 0.5) * gap * 0.5 + row % 2 * gap * 0.5, y2 = y0 + (b - 0.5) * s * 0.3 - Math.abs(Math.sin(t9 * (3.6 + a * 1.1) + b * 6)) * s * (0.1 + joy * 0.16) - beat * s * 0.12, r = s * 0.24, skin = pick2(SKIN, id + 1), hair = pick2(HAIR, id + 2), top = pick2(TOPS, id + 3), style2 = Math.floor(hash3(id + 4) * 5);
+        const id2 = 700 + row * 97 + i2, a = hash3(id2), b = hash3(id2 + 500), X3 = W4 / 2 + (i2 - (n - 1) / 2) * gap + (a - 0.5) * gap * 0.5 + row % 2 * gap * 0.5, y2 = y0 + (b - 0.5) * s * 0.3 - Math.abs(Math.sin(t9 * (3.6 + a * 1.1) + b * 6)) * s * (0.1 + joy * 0.16) - beat * s * 0.12, r = s * 0.24, skin = pick2(SKIN, id2 + 1), hair = pick2(HAIR, id2 + 2), top = pick2(TOPS, id2 + 3), style2 = Math.floor(hash3(id2 + 4) * 5);
         x2.save();
         x2.translate(X3, y2);
         x2.lineCap = "round";
@@ -10166,7 +10171,7 @@ ${start3}
           x2.fillRect(-r, -r * 0.72, r * 2, r * 0.24);
         }
         if (style2 === 4) {
-          x2.fillStyle = pick2(FLAGS, id + 6);
+          x2.fillStyle = pick2(FLAGS, id2 + 6);
           x2.beginPath();
           x2.ellipse(0, -r * 0.3, r * 1.12, r * 1, 0, Math.PI, TAU3);
           x2.fill();
@@ -10175,9 +10180,9 @@ ${start3}
       }
     }
   }
-  function balloons(x2, W3, H2, U, t9) {
+  function balloons(x2, W4, H3, U, t9) {
     for (let i2 = 0; i2 < 9; i2++) {
-      const q2 = (hash3(i2) + t9 * (0.03 + hash3(i2 + 8) * 0.025)) % 1.25, X3 = W3 * (i2 % 2 ? 0.02 + hash3(i2 + 3) * 0.2 : 0.98 - hash3(i2 + 3) * 0.2) + Math.sin(t9 * 0.8 + i2) * U * 0.2, Y = H2 * (1.1 - q2 * 1.25), r = U * (0.17 + hash3(i2 + 12) * 0.07);
+      const q2 = (hash3(i2) + t9 * (0.03 + hash3(i2 + 8) * 0.025)) % 1.25, X3 = W4 * (i2 % 2 ? 0.02 + hash3(i2 + 3) * 0.2 : 0.98 - hash3(i2 + 3) * 0.2) + Math.sin(t9 * 0.8 + i2) * U * 0.2, Y = H3 * (1.1 - q2 * 1.25), r = U * (0.17 + hash3(i2 + 12) * 0.07);
       x2.strokeStyle = "rgba(255,255,255,.8)";
       x2.lineWidth = 1.4;
       x2.beginPath();
@@ -10311,25 +10316,25 @@ ${start3}
     x2.fillStyle = "rgba(45,20,75,.28)";
     x2.fillRect(L2, T3 + u * 0.12, w, u * 0.06);
   }
-  function still3(W3, H2, U, floor, kind) {
-    const key = [W3, H2, kind].join();
+  function still3(W4, H3, U, floor, kind) {
+    const key = [W4, H3, kind].join();
     if (kept3?.key === key) return kept3;
     const c = document.createElement("canvas");
-    c.width = W3 * 2;
-    c.height = H2 * 2;
+    c.width = W4 * 2;
+    c.height = H3 * 2;
     const x2 = c.getContext("2d"), lamps = [], flags = [];
     x2.scale(2, 2);
     x2.fillStyle = down(x2, 0, floor * 0.8, "#2a1263", "#6d2a92", "#d6497f", "#ff8f4f", "#ffd98a");
-    x2.fillRect(0, 0, W3, floor + 4);
+    x2.fillRect(0, 0, W4, floor + 4);
     for (let i2 = 0; i2 < 70; i2++) {
       x2.globalAlpha = 0.25 + hash4(i2) * 0.6;
       x2.fillStyle = "#fff";
       x2.beginPath();
-      x2.arc(hash4(i2 + 300) * W3, hash4(i2 + 600) * floor * 0.38, U * (8e-3 + hash4(i2 + 900) * 0.013), 0, TAU4);
+      x2.arc(hash4(i2 + 300) * W4, hash4(i2 + 600) * floor * 0.38, U * (8e-3 + hash4(i2 + 900) * 0.013), 0, TAU4);
       x2.fill();
     }
     x2.globalAlpha = 1;
-    const sx = W3 * (kind === "wide" ? 0.36 : 0.2), sy = floor - U * 1.5;
+    const sx = W4 * (kind === "wide" ? 0.36 : 0.2), sy = floor - U * 1.5;
     glow(x2, sx, sy, U * 5, "#ffd98a", 0.6);
     x2.fillStyle = "#fff0b8";
     x2.beginPath();
@@ -10339,13 +10344,13 @@ ${start3}
       x2.fillStyle = down(x2, floor - U * d, floor, a, b);
       x2.beginPath();
       x2.moveTo(0, floor + 4);
-      for (let i2 = 0; i2 <= 26; i2++) x2.lineTo(W3 * i2 / 26, floor - U * d * (0.42 + 0.58 * Math.abs(Math.sin(i2 * k3 + d * 5)) * (0.7 + hash4(i2 + d * 9) * 0.3)));
-      x2.lineTo(W3, floor + 4);
+      for (let i2 = 0; i2 <= 26; i2++) x2.lineTo(W4 * i2 / 26, floor - U * d * (0.42 + 0.58 * Math.abs(Math.sin(i2 * k3 + d * 5)) * (0.7 + hash4(i2 + d * 9) * 0.3)));
+      x2.lineTo(W4, floor + 4);
       x2.fill();
     }
-    const u = kind === "wide" ? U : kind === "tall" ? U * 1.12 : U * 0.96, C = W3 / 2 + (kind === "wide" ? U * 0.35 : 0), B2 = floor + U * 0.1, top = floor - U * 0.12, k2 = Math.min(1, W3 / (u * 11.5)), at2 = (q2) => C + q2 * u * k2 * 1.02, high = top / u;
-    wall(x2, 0, B2 - u * 1.5, W3, u * 1.5, u, 5);
-    for (const q2 of [-0.95, 0.95]) tower2(x2, C + q2 * W3 * 0.46, B2, u * 0.95, u * Math.min(2.35, high * 0.44), u, 7 + q2, lamps, flags);
+    const u = kind === "wide" ? U : kind === "tall" ? U * 1.12 : U * 0.96, C = W4 / 2 + (kind === "wide" ? U * 0.35 : 0), B2 = floor + U * 0.1, top = floor - U * 0.12, k2 = Math.min(1, W4 / (u * 11.5)), at2 = (q2) => C + q2 * u * k2 * 1.02, high = top / u;
+    wall(x2, 0, B2 - u * 1.5, W4, u * 1.5, u, 5);
+    for (const q2 of [-0.95, 0.95]) tower2(x2, C + q2 * W4 * 0.46, B2, u * 0.95, u * Math.min(2.35, high * 0.44), u, 7 + q2, lamps, flags);
     wall(x2, at2(-3.3), B2 - u * high * 0.4, at2(3.3) - at2(-3.3), u * high * 0.4, u, 11);
     tower2(x2, at2(-3.45), B2, u * 1.02, u * high * 0.5, u, 1, lamps, flags);
     tower2(x2, at2(3.45), B2, u * 1.02, u * high * 0.46, u, 2, lamps, flags);
@@ -10356,11 +10361,11 @@ ${start3}
     for (const q2 of [-2.45, 2.45]) {
       pinned(x2, at2(q2), B2 - u * high * 0.36, u * 0.5, u * 1.05);
     }
-    x2.fillStyle = down(x2, floor, H2, "#e0a08f", "#a56f8c", "#4d2f66");
-    x2.fillRect(0, floor + U * 0.06, W3, H2 - floor);
-    const deep = H2 - floor, go3 = (q2, y2) => W3 / 2 + q2 * U * (0.6 + 1.7 * (y2 - floor) / deep);
+    x2.fillStyle = down(x2, floor, H3, "#e0a08f", "#a56f8c", "#4d2f66");
+    x2.fillRect(0, floor + U * 0.06, W4, H3 - floor);
+    const deep = H3 - floor, go3 = (q2, y2) => W4 / 2 + q2 * U * (0.6 + 1.7 * (y2 - floor) / deep);
     x2.fillStyle = "rgba(45,18,75,.35)";
-    x2.fillRect(0, floor + U * 0.06, W3, U * 0.09);
+    x2.fillRect(0, floor + U * 0.06, W4, U * 0.09);
     x2.strokeStyle = "rgba(70,30,90,.32)";
     x2.lineWidth = 1.5;
     for (let r = 0; r < 14; r++) {
@@ -10376,7 +10381,7 @@ ${start3}
     const mid2 = kind === "wide" ? 0.12 : 0;
     for (const [w, col] of [[1.32, "#ffc44d"], [1.2, "#c01f45"]]) {
       x2.fillStyle = col;
-      poly2(x2, [[go3(mid2 - w, floor), floor + U * 0.08], [go3(mid2 + w, floor), floor + U * 0.08], [go3(mid2 + w, H2), H2], [go3(mid2 - w, H2), H2]]);
+      poly2(x2, [[go3(mid2 - w, floor), floor + U * 0.08], [go3(mid2 + w, floor), floor + U * 0.08], [go3(mid2 + w, H3), H3], [go3(mid2 - w, H3), H3]]);
       x2.fill();
     }
     return kept3 = { key, c, lamps, flags };
@@ -10579,15 +10584,15 @@ ${start3}
     wing(-0.02, false);
     x2.restore();
   }
-  function redDragon(W3, H2, t9, U, kind) {
-    const b = U * (kind === "tall" ? 1.75 : 1.5), pad = b * 1.4, n = Math.floor((t9 + 2.75) / 11), q2 = (t9 + 2.75) / 11 - n, X3 = -pad + q2 * (W3 + pad * 2), d = n % 2 ? -1 : 1, puff = (a, z2) => Math.max(0, Math.min(1, (q2 - a) * 30, (z2 - q2) * 22));
-    return [d > 0 ? X3 : W3 - X3, H2 * { wide: 0.165, tall: 0.13, square: 0.13 }[kind] + Math.sin(t9 * 0.8 + 1) * U * 0.22, b, d, Math.max(puff(0.31, 0.47), puff(0.56, 0.74))];
+  function redDragon(W4, H3, t9, U, kind) {
+    const b = U * (kind === "tall" ? 1.75 : 1.5), pad = b * 1.4, n = Math.floor((t9 + 2.75) / 11), q2 = (t9 + 2.75) / 11 - n, X3 = -pad + q2 * (W4 + pad * 2), d = n % 2 ? -1 : 1, puff = (a, z2) => Math.max(0, Math.min(1, (q2 - a) * 30, (z2 - q2) * 22));
+    return [d > 0 ? X3 : W4 - X3, H3 * { wide: 0.165, tall: 0.13, square: 0.13 }[kind] + Math.sin(t9 * 0.8 + 1) * U * 0.22, b, d, Math.max(puff(0.31, 0.47), puff(0.56, 0.74))];
   }
-  function backdrop3(x2, W3, H2, t9, { U, floor, beat, kind }) {
-    const s = still3(W3, H2, U, floor, kind);
-    x2.drawImage(s.c, 0, 0, W3, H2);
+  function backdrop3(x2, W4, H3, t9, { U, floor, beat, kind }) {
+    const s = still3(W4, H3, U, floor, kind);
+    x2.drawImage(s.c, 0, 0, W4, H3);
     for (let i2 = 0; i2 < 5; i2++) {
-      const w = U * (1.4 + hash4(i2) * 1.4), span = W3 + w * 2, X3 = (hash4(i2 + 9) * span + t9 * U * 0.07 * (1 + i2 * 0.2)) % span - w, Y = floor * (0.12 + hash4(i2 + 4) * 0.4);
+      const w = U * (1.4 + hash4(i2) * 1.4), span = W4 + w * 2, X3 = (hash4(i2 + 9) * span + t9 * U * 0.07 * (1 + i2 * 0.2)) % span - w, Y = floor * (0.12 + hash4(i2 + 4) * 0.4);
       x2.fillStyle = "rgba(255,190,170,.2)";
       for (const [a, b, c] of [[0, 0, 1], [-0.3, -0.05, 0.55], [0.25, 0.05, 0.7]]) {
         x2.beginPath();
@@ -10606,19 +10611,19 @@ ${start3}
     }
     const pass = (len, off, pad) => {
       const n = Math.floor((t9 + off) / len), q2 = (t9 + off) / len - n;
-      return [n % 2 ? -1 : 1, -pad + q2 * (W3 + pad * 2), q2];
+      return [n % 2 ? -1 : 1, -pad + q2 * (W4 + pad * 2), q2];
     };
     {
       const [d, X3] = pass(15, 5, U * 1.5);
-      flyer(x2, d > 0 ? X3 : W3 - X3, H2 * (kind === "wide" ? 0.075 : 0.045) + Math.sin(t9 * 0.7) * U * 0.15, U * 0.72, d, t9, 2, DRAGONS[1], 0);
+      flyer(x2, d > 0 ? X3 : W4 - X3, H3 * (kind === "wide" ? 0.075 : 0.045) + Math.sin(t9 * 0.7) * U * 0.15, U * 0.72, d, t9, 2, DRAGONS[1], 0);
     }
     {
-      const [X3, Y, b, d, f] = redDragon(W3, H2, t9, U, kind);
+      const [X3, Y, b, d, f] = redDragon(W4, H3, t9, U, kind);
       flyer(x2, X3, Y, b, d, t9, 0, DRAGONS[0], f);
       if (f > 0.1) glow(x2, X3 + d * b, Y + b * 0.1, U * 3, "#ff7a2e", f * 0.4);
     }
     const side = kind === "wide" ? [[0.035, 0.75], [0.965, 0.72], [0.32, 0.4], [0.635, 0.4]] : [[0.05, 0.5], [0.95, 0.5]];
-    side.forEach(([a, b], i2) => torch(x2, W3 * a, floor + U * b, U * (i2 < 2 ? 2.5 : 1.7) * (1 + beat * 0.015), t9, i2 * 2.4));
+    side.forEach(([a, b], i2) => torch(x2, W4 * a, floor + U * b, U * (i2 < 2 ? 2.5 : 1.7) * (1 + beat * 0.015), t9, i2 * 2.4));
   }
   function plinth(x2, X3, Y, w, h2, t9, beat, seed, taper = 0) {
     poly2(x2, [[X3 - w / 2, Y], [X3 + w / 2, Y], [X3 + w / 2 - taper, Y + h2], [X3 - w / 2 + taper, Y + h2]]);
@@ -10639,8 +10644,8 @@ ${start3}
       x2.stroke();
     }
   }
-  function helmet(x2, r, id) {
-    if (id % 3 === 0) {
+  function helmet(x2, r, id2) {
+    if (id2 % 3 === 0) {
       x2.fillStyle = "#ffc93f";
       poly2(x2, [[-r * 0.95, -r * 0.55], [-r * 1.08, -r * 1.65], [-r * 0.5, -r * 1.15], [0, -r * 1.85], [r * 0.5, -r * 1.15], [r * 1.08, -r * 1.65], [r * 0.95, -r * 0.55]]);
       x2.fill();
@@ -10667,22 +10672,22 @@ ${start3}
     x2.moveTo(-r * 1.1, r * 0.35);
     x2.quadraticCurveTo(0, r * 0.65, r * 1.1, r * 0.35);
     x2.stroke();
-    x2.fillStyle = ["#ff4d5e", "#8c3bff", "#ffc44d", "#36b6ff"][id % 4];
+    x2.fillStyle = ["#ff4d5e", "#8c3bff", "#ffc44d", "#36b6ff"][id2 % 4];
     x2.beginPath();
     x2.moveTo(-r * 0.12, -r * 1.3);
     x2.quadraticCurveTo(-r * 0.3, -r * 2.5, r * 0.75, -r * 2.2);
     x2.quadraticCurveTo(r * 0.3, -r * 1.9, r * 0.15, -r * 1.3);
     x2.fill();
   }
-  function embers(x2, W3, H2, U, t9) {
+  function embers(x2, W4, H3, U, t9) {
     x2.save();
     x2.globalCompositeOperation = "lighter";
     for (let i2 = 0; i2 < 70; i2++) {
-      const z2 = hash4(i2 + 20), q2 = (hash4(i2) + t9 * (0.05 + z2 * 0.09)) % 1.05, X3 = (hash4(i2 + 500) + Math.sin(t9 * 0.9 + i2) * 0.018) * W3;
+      const z2 = hash4(i2 + 20), q2 = (hash4(i2) + t9 * (0.05 + z2 * 0.09)) % 1.05, X3 = (hash4(i2 + 500) + Math.sin(t9 * 0.9 + i2) * 0.018) * W4;
       x2.globalAlpha = (1 - q2) * (0.45 + 0.45 * Math.sin(t9 * 6 + i2));
       x2.fillStyle = z2 > 0.5 ? "#ffb347" : "#ff7a3c";
       x2.beginPath();
-      x2.arc(X3, H2 * (1.02 - q2), U * (0.012 + z2 * 0.028), 0, TAU4);
+      x2.arc(X3, H3 * (1.02 - q2), U * (0.012 + z2 * 0.028), 0, TAU4);
       x2.fill();
     }
     x2.restore();
@@ -10730,11 +10735,11 @@ ${start3}
       }
       const r = d[o] / 255, g = d[o + 1] / 255, b = d[o + 2] / 255, mx = Math.max(r, g, b), mn2 = Math.min(r, g, b), df = mx - mn2;
       if (df < 0.05 || mx !== b && !(mx === r && b > g)) continue;
-      let H2 = mx === b ? 240 + 60 * (r - g) / df : 360 - 60 * (b - g) / df;
-      if (H2 < 242 || H2 > 318) continue;
-      H2 = ((H2 + turn) % 360 + 360) % 360;
+      let H3 = mx === b ? 240 + 60 * (r - g) / df : 360 - 60 * (b - g) / df;
+      if (H3 < 242 || H3 > 318) continue;
+      H3 = ((H3 + turn) % 360 + 360) % 360;
       const S = df / mx, V = Math.min(1, mx * light), f = (n) => {
-        const q2 = (n + H2 / 60) % 6;
+        const q2 = (n + H3 / 60) % 6;
         return V - V * S * Math.max(0, Math.min(q2, 4 - q2, 1));
       };
       d[o] = f(5) * 255;
@@ -10984,13 +10989,13 @@ ${start3}
     const list2 = who === "back" ? ["back", "wide"] : "abc".includes(who || "-") ? ["back", "wide", "back"] : who === "" ? ["drums", "guitar", "wide", "fans"] : who === "both" ? ["wide", "near", "back", "close"] : ["near", "wide", "close", "wide"];
     return [list2[k2 % list2.length], into];
   }
-  function fans(x2, W3, H2, U, base, t9, beat, joy, look2 = {}) {
-    const rows = Math.max(3, Math.ceil((H2 - base) / (U * 0.52)) + 1);
+  function fans(x2, W4, H3, U, base, t9, beat, joy, look2 = {}) {
+    const rows = Math.max(3, Math.ceil((H3 - base) / (U * 0.52)) + 1);
     for (let row = 0; row < rows; row++) {
-      const s = U * (0.62 + Math.min(row, 4) * 0.2), gap = s * 0.98, n = Math.ceil(W3 / gap) + 4, y0 = base + row * U * 0.52;
+      const s = U * (0.62 + Math.min(row, 4) * 0.2), gap = s * 0.98, n = Math.ceil(W4 / gap) + 4, y0 = base + row * U * 0.52;
       const col = (look2.col || ["#2a1160", "#1a0a42", "#0c0526"])[Math.min(row, 2)], rim = (look2.rim || ["#b06bff", "#8a4be0", "#5a2fa8"])[Math.min(row, 2)];
       for (let i2 = 0; i2 < n; i2++) {
-        const id = row * 97 + i2, a = hash5(id), b = hash5(id + 500), X3 = W3 / 2 + (i2 - (n - 1) / 2) * gap + (a - 0.5) * gap * 0.5 + row % 2 * gap * 0.5, jump = Math.abs(Math.sin(t9 * (3.6 + a * 1.1) + b * 6)) * s * (0.1 + joy * 0.16) + beat * s * 0.12, y2 = y0 + (b - 0.5) * s * 0.3 - jump, r = s * 0.24;
+        const id2 = row * 97 + i2, a = hash5(id2), b = hash5(id2 + 500), X3 = W4 / 2 + (i2 - (n - 1) / 2) * gap + (a - 0.5) * gap * 0.5 + row % 2 * gap * 0.5, jump = Math.abs(Math.sin(t9 * (3.6 + a * 1.1) + b * 6)) * s * (0.1 + joy * 0.16) + beat * s * 0.12, y2 = y0 + (b - 0.5) * s * 0.3 - jump, r = s * 0.24;
         x2.save();
         x2.translate(X3, y2);
         x2.lineCap = "round";
@@ -11017,8 +11022,8 @@ ${start3}
             x2.save();
             x2.translate(ex, ey);
             x2.rotate(wave * 1.4);
-            x2.strokeStyle = GLOW[id % 6];
-            x2.shadowColor = GLOW[id % 6];
+            x2.strokeStyle = GLOW[id2 % 6];
+            x2.shadowColor = GLOW[id2 % 6];
             x2.shadowBlur = s * 0.35;
             x2.lineWidth = s * 0.07;
             x2.beginPath();
@@ -11036,7 +11041,7 @@ ${start3}
           x2.quadraticCurveTo(s * 0.5, s * 0.32, s * 0.46, s * 1.6);
           x2.closePath();
         };
-        const kind = look2.knights ? 3 : Math.floor(hash5(id + 77) * 5);
+        const kind = look2.knights ? 3 : Math.floor(hash5(id2 + 77) * 5);
         const head2 = (paint3) => {
           x2.beginPath();
           if (kind === 0) {
@@ -11069,7 +11074,7 @@ ${start3}
         x2.fill();
         head2(() => x2.fill());
         if (look2.hats && kind > 0) {
-          const c = ["#c8323c", "#2f8f57", "#3b6fd0", "#d8a02c"][id % 4];
+          const c = ["#c8323c", "#2f8f57", "#3b6fd0", "#d8a02c"][id2 % 4];
           x2.fillStyle = c;
           x2.beginPath();
           x2.ellipse(0, -r * 0.35, r * 1.06, r * 1.05, 0, Math.PI, TAU5);
@@ -11086,26 +11091,26 @@ ${start3}
           x2.roundRect(-r * 1.1, r * 1.02, r * 2.2, r * 0.5, r * 0.22);
           x2.fill();
         }
-        if (look2.knights) helmet(x2, r, id);
+        if (look2.knights) helmet(x2, r, id2);
         x2.restore();
       }
     }
   }
-  function drawConcert(x2, W3, H2, t9, { band: band2, heard, f, lead, open: open3, wide, who, whoAt, moves, end, place = "concert" }) {
+  function drawConcert(x2, W4, H3, t9, { band: band2, heard, f, lead, open: open3, wide, who, whoAt, moves, end, place = "concert" }) {
     const village = place === "village", city = place === "city", town = city || place === "town", castle = place === "castle", scene = village || town || castle, edge = village ? "#f3f7ff" : town ? "#c98f55" : "#ffc44d", platform = village ? wood : town ? stand : castle ? plinth : box;
-    const U = Math.min(W3 / 9.5, H2 / 9), P2 = H2 > W3 * 1.2 ? PLACES.narrow : W3 > H2 * 1.2 ? PLACES.wide : PLACES.square, beat = heard.beat[f], cx = W3 / 2, floor = H2 * P2.floor, bop = (k2) => Math.sin(t9 * 4.2 + k2) * 0.03, joy = who === "" || who === "both" ? 1 : 0.45, at2 = ([a, b, s]) => [cx + a * U, H2 * b, s * U];
-    const [name, into] = shot(t9, whoAt, end, castle), kindOf3 = P2 === PLACES.wide ? "wide" : P2 === PLACES.narrow ? "tall" : "square", [lx, ly, ls2] = at2(P2.lead), [bx, by2, bs2] = at2(P2.back[1]), ease = into * 0.09, aim = { wide: [1 + ease * 0.6, cx, H2 * 0.5], near: [1.45 + ease, lx + ls2 * 0.06, ly - ls2 * 0.42], close: [2 + ease, lx + ls2 * 0.08, ly - ls2 * 0.56], back: [(P2 === PLACES.wide ? 1.85 : 1.22) + ease, bx, by2 - bs2 * 0.36], drums: [1.9 + ease, ...((p2) => [p2[0], p2[1] - p2[2] * 0.42])(at2(P2.drums))], guitar: [1.8 + ease, ...((p2) => [p2[0], p2[1] - p2[2] * 0.42])(at2(P2.guitar))], fans: [1.18 + ease, cx, H2 * 0.6], sky: (([X3, Y, b, d]) => [(kindOf3 === "wide" ? 2.1 : 1.55) + ease, X3 + d * b * 0.35, Y])(redDragon(W3, H2, t9, U, kindOf3)) }[name], z2 = aim[0], fx = clamp(aim[1], W3 / 2 / z2, W3 - W3 / 2 / z2), fy = clamp(aim[2], H2 / 2 / z2, H2 - H2 / 2 / z2);
+    const U = Math.min(W4 / 9.5, H3 / 9), P2 = H3 > W4 * 1.2 ? PLACES.narrow : W4 > H3 * 1.2 ? PLACES.wide : PLACES.square, beat = heard.beat[f], cx = W4 / 2, floor = H3 * P2.floor, bop = (k2) => Math.sin(t9 * 4.2 + k2) * 0.03, joy = who === "" || who === "both" ? 1 : 0.45, at2 = ([a, b, s]) => [cx + a * U, H3 * b, s * U];
+    const [name, into] = shot(t9, whoAt, end, castle), kindOf3 = P2 === PLACES.wide ? "wide" : P2 === PLACES.narrow ? "tall" : "square", [lx, ly, ls2] = at2(P2.lead), [bx, by2, bs2] = at2(P2.back[1]), ease = into * 0.09, aim = { wide: [1 + ease * 0.6, cx, H3 * 0.5], near: [1.45 + ease, lx + ls2 * 0.06, ly - ls2 * 0.42], close: [2 + ease, lx + ls2 * 0.08, ly - ls2 * 0.56], back: [(P2 === PLACES.wide ? 1.85 : 1.22) + ease, bx, by2 - bs2 * 0.36], drums: [1.9 + ease, ...((p2) => [p2[0], p2[1] - p2[2] * 0.42])(at2(P2.drums))], guitar: [1.8 + ease, ...((p2) => [p2[0], p2[1] - p2[2] * 0.42])(at2(P2.guitar))], fans: [1.18 + ease, cx, H3 * 0.6], sky: (([X3, Y, b, d]) => [(kindOf3 === "wide" ? 2.1 : 1.55) + ease, X3 + d * b * 0.35, Y])(redDragon(W4, H3, t9, U, kindOf3)) }[name], z2 = aim[0], fx = clamp(aim[1], W4 / 2 / z2, W4 - W4 / 2 / z2), fy = clamp(aim[2], H3 / 2 / z2, H3 - H3 / 2 / z2);
     x2.save();
-    x2.translate(W3 / 2, H2 / 2);
+    x2.translate(W4 / 2, H3 / 2);
     x2.scale(z2, z2);
     x2.translate(-fx, -fy);
-    if (town) backdrop2(x2, W3, H2, t9, { U, floor, beat, joy, city, kind: P2 === PLACES.wide ? "wide" : P2 === PLACES.narrow ? "tall" : "square" });
-    else if (village) backdrop(x2, W3, H2, t9, { U, floor, beat, kind: P2 === PLACES.wide ? "wide" : "tall" });
-    else if (castle) backdrop3(x2, W3, H2, t9, { U, floor, beat, kind: kindOf3 });
+    if (town) backdrop2(x2, W4, H3, t9, { U, floor, beat, joy, city, kind: P2 === PLACES.wide ? "wide" : P2 === PLACES.narrow ? "tall" : "square" });
+    else if (village) backdrop(x2, W4, H3, t9, { U, floor, beat, kind: P2 === PLACES.wide ? "wide" : "tall" });
+    else if (castle) backdrop3(x2, W4, H3, t9, { U, floor, beat, kind: kindOf3 });
     else {
-      x2.fillStyle = shine(x2, 0, H2, "#12043a", "#05010f");
-      x2.fillRect(0, 0, W3, H2);
-      const sw = Math.min(W3 * 0.86, U * 12), sh = floor * 0.76, sx = cx - sw / 2, sy = H2 * 0.075;
+      x2.fillStyle = shine(x2, 0, H3, "#12043a", "#05010f");
+      x2.fillRect(0, 0, W4, H3);
+      const sw = Math.min(W4 * 0.86, U * 12), sh = floor * 0.76, sx = cx - sw / 2, sy = H3 * 0.075;
       x2.save();
       round2(x2, sx, sy, sw, sh, U * 0.2);
       x2.clip();
@@ -11139,9 +11144,9 @@ ${start3}
       round2(x2, sx, sy, sw, sh, U * 0.2);
       x2.stroke();
       for (const s of [-1, 1]) {
-        const w = U * 1.05, X3 = cx + s * (W3 / 2 - w * 0.52);
+        const w = U * 1.05, X3 = cx + s * (W4 / 2 - w * 0.52);
         for (let i2 = 0; i2 < 4; i2++) {
-          const y2 = H2 * 0.1 + i2 * U * 0.98;
+          const y2 = H3 * 0.1 + i2 * U * 0.98;
           x2.fillStyle = "#150c2a";
           round2(x2, X3 - w / 2, y2, w, U * 0.93, U * 0.07);
           x2.fill();
@@ -11156,8 +11161,8 @@ ${start3}
           }
         }
       }
-      x2.fillStyle = shine(x2, floor, H2, "#4a1b92", "#12052e");
-      x2.fillRect(0, floor, W3, H2 - floor);
+      x2.fillStyle = shine(x2, floor, H3, "#4a1b92", "#12052e");
+      x2.fillRect(0, floor, W4, H3 - floor);
       x2.save();
       x2.globalAlpha = 0.25;
       x2.strokeStyle = "#b98bff";
@@ -11165,19 +11170,19 @@ ${start3}
       for (let i2 = -9; i2 <= 9; i2++) {
         x2.beginPath();
         x2.moveTo(cx + i2 * U * 0.75, floor);
-        x2.lineTo(cx + i2 * U * 2.1, H2);
+        x2.lineTo(cx + i2 * U * 2.1, H3);
         x2.stroke();
       }
       for (let i2 = 1; i2 < 6; i2++) {
-        const y2 = floor + (H2 - floor) * (i2 / 6) ** 1.7;
+        const y2 = floor + (H3 - floor) * (i2 / 6) ** 1.7;
         x2.beginPath();
         x2.moveTo(0, y2);
-        x2.lineTo(W3, y2);
+        x2.lineTo(W4, y2);
         x2.stroke();
       }
       x2.globalCompositeOperation = "lighter";
       for (let i2 = 0; i2 < 5; i2++) {
-        const X3 = cx + Math.sin(t9 * (0.6 + i2 * 0.17) + i2 * 2) * W3 * 0.42, y2 = floor + (H2 - floor) * (0.22 + 0.09 * i2), r = U * 1.5, q2 = x2.createRadialGradient(X3, y2 / 0.34, 0, X3, y2 / 0.34, r);
+        const X3 = cx + Math.sin(t9 * (0.6 + i2 * 0.17) + i2 * 2) * W4 * 0.42, y2 = floor + (H3 - floor) * (0.22 + 0.09 * i2), r = U * 1.5, q2 = x2.createRadialGradient(X3, y2 / 0.34, 0, X3, y2 / 0.34, r);
         q2.addColorStop(0, GLOW[i2]);
         q2.addColorStop(1, "transparent");
         x2.save();
@@ -11244,20 +11249,20 @@ ${start3}
         }
       }
     }
-    if (town) gather(x2, W3, H2, t9, { U, joy, city, kind: P2 === PLACES.wide ? "wide" : P2 === PLACES.narrow ? "tall" : "square" });
-    const lamps = W3 > H2 * 1.2 ? 9 : 6;
+    if (town) gather(x2, W4, H3, t9, { U, joy, city, kind: P2 === PLACES.wide ? "wide" : P2 === PLACES.narrow ? "tall" : "square" });
+    const lamps = W4 > H3 * 1.2 ? 9 : 6;
     if (!town) {
       x2.save();
       x2.globalCompositeOperation = "lighter";
       for (let i2 = 0; i2 < lamps; i2++) {
-        const X3 = W3 * ((i2 + 0.5) / lamps), a = Math.sin(t9 * (0.7 + i2 % 3 * 0.22) + i2 * 1.3) * 0.62 + Math.sin(t9 * 0.31 + i2) * 0.15, L2 = H2 * 0.95, ex = X3 + Math.sin(a) * L2, ey = H2 * 0.05 + Math.cos(a) * L2, w = U * 0.75, q2 = x2.createLinearGradient(X3, H2 * 0.05, ex, ey);
+        const X3 = W4 * ((i2 + 0.5) / lamps), a = Math.sin(t9 * (0.7 + i2 % 3 * 0.22) + i2 * 1.3) * 0.62 + Math.sin(t9 * 0.31 + i2) * 0.15, L2 = H3 * 0.95, ex = X3 + Math.sin(a) * L2, ey = H3 * 0.05 + Math.cos(a) * L2, w = U * 0.75, q2 = x2.createLinearGradient(X3, H3 * 0.05, ex, ey);
         q2.addColorStop(0, GLOW[(i2 + Math.floor(t9 / 5.5)) % 6]);
         q2.addColorStop(1, "transparent");
         x2.globalAlpha = (0.24 + beat * 0.24) * (village ? 0.55 : castle ? 0.45 : 1);
         x2.fillStyle = q2;
         x2.beginPath();
-        x2.moveTo(X3 - 3, H2 * 0.05);
-        x2.lineTo(X3 + 3, H2 * 0.05);
+        x2.moveTo(X3 - 3, H3 * 0.05);
+        x2.lineTo(X3 + 3, H3 * 0.05);
         x2.lineTo(ex + w, ey);
         x2.lineTo(ex - w, ey);
         x2.fill();
@@ -11277,12 +11282,12 @@ ${start3}
     }
     if (!scene) {
       x2.fillStyle = "#1d1238";
-      x2.fillRect(0, H2 * 0.03, W3, H2 * 0.018);
+      x2.fillRect(0, H3 * 0.03, W4, H3 * 0.018);
       x2.strokeStyle = "#4a3780";
       x2.lineWidth = 2;
       x2.beginPath();
-      for (let i2 = 0; i2 <= W3 / (U * 0.5); i2++) {
-        x2.lineTo(i2 * U * 0.5, H2 * (i2 % 2 ? 0.03 : 0.048));
+      for (let i2 = 0; i2 <= W4 / (U * 0.5); i2++) {
+        x2.lineTo(i2 * U * 0.5, H3 * (i2 % 2 ? 0.03 : 0.048));
       }
       x2.stroke();
       for (let i2 = 0; i2 < lamps; i2++) {
@@ -11290,21 +11295,21 @@ ${start3}
         x2.shadowColor = GLOW[(i2 + Math.floor(t9 / 5.5)) % 6];
         x2.shadowBlur = U * 0.3;
         x2.beginPath();
-        x2.arc(W3 * ((i2 + 0.5) / lamps), H2 * 0.053, U * 0.09, 0, TAU5);
+        x2.arc(W4 * ((i2 + 0.5) / lamps), H3 * 0.053, U * 0.09, 0, TAU5);
         x2.fill();
       }
       x2.shadowBlur = 0;
     }
     {
-      const [a, b, w, h2] = lead.box || [0, 0, lead.pic.width, lead.pic.height], s = Math.min(ls2 / h2, ls2 * 1.75 / w), pw = ls2 * (lead.desk ? 0.98 : 0.9), ph = H2 - ly, mid2 = lead.desk ? lead.pic.width * BODY : a + w / 2;
+      const [a, b, w, h2] = lead.box || [0, 0, lead.pic.width, lead.pic.height], s = Math.min(ls2 / h2, ls2 * 1.75 / w), pw = ls2 * (lead.desk ? 0.98 : 0.9), ph = H3 - ly, mid2 = lead.desk ? lead.pic.width * BODY : a + w / 2;
       if (scene) platform(x2, lx, ly - ls2 * 0.015, pw * 1.04, Math.min(ph, ls2 * 0.5), t9, beat, 1, pw * 0.05);
       else {
         x2.fillStyle = shine(x2, ly, ly + ph * 0.7, "#6a24c8", "#1a0742");
         x2.beginPath();
         x2.moveTo(lx - pw * 0.52, ly - ls2 * 0.015);
         x2.lineTo(lx + pw * 0.52, ly - ls2 * 0.015);
-        x2.lineTo(lx + pw * 0.44, H2);
-        x2.lineTo(lx - pw * 0.44, H2);
+        x2.lineTo(lx + pw * 0.44, H3);
+        x2.lineTo(lx - pw * 0.44, H3);
         x2.fill();
       }
       x2.save();
@@ -11333,15 +11338,15 @@ ${start3}
     if (name === "wide" || name === "fans" || name === "near") {
       const up3 = name === "fans" ? -U * 0.5 : name === "near" ? U * 0.75 : 0;
       x2.save();
-      x2.translate(W3 / 2, H2);
+      x2.translate(W4 / 2, H3);
       x2.scale(1 + (z2 - 1) * 0.6, 1 + (z2 - 1) * 0.6);
-      x2.translate(-W3 / 2, -H2);
-      if (town) crowd(x2, W3, H2, U, H2 * P2.crowd + U * 0.3 + up3, t9, beat, joy);
-      else fans(x2, W3, H2, U, H2 * P2.crowd + U * 0.3 + up3, t9, beat, joy, village ? PEOPLE : castle ? KNIGHTS : void 0);
+      x2.translate(-W4 / 2, -H3);
+      if (town) crowd(x2, W4, H3, U, H3 * P2.crowd + U * 0.3 + up3, t9, beat, joy);
+      else fans(x2, W4, H3, U, H3 * P2.crowd + U * 0.3 + up3, t9, beat, joy, village ? PEOPLE : castle ? KNIGHTS : void 0);
       x2.restore();
     }
     if (who === "both") for (let i2 = 0; i2 < 70; i2++) {
-      const y2 = (hash5(i2) + t9 * (0.09 + hash5(i2 + 40) * 0.09)) % 1.1 * H2, X3 = (hash5(i2 + 9) + Math.sin(t9 * 1.4 + i2) * 0.02) * W3;
+      const y2 = (hash5(i2) + t9 * (0.09 + hash5(i2 + 40) * 0.09)) % 1.1 * H3, X3 = (hash5(i2 + 9) + Math.sin(t9 * 1.4 + i2) * 0.02) * W4;
       x2.save();
       x2.translate(X3, y2);
       x2.rotate(t9 * 3 + i2);
@@ -11349,14 +11354,14 @@ ${start3}
       x2.fillRect(-U * 0.05, -U * 0.025, U * 0.1, U * 0.05 * Math.abs(Math.sin(t9 * 5 + i2)));
       x2.restore();
     }
-    if (village) snow(x2, W3, H2, U, t9);
-    else if (castle) embers(x2, W3, H2, U, t9);
+    if (village) snow(x2, W4, H3, U, t9);
+    else if (castle) embers(x2, W4, H3, U, t9);
     else if (!town && beat > 0.8) {
       x2.save();
       x2.globalCompositeOperation = "lighter";
       x2.globalAlpha = (beat - 0.8) * 0.3;
       x2.fillStyle = "#c9a4ff";
-      x2.fillRect(0, 0, W3, H2);
+      x2.fillRect(0, 0, W4, H3);
       x2.restore();
     }
   }
@@ -17420,17 +17425,17 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
     return heard.full[f] ? "both" : heard.quiet[f] ? "" : "lead";
   }
   function rig(pic, mouth) {
-    const PW = pic.width, a = mouth.tilt * Math.PI / 180, ca2 = Math.cos(a), sa2 = Math.sin(a), cx = mouth.x * PW, cy = mouth.y * pic.height, W3 = Math.max(4, mouth.w * PW / 2), H2 = Math.max(3, mouth.h * PW), isOpen = mouth.kind === "open", fall = Math.max(H2 * 1.3, W3 * 1.05), SIDE = 1.5, rad = Math.ceil(Math.hypot(W3 * 1.1 * SIDE, H2 + fall) + 4);
+    const PW = pic.width, a = mouth.tilt * Math.PI / 180, ca2 = Math.cos(a), sa2 = Math.sin(a), cx = mouth.x * PW, cy = mouth.y * pic.height, W4 = Math.max(4, mouth.w * PW / 2), H3 = Math.max(3, mouth.h * PW), isOpen = mouth.kind === "open", fall = Math.max(H3 * 1.3, W4 * 1.05), SIDE = 1.5, rad = Math.ceil(Math.hypot(W4 * 1.1 * SIDE, H3 + fall) + 4);
     const x0 = Math.max(0, Math.floor(cx - rad)), y0 = Math.max(0, Math.floor(cy - rad)), x1 = Math.min(PW, Math.ceil(cx + rad)), y1 = Math.min(pic.height, Math.ceil(cy + rad)), w = Math.max(1, x1 - x0), h2 = Math.max(1, y1 - y0), src = pic.getContext("2d", { willReadFrequently: true }).getImageData(x0, y0, w, h2), S = src.data, made = /* @__PURE__ */ new Map();
     function patch(level, wideness) {
       const key = `${level}|${wideness}`;
       if (made.has(key)) return made.get(key);
-      const out = new ImageData(new Uint8ClampedArray(S), w, h2), D = out.data, v = level / LEVELS, half = W3 * (1 + wideness * 0.1), s = 0.24 + v * 0.9;
+      const out = new ImageData(new Uint8ClampedArray(S), w, h2), D = out.data, v = level / LEVELS, half = W4 * (1 + wideness * 0.1), s = 0.24 + v * 0.9;
       for (let j = 0; j < h2; j++) for (let i2 = 0; i2 < w; i2++) {
         const dx = x0 + i2 + 0.5 - cx, dy = y0 + j + 0.5 - cy, X3 = dx * ca2 + dy * sa2, Y = -dx * sa2 + dy * ca2, u = X3 / half;
         if (u <= -SIDE || u >= SIDE) continue;
         const p2 = Math.sqrt(Math.max(0, 1 - u * u));
-        const top = isOpen ? -H2 * (0.36 + 0.14 * p2) : 0, bot = isOpen ? top + H2 * p2 : 0, to2 = isOpen ? top + (bot - top) * s : H2 * p2 * v, end = H2 / 2 + fall;
+        const top = isOpen ? -H3 * (0.36 + 0.14 * p2) : 0, bot = isOpen ? top + H3 * p2 : 0, to2 = isOpen ? top + (bot - top) * s : H3 * p2 * v, end = H3 / 2 + fall;
         let from = Y;
         if (Y <= top || Y >= end) continue;
         let gap = false;
@@ -17438,12 +17443,12 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
           if (isOpen) from = top + (Y - top) / (to2 - top || 1) * (bot - top);
           else gap = true;
         } else {
-          const down2 = Y - to2, k2 = Math.min(1, down2 / (W3 * 0.55)), soft = Math.cos(Math.PI * u / (2 * SIDE)) ** 2, z2 = Math.max(0, 1 - down2 / (end - to2 || 1)), fade = z2 * z2 * (3 - 2 * z2);
-          from = Y + (isOpen ? H2 * (1 - s) : -H2 * v) * (p2 * (1 - k2) + soft * k2) * fade;
+          const down2 = Y - to2, k2 = Math.min(1, down2 / (W4 * 0.55)), soft = Math.cos(Math.PI * u / (2 * SIDE)) ** 2, z2 = Math.max(0, 1 - down2 / (end - to2 || 1)), fade = z2 * z2 * (3 - 2 * z2);
+          from = Y + (isOpen ? H3 * (1 - s) : -H3 * v) * (p2 * (1 - k2) + soft * k2) * fade;
         }
         const o = (j * w + i2) * 4;
         if (gap) {
-          const deep = Y / (to2 || 1), tongue = Math.hypot(u / 0.62, (deep - 1.02) / 0.5) < 1, teeth2 = deep < 0.2 && to2 > H2 * 0.3 && Math.abs(u) < 0.78, c2 = teeth2 ? [246, 242, 236] : tongue ? [206, 74, 92] : [54, 10, 22], edge = Math.min(1, Math.min(Y, to2 - Y) / 1.6);
+          const deep = Y / (to2 || 1), tongue = Math.hypot(u / 0.62, (deep - 1.02) / 0.5) < 1, teeth2 = deep < 0.2 && to2 > H3 * 0.3 && Math.abs(u) < 0.78, c2 = teeth2 ? [246, 242, 236] : tongue ? [206, 74, 92] : [54, 10, 22], edge = Math.min(1, Math.min(Y, to2 - Y) / 1.6);
           for (let k2 = 0; k2 < 3; k2++) D[o + k2] = S[o + k2] * (1 - edge) * 0.6 + c2[k2] * edge;
           D[o + 3] = 255;
           continue;
@@ -17470,16 +17475,16 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       return whole;
     };
   }
-  function stage(x2, W3, H2, kind, t9, beat) {
-    const [, a, b, glow2] = STAGES[kind], g = x2.createLinearGradient(0, 0, 0, H2);
+  function stage(x2, W4, H3, kind, t9, beat) {
+    const [, a, b, glow2] = STAGES[kind], g = x2.createLinearGradient(0, 0, 0, H3);
     g.addColorStop(0, a);
     g.addColorStop(1, b);
     x2.fillStyle = g;
-    x2.fillRect(0, 0, W3, H2);
+    x2.fillRect(0, 0, W4, H3);
     x2.save();
     x2.globalCompositeOperation = "lighter";
     for (let i2 = 0; i2 < 4; i2++) {
-      const from = W3 * (0.08 + i2 * 0.28), lean = Math.sin(t9 * (0.5 + i2 * 0.13) + i2 * 1.9) * 0.45, len = H2 * 1.25, spread = W3 * 0.11, ex = from + Math.sin(lean) * len, l = x2.createLinearGradient(from, 0, ex, len);
+      const from = W4 * (0.08 + i2 * 0.28), lean = Math.sin(t9 * (0.5 + i2 * 0.13) + i2 * 1.9) * 0.45, len = H3 * 1.25, spread = W4 * 0.11, ex = from + Math.sin(lean) * len, l = x2.createLinearGradient(from, 0, ex, len);
       l.addColorStop(0, glow2[i2]);
       l.addColorStop(1, "transparent");
       x2.globalAlpha = 0.2 + beat * 0.22;
@@ -17491,23 +17496,23 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       x2.lineTo(ex - spread, len);
       x2.fill();
     }
-    const f = x2.createRadialGradient(W3 / 2, H2 * 1.02, 0, W3 / 2, H2 * 1.02, W3 * 0.6);
+    const f = x2.createRadialGradient(W4 / 2, H3 * 1.02, 0, W4 / 2, H3 * 1.02, W4 * 0.6);
     f.addColorStop(0, glow2[0]);
     f.addColorStop(1, "transparent");
     x2.globalAlpha = 0.35 + beat * 0.3;
     x2.fillStyle = f;
-    x2.fillRect(0, H2 * 0.4, W3, H2 * 0.6);
+    x2.fillRect(0, H3 * 0.4, W4, H3 * 0.6);
     x2.restore();
   }
-  function bits2(x2, W3, H2, kind, t9) {
-    const snow2 = kind === "snow", glow2 = STAGES[kind][3], unit = Math.min(W3, H2);
+  function bits2(x2, W4, H3, kind, t9) {
+    const snow2 = kind === "snow", glow2 = STAGES[kind][3], unit = Math.min(W4, H3);
     x2.save();
     for (let i2 = 0; i2 < (snow2 ? 90 : 46); i2++) {
-      const sp = 0.03 + rnd(i2) * 0.05, y2 = ((rnd(i2 + 90) + t9 * sp * (snow2 ? 1 : -1)) % 1 + 1) % 1, px = (rnd(i2 + 200) + Math.sin(t9 * 0.6 + i2) * 0.015) * W3;
+      const sp = 0.03 + rnd(i2) * 0.05, y2 = ((rnd(i2 + 90) + t9 * sp * (snow2 ? 1 : -1)) % 1 + 1) % 1, px = (rnd(i2 + 200) + Math.sin(t9 * 0.6 + i2) * 0.015) * W4;
       x2.globalAlpha = snow2 ? 0.5 + rnd(i2 + 4) * 0.45 : 0.25 + 0.5 * Math.abs(Math.sin(t9 * 1.6 + i2));
       x2.fillStyle = snow2 ? "#fff" : glow2[i2 % 4];
       x2.beginPath();
-      x2.arc(px, y2 * H2, unit * (snow2 ? 22e-4 + rnd(i2 + 7) * 4e-3 : 16e-4 + rnd(i2 + 7) * 28e-4), 0, 7);
+      x2.arc(px, y2 * H3, unit * (snow2 ? 22e-4 + rnd(i2 + 7) * 4e-3 : 16e-4 + rnd(i2 + 7) * 28e-4), 0, 7);
       x2.fill();
     }
     x2.restore();
@@ -17522,40 +17527,40 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
     return out;
   }
   function drawMoment(canvas4, mouthAt, pic, heard, set, t9) {
-    const x2 = canvas4.getContext("2d"), W3 = canvas4.width, H2 = canvas4.height, f = Math.max(0, Math.min(heard.frames - 1, Math.round(t9 * FPS))), line3 = set.marks?.length ? lineAt(set.marks, t9) : null, who0 = singer(line3, set, heard, t9), sings = who0 === "lead" || who0 === "both", beat = heard.beat[f], open3 = sings ? Math.min(1, heard.open[f] * set.moves) : 0, face2 = mouthAt(open3, heard.wide[f]);
+    const x2 = canvas4.getContext("2d"), W4 = canvas4.width, H3 = canvas4.height, f = Math.max(0, Math.min(heard.frames - 1, Math.round(t9 * FPS))), line3 = set.marks?.length ? lineAt(set.marks, t9) : null, who0 = singer(line3, set, heard, t9), sings = who0 === "lead" || who0 === "both", beat = heard.beat[f], open3 = sings ? Math.min(1, heard.open[f] * set.moves) : 0, face2 = mouthAt(open3, heard.wide[f]);
     x2.globalAlpha = 1;
-    x2.clearRect(0, 0, W3, H2);
+    x2.clearRect(0, 0, W4, H3);
     if (set.stage === "own" || !set.cut) {
-      const k2 = Math.max(W3 / pic.width, H2 / pic.height) * 1.12;
-      if (!set.blur || set.blur.width !== W3 || set.blur.height !== H2) {
+      const k2 = Math.max(W4 / pic.width, H3 / pic.height) * 1.12;
+      if (!set.blur || set.blur.width !== W4 || set.blur.height !== H3) {
         const b = document.createElement("canvas");
-        b.width = W3;
-        b.height = H2;
+        b.width = W4;
+        b.height = H3;
         const c = b.getContext("2d");
         c.fillStyle = "#0a0420";
-        c.fillRect(0, 0, W3, H2);
-        c.filter = `blur(${Math.round(Math.min(W3, H2) / 28)}px) brightness(.55)`;
-        c.drawImage(pic, (W3 - pic.width * k2) / 2, (H2 - pic.height * k2) / 2, pic.width * k2, pic.height * k2);
+        c.fillRect(0, 0, W4, H3);
+        c.filter = `blur(${Math.round(Math.min(W4, H3) / 28)}px) brightness(.55)`;
+        c.drawImage(pic, (W4 - pic.width * k2) / 2, (H3 - pic.height * k2) / 2, pic.width * k2, pic.height * k2);
         set.blur = b;
       }
       x2.drawImage(set.blur, 0, 0);
-      const s = Math.min(W3 / pic.width, H2 / pic.height), z2 = 1 + 0.012 * beat + 0.012 * Math.sin(t9 * 0.7), w = pic.width * s, h2 = pic.height * s;
+      const s = Math.min(W4 / pic.width, H3 / pic.height), z2 = 1 + 0.012 * beat + 0.012 * Math.sin(t9 * 0.7), w = pic.width * s, h2 = pic.height * s;
       x2.save();
       x2.beginPath();
-      x2.rect((W3 - w) / 2, (H2 - h2) / 2, w, h2);
+      x2.rect((W4 - w) / 2, (H3 - h2) / 2, w, h2);
       x2.clip();
-      x2.translate(W3 / 2, H2 / 2);
+      x2.translate(W4 / 2, H3 / 2);
       x2.rotate(Math.sin(t9 * 1.1) * 6e-3);
       x2.scale(z2 * 1.02, z2 * 1.02);
       x2.drawImage(face2, -w / 2, -h2 / 2, w, h2);
       x2.restore();
     } else if (["concert", "castle", "city", "town", "village"].includes(set.stage) && set.band) {
       const whoAt = (s) => singer(set.marks?.length ? lineAt(set.marks, s) : null, set, heard, s);
-      drawConcert(x2, W3, H2, t9, { place: set.stage, band: set.band, heard, f, lead: { face: face2, pic, box: set.box, desk: set.desk, mouth: set.mouth }, open: open3, wide: heard.wide[f], who: whoAt(t9), whoAt, moves: set.moves, end: heard.seconds || 1e9 });
+      drawConcert(x2, W4, H3, t9, { place: set.stage, band: set.band, heard, f, lead: { face: face2, pic, box: set.box, desk: set.desk, mouth: set.mouth }, open: open3, wide: heard.wide[f], who: whoAt(t9), whoAt, moves: set.moves, end: heard.seconds || 1e9 });
     } else {
-      stage(x2, W3, H2, set.stage, t9, beat);
-      const [bx, by2, bw, bh] = set.box || [0, 0, pic.width, pic.height], s = Math.min(W3 * (set.desk ? 1.04 : 0.94) / bw, H2 * (set.desk ? 0.98 : 0.92) / bh), cx = W3 / 2, y2 = set.desk ? H2 * 1.015 : H2 * 0.975;
-      bits2(x2, W3, H2, set.stage, t9);
+      stage(x2, W4, H3, set.stage, t9, beat);
+      const [bx, by2, bw, bh] = set.box || [0, 0, pic.width, pic.height], s = Math.min(W4 * (set.desk ? 1.04 : 0.94) / bw, H3 * (set.desk ? 0.98 : 0.92) / bh), cx = W4 / 2, y2 = set.desk ? H3 * 1.015 : H3 * 0.975;
+      bits2(x2, W4, H3, set.stage, t9);
       x2.save();
       x2.translate(cx, y2);
       x2.rotate(Math.sin(t9 * 1.7) * (set.desk ? 0.012 : 0.026));
@@ -17568,20 +17573,20 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
     caption();
     function caption() {
       if (!set.words || !line3?.text) return;
-      const unit = Math.min(W3, H2), size = Math.round(unit * 0.062);
+      const unit = Math.min(W4, H3), size = Math.round(unit * 0.062);
       x2.save();
       x2.font = `700 ${size}px Hind, system-ui, sans-serif`;
       x2.textAlign = "center";
       x2.lineJoin = "round";
-      const rows = wrap2(x2, line3.text, W3 * 0.88), up3 = Math.min(1, (t9 - line3.t) / 0.18);
+      const rows = wrap2(x2, line3.text, W4 * 0.88), up3 = Math.min(1, (t9 - line3.t) / 0.18);
       x2.globalAlpha = Math.max(0, up3);
       rows.forEach((r, i2) => {
-        const y2 = H2 - unit * 0.07 - (rows.length - 1 - i2) * size * 1.18 + (1 - up3) * 10;
+        const y2 = H3 - unit * 0.07 - (rows.length - 1 - i2) * size * 1.18 + (1 - up3) * 10;
         x2.lineWidth = size * 0.2;
         x2.strokeStyle = "rgba(12,2,34,.9)";
-        x2.strokeText(r, W3 / 2, y2);
+        x2.strokeText(r, W4 / 2, y2);
         x2.fillStyle = { back: "#ffd45e", a: "#ff9ad2", b: "#8ff2f6", c: "#ffd45e" }[line3.who] || "#fff";
-        x2.fillText(r, W3 / 2, y2);
+        x2.fillText(r, W4 / 2, y2);
       });
       x2.restore();
     }
@@ -18044,9 +18049,9 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
   __export(documents_exports, {
     default: () => documents_default
   });
-  async function documents_default({ id }) {
-    if (!id) return library({ kind: "document", route: "documents", title: "Documents", ic: "doc", formats: [["docx", "Word (.docx)"], ["html", "web page (.html)"], ["md", "Markdown (.md)"], ["txt", "text (.txt)"]], blurb: "Letters, reports and notes that you can export to Word.", blank: () => ({ html: "" }) });
-    const doc = id === "new" ? await createNew("document", "documents", { html: "" }) : await api("GET", "/items/" + id);
+  async function documents_default({ id: id2 }) {
+    if (!id2) return library({ kind: "document", route: "documents", title: "Documents", ic: "doc", formats: [["docx", "Word (.docx)"], ["html", "web page (.html)"], ["md", "Markdown (.md)"], ["txt", "text (.txt)"]], blurb: "Letters, reports and notes that you can export to Word.", blank: () => ({ html: "" }) });
+    const doc = id2 === "new" ? await createNew("document", "documents", { html: "" }) : await api("GET", "/items/" + id2);
     const page2 = h("div", { class: "paper md", contenteditable: "true", role: "textbox", "aria-multiline": "true", "aria-label": "Document text", "data-ph": "Start typing, or ask Claddy to write a first draft.", innerHTML: cleanHtml(doc.data.html || "") });
     const title3 = h("input", { class: "titlein", value: doc.title, "aria-label": "Document name", maxlength: 120 }), words = h("span", { class: "soft small" });
     const count = () => {
@@ -18088,7 +18093,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       style2.value = b ? b.nodeName.toLowerCase() : "p";
     };
     document.addEventListener("selectionchange", sel);
-    const write3 = async (ask4) => {
+    const write4 = async (ask4) => {
       const before = page2.innerHTML, has2 = page2.innerText.trim(), out = await assist2("document", has2 ? `Here is the current document:
 ${cleanHtml(before)}
 
@@ -18122,7 +18127,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
         "div",
         { class: "wrap" },
         h("div", { class: "row noprint" }, h("a", { class: "btn small", href: "#/documents" }, "All documents"), h("div", { class: "grow" }, title3), words, save2.el, exp),
-        h("div", { class: "noprint stack" }, needsAI(), askBox("Ask Claddy to write or change this document, for example: a cover letter for a bakery job", "Write it", write3)),
+        h("div", { class: "noprint stack" }, needsAI(), askBox("Ask Claddy to write or change this document, for example: a cover letter for a bakery job", "Write it", write4)),
         h("div", { class: "panel docpanel" }, h("div", { class: "toolbar noprint", role: "toolbar", "aria-label": "Formatting" }, style2, tool("Bold", "bold", () => cmd("bold")), tool("Italic", "italic", () => cmd("italic")), tool("Underline", "underline", () => cmd("underline")), tool("Bullet list", "ul", () => cmd("insertUnorderedList")), tool("Numbered list", "ol", () => cmd("insertOrderedList")), tool("Quote", "quote", () => cmd("formatBlock", "blockquote")), tool("Table", "table", table), tool("Undo", "undo", () => cmd("undo")), !embedded && tool("Print or save as PDF", "print", () => print())), page2)
       ),
       async destroy() {
@@ -18520,7 +18525,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
         result.append(h("div", { class: "row tight" }, btn("Regenerate", "retry", make, "go small", { title: "Paint the same thing again" })), h("p", { class: "soft small" }, `${parts.length > 1 ? `Check it shows everything you asked for: ${parts.join(", ")}. ` : ""}Every painting comes out different, so press Regenerate if something is missing or a shape looks wrong.`));
       }
     }
-    async function better(id, url, name, source = "image") {
+    async function better(id2, url, name, source = "image") {
       if (stop) return toast("Please wait for this picture to finish first.", "info");
       if (canAi) {
         tabs.set("ai");
@@ -18650,25 +18655,25 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     let img = null;
     const s = { size: "Square 1080 x 1080", a: "#5b1ce0", b: "#ff4fd8", angle: 45, head: "Your headline", sub: "Add a second line here", colour: "#ffffff", scale: 9, y: 50, align: "center", bright: 100, contrast: 100, sat: 100, hue: 0, blur: 0, shade: 25 };
     function draw2() {
-      const [w, H2] = img && s.size === "Same as picture" ? [img.width, img.height] : SIZES[s.size];
+      const [w, H3] = img && s.size === "Same as picture" ? [img.width, img.height] : SIZES[s.size];
       if (cv.width !== w) cv.width = w;
-      if (cv.height !== H2) cv.height = H2;
+      if (cv.height !== H3) cv.height = H3;
       x2.setTransform(1, 0, 0, 1, 0, 0);
       x2.filter = "none";
-      x2.clearRect(0, 0, w, H2);
-      const r = s.angle * Math.PI / 180, L2 = Math.abs(w * Math.cos(r)) + Math.abs(H2 * Math.sin(r)), dx = Math.cos(r) * L2 / 2, dy = Math.sin(r) * L2 / 2, g = x2.createLinearGradient(w / 2 - dx, H2 / 2 - dy, w / 2 + dx, H2 / 2 + dy);
+      x2.clearRect(0, 0, w, H3);
+      const r = s.angle * Math.PI / 180, L2 = Math.abs(w * Math.cos(r)) + Math.abs(H3 * Math.sin(r)), dx = Math.cos(r) * L2 / 2, dy = Math.sin(r) * L2 / 2, g = x2.createLinearGradient(w / 2 - dx, H3 / 2 - dy, w / 2 + dx, H3 / 2 + dy);
       g.addColorStop(0, s.a);
       g.addColorStop(1, s.b);
       x2.fillStyle = g;
-      x2.fillRect(0, 0, w, H2);
+      x2.fillRect(0, 0, w, H3);
       if (img) {
-        const k2 = Math.max(w / img.width, H2 / img.height) * (s.blur ? 1 + s.blur / 200 : 1);
+        const k2 = Math.max(w / img.width, H3 / img.height) * (s.blur ? 1 + s.blur / 200 : 1);
         x2.filter = `brightness(${s.bright}%) contrast(${s.contrast}%) saturate(${s.sat}%) hue-rotate(${s.hue}deg)${s.blur ? ` blur(${s.blur}px)` : ""}`;
-        x2.drawImage(img, (w - img.width * k2) / 2, (H2 - img.height * k2) / 2, img.width * k2, img.height * k2);
+        x2.drawImage(img, (w - img.width * k2) / 2, (H3 - img.height * k2) / 2, img.width * k2, img.height * k2);
         x2.filter = "none";
         if (s.shade) {
           x2.fillStyle = `rgba(0,0,0,${s.shade / 100})`;
-          x2.fillRect(0, 0, w, H2);
+          x2.fillRect(0, 0, w, H3);
         }
       }
       x2.fillStyle = s.colour;
@@ -18690,8 +18695,8 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
         }
         return o;
       };
-      const h1 = Math.min(w, H2) * s.scale / 100, h2 = h1 * 0.45, A2 = s.head.trim() ? wrap3(s.head, h1, 700) : [], B2 = s.sub.trim() ? wrap3(s.sub, h2, 500) : [], tot = A2.length * h1 * 1.1 + B2.length * h2 * 1.35;
-      let y2 = H2 * s.y / 100 - tot / 2;
+      const h1 = Math.min(w, H3) * s.scale / 100, h2 = h1 * 0.45, A2 = s.head.trim() ? wrap3(s.head, h1, 700) : [], B2 = s.sub.trim() ? wrap3(s.sub, h2, 500) : [], tot = A2.length * h1 * 1.1 + B2.length * h2 * 1.35;
+      let y2 = H3 * s.y / 100 - tot / 2;
       x2.font = `700 ${h1}px Hind, sans-serif`;
       for (const l of A2) {
         x2.fillText(l, tx, y2 + h1 * 0.6);
@@ -18855,8 +18860,8 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
   __export(live_exports, {
     default: () => live_default
   });
-  async function live_default({ id, q: q2 }) {
-    let proj = id ? await api("GET", "/projects/" + id) : null, conv = proj?.conversationId ? await api("GET", "/conversations/" + proj.conversationId) : null;
+  async function live_default({ id: id2, q: q2 }) {
+    let proj = id2 ? await api("GET", "/projects/" + id2) : null, conv = proj?.conversationId ? await api("GET", "/conversations/" + proj.conversationId) : null;
     const pending = store.pending;
     store.pending = null;
     let page2 = "index.html", device = "desktop", tab = "preview", open3 = null, gone = false, reloadT;
@@ -18904,16 +18909,16 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
       await sync(true);
     }
     const frame = h("iframe", { title: "Live preview of your project", sandbox: SANDBOX }), shell = h("div", { class: "device" }, frame), stage3 = h("div", { class: "stage" }, shell);
-    const fit3 = () => {
-      const [w, ht2] = SIZES2[device], W3 = stage3.clientWidth, H2 = stage3.clientHeight;
-      if (!W3 || !H2) return;
+    const fit4 = () => {
+      const [w, ht2] = SIZES2[device], W4 = stage3.clientWidth, H3 = stage3.clientHeight;
+      if (!W4 || !H3) return;
       const b = device === "desktop" ? 8 : 20;
-      const vw = device === "desktop" ? Math.max(w, W3 - b) : w, k2 = device === "desktop" ? (W3 - b) / vw : Math.min(1, (W3 - b) / vw, (H2 - b) / ht2), vh = device === "desktop" ? (H2 - b) / k2 : ht2;
+      const vw = device === "desktop" ? Math.max(w, W4 - b) : w, k2 = device === "desktop" ? (W4 - b) / vw : Math.min(1, (W4 - b) / vw, (H3 - b) / ht2), vh = device === "desktop" ? (H3 - b) / k2 : ht2;
       Object.assign(frame.style, { width: vw + "px", height: vh + "px", transform: `scale(${k2})` });
       Object.assign(shell.style, { width: vw * k2 + b + "px", height: vh * k2 + b + "px" });
       shell.className = "device " + device;
     };
-    const ro2 = new ResizeObserver(fit3);
+    const ro2 = new ResizeObserver(fit4);
     ro2.observe(stage3);
     const reload = (ms2 = 0) => {
       clearTimeout(reloadT);
@@ -19107,7 +19112,7 @@ ${problems.join("\n")}`);
     }, "Preview or code");
     const devices = seg([["desktop", "Desktop", "desktop"], ["tablet", "Tablet", "tablet"], ["mobile", "Mobile", "mobile"]], "desktop", (v) => {
       device = v;
-      fit3();
+      fit4();
     }, "Screen size");
     const tools = h("div", { class: "devbar" }, devices, h("i"), h("div", { class: "seg" }, h("button", { type: "button", onclick: () => {
       page2 = "index.html";
@@ -19131,7 +19136,7 @@ ${problems.join("\n")}`);
     const setView = (v) => {
       grid.dataset.view = v;
       views.set(v);
-      requestAnimationFrame(fit3);
+      requestAnimationFrame(fit4);
     };
     const hero = h("div", { class: "hero" }, h("img", { class: "dragon", src: CLADDY_IMG['claddy-hero.webp'], alt: "Claddy the purple dragon giving a thumbs up", width: 1389, height: 433 }), h("div", { class: "htext" }, h("p", { class: "hbig" }, "Build · Create · Preview · Refine"), h("p", {}, "Chat with Claddy AI and see your work build in real time.")), h("a", { class: "btn big homeb", href: "#/home" }, icon("home"), "Back to Home"));
     function draw2() {
@@ -19146,7 +19151,7 @@ ${problems.join("\n")}`);
         pname.textContent = proj.name;
         drawTree();
       }
-      fit3();
+      fit4();
     }
     async function sync(reopen) {
       proj = await api("GET", "/projects/" + proj.id);
@@ -19167,7 +19172,7 @@ ${problems.join("\n")}`);
       cls: "livepage",
       el: h("div", { class: "live" }, hero, h("div", { class: "viewsw" }, views), grid),
       ready() {
-        fit3();
+        fit4();
         if (proj) reload();
         chat2.down();
         if (q2.get("deliver") && proj) deliver(proj);
@@ -19756,9 +19761,9 @@ ${s}`;
     await saved();
     return { ...r, settings: TEST };
   }
-  async function keepSong(id, song) {
-    const row = T.uploads.get(id);
-    put("uploads", id, { ...row, song });
+  async function keepSong(id2, song) {
+    const row = T.uploads.get(id2);
+    put("uploads", id2, { ...row, song });
     await saved();
   }
   var MUSIC_AT, MOODS, VOICES, VOCALS, LENGTHS, TEMPOS, ENERGY, SECTIONS, LAYOUT, wait2, stopped2, fail3, up2, hasMusic, musicUp, TAG2, sung, fits, clock2, COPY, NO2, STAGE2, stage2, makeSong, TEST, songs, soundOf;
@@ -19808,14 +19813,14 @@ ${s}`;
           for (const [k2, v] of Object.entries(req)) body.append(k2, String(v));
           body.append("src_audio", new File([from], "song.mp3", { type: "audio/mpeg" }));
         }
-        const { task_id: id } = await call3("/release_task", body, signal);
-        if (!id) throw fail3("The music program did not start the song.");
+        const { task_id: id2 } = await call3("/release_task", body, signal);
+        if (!id2) throw fail3("The music program did not start the song.");
         let lost = 0;
         for (; ; ) {
           if (signal?.aborted) throw stopped2();
           let q2;
           try {
-            [q2] = await call3("/query_result", { task_id_list: [id] }, signal);
+            [q2] = await call3("/query_result", { task_id_list: [id2] }, signal);
             lost = 0;
           } catch (e) {
             if (e.name === "AbortError") throw e;
@@ -19838,7 +19843,7 @@ ${s}`;
             return { blob, seconds: await real2(blob, seconds || 30), took: Math.max(1, Math.round((Date.now() - began) / 1e3)), seed, prompt };
           }
           if (q2?.status === 2 || q2?.status === 1 && !r.file) {
-            const why2 = String(r.error || (await call3(`/claddy/why?id=${encodeURIComponent(id)}`, void 0, signal).catch(() => null))?.why || "no song came back");
+            const why2 = String(r.error || (await call3(`/claddy/why?id=${encodeURIComponent(id2)}`, void 0, signal).catch(() => null))?.why || "no song came back");
             console.error("[music]", why2);
             up2 = !/connection/i.test(why2);
             throw fail3(/memory|alloc|cuda/i.test(why2) ? "The graphics card ran out of memory. Close the FLUX window and other big programs, then try a shorter song." : "The music program could not finish that song. Please try again.", "music", why2.slice(0, 200));
@@ -19849,8 +19854,8 @@ ${s}`;
       });
       TEST = { title: "Morning Light", lyrics: "[Verse 1]\nThe kettle sings, the curtains part\nA little sunshine starts my heart\n\n[Chorus]\nGood morning light, come dance with me\nWe are as bright as we can be", genres: ["Pop"], mood: "Happy", voice: "female", vocal: "clear", instruments: ["Piano", "Drums"], length: 30, tempo: "upbeat", energy: "medium", extra: "" };
       songs = () => [...T.uploads.values()].filter((u) => u.song).sort((a, b) => b.created - a.created);
-      soundOf = (id) => {
-        const d = blobs.get(T.uploads.get(id)?.blob);
+      soundOf = (id2) => {
+        const d = blobs.get(T.uploads.get(id2)?.blob);
         return d instanceof Blob ? d : new Blob([d], { type: "audio/mpeg" });
       };
     }
@@ -19978,8 +19983,8 @@ ${s}`;
         }
         return { n, lost };
       });
-      markRemoved = (id) => inTurn(async () => {
-        const { box: box2, all } = await known(), d = all.get(id);
+      markRemoved = (id2) => inTurn(async () => {
+        const { box: box2, all } = await known(), d = all.get(id2);
         if (d) await note2(box2, { ...d, removed: true });
       });
     }
@@ -20472,8 +20477,8 @@ ${after}` : ""));
     let song = null, sound = null, heard = null, char = null, pic = null, face2 = null, stop = null, raf = 0, tapping = null, words = false, wanted = 0;
     const player2 = new Audio();
     player2.preload = "auto";
-    const songNote = h("p", { class: "soft small", role: "status" }), all = songs(), songPick = select([["", all.length ? "Choose a song" : "No songs yet"], ...all.map((u) => [u.id, title2(u)])], "", (id) => {
-      const u = all.find((x2) => x2.id === id);
+    const songNote = h("p", { class: "soft small", role: "status" }), all = songs(), songPick = select([["", all.length ? "Choose a song" : "No songs yet"], ...all.map((u) => [u.id, title2(u)])], "", (id2) => {
+      const u = all.find((x2) => x2.id === id2);
       if (u) useSong({ id: u.id, name: title2(u), blob: soundOf(u.id), lyrics: u.song.settings.voice === "none" ? "" : u.song.settings.lyrics || "", marks: u.song.marks || [] });
     });
     async function useSong(s) {
@@ -20544,7 +20549,7 @@ ${after}` : ""));
       pic = char.plain;
       await dress();
       drawThumbs();
-      fit3();
+      fit4();
     }
     async function dress() {
       picNote.textContent = "";
@@ -20603,7 +20608,7 @@ ${after}` : ""));
       set.blur = null;
       paint3();
     }
-    function fit3() {
+    function fit4() {
       mw.sync();
       mh.sync();
       mt2.sync();
@@ -20944,9 +20949,9 @@ ${after}` : ""));
     else el.append(t9, h("hr"), h("div", { class: "cols" }, pts(s.body), l === "two" && pts(s.body2), l === "image" && (s.image ? h("img", { src: fileUrl(s.image), alt: s.title || "Slide picture" }) : h("div", { class: "nopic" }, "Picture"))));
     return el;
   }
-  async function presentations_default({ id }) {
-    if (!id) return library({ kind: "presentation", route: "presentations", title: "Presentations", ic: "slides", formats: [["pptx", "PowerPoint (.pptx)"]], blurb: "Slides you can present here or export to PowerPoint.", blank });
-    const it2 = id === "new" ? await createNew("presentation", "presentations", blank()) : await api("GET", "/items/" + id);
+  async function presentations_default({ id: id2 }) {
+    if (!id2) return library({ kind: "presentation", route: "presentations", title: "Presentations", ic: "slides", formats: [["pptx", "PowerPoint (.pptx)"]], blurb: "Slides you can present here or export to PowerPoint.", blank });
+    const it2 = id2 === "new" ? await createNew("presentation", "presentations", blank()) : await api("GET", "/items/" + id2);
     let d = { ...blank(), ...it2.data }, n = 0;
     if (!d.slides.length) d.slides = blank().slides;
     const title3 = h("input", { class: "titlein", value: it2.title, "aria-label": "Presentation name", maxlength: 120 }), strip = h("div", { class: "strip", "aria-label": "Slides" }), stage3 = h("div", { class: "sstage" }), form = h("div", { class: "stack" });
@@ -21334,7 +21339,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 31 December 2026, update 23"),
+      h("p", { class: "muted" }, "Claddy version: 31 December 2026, update 24"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy2(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -21395,15 +21400,15 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     }
     return { title: f.name.replace(/\.\w+$/, ""), rows: parseCsv(await f.text()) };
   }
-  async function spreadsheets_default({ id }) {
-    if (!id) return library({ kind: "spreadsheet", route: "spreadsheets", title: "Spreadsheets", ic: "sheet", formats: [["xlsx", "Excel (.xlsx)"], ["csv", "CSV (.csv)"]], blurb: "Tables with real formulas that you can export to Excel.", blank: () => ({ rows: [] }), extra: [btn("Open Excel or CSV", "upload", busy2(async () => {
+  async function spreadsheets_default({ id: id2 }) {
+    if (!id2) return library({ kind: "spreadsheet", route: "spreadsheets", title: "Spreadsheets", ic: "sheet", formats: [["xlsx", "Excel (.xlsx)"], ["csv", "CSV (.csv)"]], blurb: "Tables with real formulas that you can export to Excel.", blank: () => ({ rows: [] }), extra: [btn("Open Excel or CSV", "upload", busy2(async () => {
       const r = await importFile();
       if (!r) return;
       const i2 = await api("POST", "/items", { kind: "spreadsheet", title: r.title, data: { rows: r.rows } });
       refreshMe();
       go("#/spreadsheets/" + i2.id);
     }))] });
-    const it2 = id === "new" ? await createNew("spreadsheet", "spreadsheets", { rows: [] }) : await api("GET", "/items/" + id);
+    const it2 = id2 === "new" ? await createNew("spreadsheet", "spreadsheets", { rows: [] }) : await api("GET", "/items/" + id2);
     let rows = (it2.data.rows || []).map((r) => r.map(str)), cur = [0, 0], end = [0, 0], editing = false, shown = 0, limit = 300;
     const undo = [];
     const title3 = h("input", { class: "titlein", value: it2.title, "aria-label": "Spreadsheet name", maxlength: 120 }), table = h("table", { class: "grid", role: "grid", "aria-label": "Spreadsheet", tabindex: "0" }), ref = h("span", { class: "cellref" }), bar = h("input", { class: "fbar", "aria-label": "Cell contents or formula", placeholder: "Type a value, or a formula such as =SUM(A1:A5)", autocomplete: "off", spellcheck: "false" }), info = h("span", { class: "soft small" }), more = btn("Show more rows", null, () => {
@@ -21714,6 +21719,536 @@ Request: ${t9}` : t9));
     }
   });
 
+  // ../claddy-online/js/online/storyboard.js
+  function splitStory(text2) {
+    const tidy3 = (l) => l.map((s) => s.replace(/\s+/g, " ").replace(/^(?:scene\s*)?\d+\s*[.):-]\s*/i, "").trim()).filter(Boolean);
+    let parts = tidy3(text2.split(/\n\s*\n/));
+    if (parts.length < 2) parts = tidy3(text2.split("\n"));
+    if (parts.length < 2) {
+      const s = (parts[0] || "").match(/[^.!?]+(?:[.!?]+["'”’)]*|$)/g) || [];
+      parts = [];
+      for (let i2 = 0; i2 < s.length; i2 += 2) parts.push((s[i2] + (s[i2 + 1] || "")).trim());
+    }
+    return parts.map((p2) => p2.slice(0, 600));
+  }
+  function fit3(x2, text2, w, h2, size, weight, least = 12) {
+    for (let s = size; ; s -= 1) {
+      x2.font = `${weight} ${s}px ${FONT2}`;
+      const rows = [];
+      for (const para of text2.split("\n")) {
+        let l = "";
+        for (let word of para.split(/\s+/)) {
+          while (x2.measureText(word).width > w && word.length > 1) {
+            let n = word.length;
+            while (n > 1 && x2.measureText(word.slice(0, n)).width > w) n--;
+            if (l) {
+              rows.push(l);
+              l = "";
+            }
+            rows.push(word.slice(0, n));
+            word = word.slice(n);
+          }
+          if (l && x2.measureText(`${l} ${word}`).width > w) {
+            rows.push(l);
+            l = word;
+          } else l = l ? `${l} ${word}` : word;
+        }
+        rows.push(l);
+      }
+      if (rows.length * s * 1.32 <= h2 || s <= least) return { rows, s, h: rows.length * s * 1.32 };
+    }
+  }
+  function picture2(x2, img, X3, Y, w, h2) {
+    x2.save();
+    x2.beginPath();
+    x2.roundRect(X3, Y, w, h2, 18);
+    x2.fillStyle = "#efe8fb";
+    x2.fill();
+    x2.clip();
+    if (img) {
+      const k2 = Math.max(w / img.width, h2 / img.height);
+      x2.drawImage(img, X3 + (w - img.width * k2) / 2, Y + (h2 - img.height * k2) / 2, img.width * k2, img.height * k2);
+    } else {
+      x2.fillStyle = "#8f7bb8";
+      x2.font = `600 28px ${FONT2}`;
+      x2.textAlign = "center";
+      x2.fillText("No picture yet", X3 + w / 2, Y + h2 / 2 + 8);
+    }
+    x2.restore();
+    x2.beginPath();
+    x2.roundRect(X3, Y, w, h2, 18);
+    x2.strokeStyle = "#cbb8ec";
+    x2.lineWidth = 3;
+    x2.stroke();
+  }
+  async function storyPdf(board, pics) {
+    await Promise.all(["400", "600", "700"].map((w) => document.fonts.load(`${w} 40px Hind`))).catch(() => {
+    });
+    const scenes = board.scenes.filter((s) => s.text.trim() || s.said.trim() || s.pic), jpgs = [], c = document.createElement("canvas");
+    c.width = W3;
+    c.height = H2;
+    const x2 = c.getContext("2d"), title3 = board.title.trim() || "My storyboard", keep2 = async () => jpgs.push(new Uint8Array(await (await toFile(c, "jpg", 0.9)).arrayBuffer()));
+    {
+      const g = x2.createLinearGradient(0, 0, W3, H2);
+      g.addColorStop(0, "#3a0d86");
+      g.addColorStop(1, "#12042f");
+      x2.fillStyle = g;
+      x2.fillRect(0, 0, W3, H2);
+      const first = scenes.find((s) => s.pic), img = first && await pics(first);
+      if (img) picture2(x2, img, W3 / 2 - 480, 90, 960, 540);
+      const top = img ? 680 : 380;
+      let y2 = write3(x2, fit3(x2, title3, W3 - 260, 230, 100, 700, 40), W3 / 2, top, "#ffffff", 700, "center");
+      x2.fillStyle = "#ffc44d";
+      x2.fillRect(W3 / 2 - 90, y2 + 26, 180, 7);
+      y2 = write3(x2, { rows: ["Storyboard"], s: 44, h: 58 }, W3 / 2, y2 + 48, "#ffd98a", 600, "center");
+      if (board.by.trim()) y2 = write3(x2, fit3(x2, `Story by ${board.by.trim()}`, W3 - 300, 60, 40, 600, 20), W3 / 2, y2 + 12, "#ffffff", 600, "center");
+      write3(x2, { rows: [`${scenes.length} ${scenes.length === 1 ? "scene" : "scenes"}, ${(/* @__PURE__ */ new Date()).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`], s: 30, h: 40 }, W3 / 2, y2 + 12, "#d9c8ff", 400, "center");
+      await keep2();
+    }
+    const pages = Math.ceil(scenes.length / 2);
+    for (let p2 = 0; p2 < pages; p2++) {
+      x2.fillStyle = "#ffffff";
+      x2.fillRect(0, 0, W3, H2);
+      x2.fillStyle = "#5b1ab8";
+      x2.fillRect(0, 0, W3, 14);
+      for (let i2 = 0; i2 < 2; i2++) {
+        const n = p2 * 2 + i2, s = scenes[n];
+        if (!s) continue;
+        const Y = 60 + i2 * 570, tx = 1010, tw = W3 - tx - 70;
+        picture2(x2, s.pic ? await pics(s) : null, 70, Y, 890, 501);
+        write3(x2, { rows: [`Scene ${n + 1}`], s: 42, h: 55 }, tx, Y - 4, "#5b1ab8", 700);
+        x2.fillStyle = "#ffc44d";
+        x2.fillRect(tx, Y + 62, 90, 6);
+        const end = write3(x2, fit3(x2, s.text.trim() || " ", tw, s.said.trim() ? 265 : 410, 32, 400), tx, Y + 84, "#231a38", 400);
+        if (s.said.trim()) {
+          const f = fit3(x2, s.said.trim(), tw - 40, 120, 29, 600);
+          x2.fillStyle = "#f3ecff";
+          x2.beginPath();
+          x2.roundRect(tx, end + 14, tw, f.h + 28, 14);
+          x2.fill();
+          write3(x2, f, tx + 20, end + 26, "#4a1596", 600);
+        }
+      }
+      write3(x2, fit3(x2, title3, W3 - 400, 34, 24, 600, 14), 70, H2 - 46, "#6d5d8c", 600);
+      write3(x2, { rows: [`Page ${p2 + 1} of ${pages}`], s: 24, h: 30 }, W3 - 70, H2 - 46, "#6d5d8c", 600, "right");
+      await keep2();
+    }
+    return pdf(jpgs);
+  }
+  function pdf(jpgs) {
+    const te2 = new TextEncoder(), out = [], xref = [];
+    let at2 = 0;
+    const put3 = (d) => {
+      const b = typeof d === "string" ? te2.encode(d) : d;
+      out.push(b);
+      at2 += b.length;
+    }, obj = (n2, ...d) => {
+      xref[n2] = at2;
+      put3(`${n2} 0 obj
+`);
+      d.forEach(put3);
+      put3("\nendobj\n");
+    }, draw2 = "q 841.89 0 0 595.28 0 0 cm /P Do Q", N = jpgs.length;
+    put3("%PDF-1.4\n");
+    obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    obj(2, `<< /Type /Pages /Kids [${jpgs.map((_2, i2) => `${4 + i2 * 2} 0 R`).join(" ")}] /Count ${N} >>`);
+    obj(3, `<< /Length ${draw2.length} >>
+stream
+${draw2}
+endstream`);
+    jpgs.forEach((j, i2) => {
+      obj(4 + i2 * 2, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /P ${5 + i2 * 2} 0 R >> >> /Contents 3 0 R >>`);
+      obj(5 + i2 * 2, `<< /Type /XObject /Subtype /Image /Width ${W3} /Height ${H2} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${j.length} >>
+stream
+`, j, "\nendstream");
+    });
+    const start3 = at2, n = 4 + N * 2;
+    put3(`xref
+0 ${n}
+0000000000 65535 f 
+${xref.slice(1).map((o) => `${String(o).padStart(10, "0")} 00000 n 
+`).join("")}trailer
+<< /Size ${n} /Root 1 0 R >>
+startxref
+${start3}
+%%EOF
+`);
+    return new Blob(out, { type: "application/pdf" });
+  }
+  var MOST, LOOKS2, id, newScene, newBoard, loadBoards, saveBoards, EXAMPLE, askScenes, readScenes, scenePrompt, W3, H2, FONT2, write3;
+  var init_storyboard = __esm({
+    "../claddy-online/js/online/storyboard.js"() {
+      init_store();
+      init_designs();
+      MOST = 40;
+      LOOKS2 = ["fantasy", "cartoon", "three", "kids", "digital", "photo", "watercolour", "sketch"];
+      id = () => Math.random().toString(36).slice(2, 10);
+      newScene = (text2 = "", said = "") => ({ id: id(), text: text2, said, pic: null });
+      newBoard = (title3 = "") => ({ id: id(), title: title3, by: "", look: "", style: "fantasy", scenes: [newScene()], made: Date.now() });
+      loadBoards = () => structuredClone(T.meta.get("storyboards") || { now: null, list: [] });
+      saveBoards = (all) => {
+        put("meta", "storyboards", structuredClone(all));
+        return saved();
+      };
+      EXAMPLE = { title: "The Dragon and the Lost Star", look: "A small friendly purple dragon with gold horns and big blue eyes. A girl with red hair and a yellow coat.", scenes: [["Night time. A bright star falls out of the sky and lands behind a dark forest.", ""], ["The little dragon and the girl find the star glowing under an old tree.", "Girl: It wants to go home!"], ["The dragon flies up over the mountains with the girl on his back, holding the star.", "Dragon: Hold on tight!"], ["They put the star back in the sky, and the whole village cheers below.", ""]] };
+      askScenes = (idea) => `Turn this film idea into a storyboard of 6 short scenes, in order, with a beginning, a middle and an end. Write exactly 6 numbered lines, 1. to 6. Each line is one or two plain sentences saying what we see happen. No headings, no notes, nothing else.
+
+Film idea: ${idea}`;
+      readScenes = (answer) => answer.split("\n").map((l) => /^\W*(?:scene\s*)?(\d+)\W+(.+)$/i.exec(l.trim())).filter(Boolean).map((m) => m[2].replace(/\*+/g, "").replace(/\s+/g, " ").trim().slice(0, 600)).filter((t9) => t9.length > 8);
+      scenePrompt = (scene, board) => [scene.text, board.look].map((t9) => t9.trim().replace(/[.\s]+$/, "")).filter(Boolean).join(". ");
+      W3 = 1754;
+      H2 = 1240;
+      FONT2 = "Hind, system-ui, sans-serif";
+      write3 = (x2, f, X3, Y, colour, weight, align = "left") => {
+        x2.font = `${weight} ${f.s}px ${FONT2}`;
+        x2.fillStyle = colour;
+        x2.textAlign = align;
+        x2.textBaseline = "alphabetic";
+        f.rows.forEach((r, i2) => x2.fillText(r, X3, Y + f.s + i2 * f.s * 1.32));
+        return Y + f.h;
+      };
+    }
+  });
+
+  // ../claddy-online/js/pages/storyboard.js
+  var storyboard_exports = {};
+  __export(storyboard_exports, {
+    default: () => storyboard_default
+  });
+  async function storyboard_default() {
+    const all = loadBoards();
+    if (!all.list.length) all.list.push(newBoard());
+    let board = all.list.find((b) => b.id === all.now) || all.list[0];
+    all.now = board.id;
+    let gone = false, stop = null, painting = null;
+    const urls2 = new Map((await api("GET", "/files")).filter((f) => /^image\//.test(f.mime)).map((f) => [f.id, f.url])), picOf = (s) => s.pic && urls2.get(s.pic) || null;
+    const note3 = h("span", { class: "soft small", role: "status" }), save2 = () => saveBoards(all).then(() => {
+      if (!gone) note3.textContent = "Saved";
+    }, (e) => {
+      note3.textContent = "Not saved";
+      oops(e);
+    }), soon = debounce(save2, 400), changed = () => {
+      note3.textContent = "Saving…";
+      soon();
+    };
+    const nameOf2 = (b) => b.title.trim() || "My storyboard", byServer = store.me.services.image === "server", who = () => byServer ? "server" : engine2(hasPainter());
+    if (hasFlux()) await checkFlux();
+    const full = (n = 1) => {
+      if (board.scenes.length + n <= MOST) return false;
+      toast(`A storyboard can have up to ${MOST} scenes.`, "info");
+      return true;
+    }, isBlank = () => board.scenes.every((s) => !s.text.trim() && !s.said.trim() && !s.pic);
+    const top = h("section", { class: "panel stack" }), text2 = (label, key, props, area) => h(area ? "textarea" : "input", { value: board[key], "aria-label": label, oninput: (e) => {
+      board[key] = e.target.value;
+      if (key === "title") {
+        const o = pick3?.selectedOptions[0];
+        if (o) o.textContent = nameOf2(board);
+      }
+      changed();
+    }, ...props });
+    let pick3 = null;
+    const open3 = (b) => {
+      if (stop) return toast("Please wait for the painting to finish, or press Stop.", "info"), drawTop();
+      board = b;
+      all.now = b.id;
+      changed();
+      drawTop();
+      drawScenes();
+    };
+    function drawTop() {
+      pick3 = all.list.length > 1 ? select(all.list.map((b) => [b.id, nameOf2(b)]), board.id, (v) => open3(all.list.find((b) => b.id === v))) : null;
+      top.replaceChildren(
+        h("div", { class: "row" }, h("h2", { class: "grow" }, "1. Your film or story"), note3),
+        ...pick3 ? [field("Storyboard", pick3)] : [],
+        field("Title", text2("Title", "title", { maxlength: 90, placeholder: "For example: The Dragon and the Lost Star" })),
+        field("Story by", text2("Story by", "by", { maxlength: 60, placeholder: "Your name. It goes on the front page." })),
+        field("How does everybody look?", text2("How does everybody look?", "look", { rows: 2, maxlength: 500, placeholder: "For example: a huge red dragon with gold horns, and knights in silver armour" }, true), "Claddy adds this to every picture, so your characters stay as close as he can keep them."),
+        field("Style of the pictures", select(LOOKS2.map((k2) => [k2, STYLES[k2][0]]), board.style, (v) => {
+          board.style = v;
+          changed();
+        })),
+        h(
+          "div",
+          { class: "row" },
+          btn("New storyboard", "plus", () => {
+            if (stop) return open3(board);
+            const b = newBoard();
+            all.list.unshift(b);
+            open3(b);
+          }, "small"),
+          btn("Show me an example", "eye", () => {
+            if (stop) return open3(board);
+            const b = Object.assign(newBoard(EXAMPLE.title), { look: EXAMPLE.look, scenes: EXAMPLE.scenes.map((s) => newScene(...s)) });
+            if (all.list.length === 1 && !board.title.trim() && isBlank()) all.list.length = 0;
+            all.list.unshift(b);
+            open3(b);
+          }, "small"),
+          btn("Delete this storyboard", "trash", async () => {
+            if (stop) return open3(board);
+            if (!await confirmBox("Delete this storyboard?", `"${nameOf2(board)}" and its words will be removed. Its pictures stay in Image Maker.`)) return;
+            all.list = all.list.filter((b) => b !== board);
+            if (!all.list.length) all.list.push(newBoard());
+            open3(all.list[0]);
+          }, "small")
+        )
+      );
+    }
+    const idea = h("textarea", { rows: 4, placeholder: "Write or paste your story here. It can be rough.", "aria-label": "Your story" }), said = h("p", { class: "soft small", role: "status" });
+    function addScenes(list2) {
+      const room = MOST - (isBlank() ? 0 : board.scenes.length), some = list2.slice(0, room).map((t9) => newScene(t9));
+      if (!some.length) return full(1);
+      board.scenes = isBlank() ? some : [...board.scenes, ...some];
+      changed();
+      drawScenes();
+      said.textContent = `${some.length} ${some.length === 1 ? "scene was" : "scenes were"} added below. Change anything you like.`;
+    }
+    const helper = h("section", { class: "panel stack" }, h("h2", {}, "2. Need a hand with the scenes?"), h("p", { class: "soft small" }, "You can skip this and write your scenes in the boxes below."), idea, h(
+      "div",
+      { class: "row" },
+      btn("Split my story into scenes", "scissors", () => {
+        const l = splitStory(idea.value);
+        if (!l.length) {
+          toast("Write or paste your story first.", "info");
+          return idea.focus();
+        }
+        addScenes(l);
+      }),
+      btn("Claddy, think of the scenes", "sparkle", busy2(async () => {
+        if (!idea.value.trim()) {
+          toast("Tell Claddy your idea first. One line is enough.", "info");
+          return idea.focus();
+        }
+        if (!store.me.services.ai) return toast("Claddy's chat brain is not awake yet. Open New Chat to wake him up, or use Split my story into scenes.", "info");
+        if (stop) return toast("Please wait for the painting to finish first.", "info");
+        said.textContent = "Claddy is thinking of the scenes…";
+        let l;
+        try {
+          l = readScenes(await assist2("writing", askScenes(idea.value.trim().slice(0, 2500)), {}));
+        } catch (e) {
+          said.textContent = "";
+          throw e;
+        }
+        if (gone) return;
+        if (l.length < 2) {
+          said.textContent = "Claddy did not give clear scenes that time. Please try again, or use Split my story into scenes.";
+          return;
+        }
+        addScenes(l);
+      }))
+    ), said);
+    const cards = h("div", { class: "scenes" }), bar = h("progress", { max: 1 }), say = h("p", { class: "small", role: "status" }), bad = h("p", { class: "small err", role: "alert", hidden: true }), work = h("div", { class: "stack tightg", hidden: true }, bar, say, h("div", {}, btn("Stop", "stop", () => stop?.abort(), "small"))), needs = h("div"), count = h("h2", { class: "grow" });
+    const drawNeeds = () => {
+      needs.replaceChildren(...who() ? [] : [h("div", { class: "notice" }, icon("info"), h("div", { class: "stack tightg" }, h("p", {}, hasFlux() ? 'FLUX is not running, so Claddy cannot paint right now. Open "Start FLUX" on your computer, wait until it says ready, then press Look again.' : "Claddy needs his picture brain to paint the scenes. You can still write your story, and add your own pictures."), h("div", { class: "row tight" }, hasFlux() ? btn("Look again", "retry", busy2(async () => {
+        if (!await checkFlux()) toast("FLUX is still not answering.", "info");
+        drawNeeds();
+      }), "small") : h("a", { class: "btn small", href: "#/images" }, icon("image"), h("span", {}, "Get the picture brain")))))]);
+    };
+    function drawScenes() {
+      if (gone) return;
+      count.textContent = `3. Your scenes (${board.scenes.length})`;
+      cards.replaceChildren(...board.scenes.map((s, i2) => {
+        const src = picOf(s), move = (d) => {
+          const l = board.scenes;
+          [l[i2], l[i2 + d]] = [l[i2 + d], l[i2]];
+          changed();
+          drawScenes();
+          cards.children[i2 + d]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }, box2 = (label, key, props) => h("textarea", { value: s[key], "aria-label": `Scene ${i2 + 1}: ${label}`, oninput: (e) => {
+          s[key] = e.target.value;
+          changed();
+        }, ...props });
+        return h(
+          "article",
+          { class: "scene panel" },
+          h("div", { class: "scenepic" }, painting === s ? h("p", { class: "soft small" }, "Painting this one…") : src ? h("img", { src, alt: `Scene ${i2 + 1}`, loading: "lazy" }) : h("p", { class: "soft small" }, "No picture yet")),
+          h(
+            "div",
+            { class: "stack tightg" },
+            h("div", { class: "row tight" }, h("h3", { class: "grow" }, `Scene ${i2 + 1}`), i2 > 0 && btn("Move up", null, () => move(-1), "small"), i2 < board.scenes.length - 1 && btn("Move down", null, () => move(1), "small"), iconBtn(`Remove scene ${i2 + 1}`, "trash", () => {
+              const l = board.scenes, b = board;
+              l.splice(i2, 1);
+              if (!l.length) l.push(newScene());
+              changed();
+              drawScenes();
+              toast(`Scene ${i2 + 1} was removed.`, "ok", ["Undo", () => {
+                if (l.length === 1 && !l[0].text && !l[0].said && !l[0].pic) l.length = 0;
+                l.splice(i2, 0, s);
+                changed();
+                if (b === board) drawScenes();
+              }]);
+            })),
+            field("What happens?", box2("what happens", "text", { rows: 3, maxlength: 600, placeholder: "For example: the dragon lands on the castle wall and roars" })),
+            field("What do they say?", box2("what they say", "said", { rows: 2, maxlength: 240, placeholder: "You can leave this empty" })),
+            h("div", { class: "row tight" }, btn(src ? "Paint it again" : "Paint this scene", "sparkle", () => run([s]), "small go", { disabled: !!stop }), btn("Use my own picture", "upload", busy2(async () => {
+              const [f] = await pickFiles("image/png,image/jpeg,image/webp");
+              if (!f) return;
+              const u = await upload(f, "image");
+              urls2.set(u.id, u.url);
+              s.pic = u.id;
+              drawScenes();
+              await save2();
+            }), "small"), src && btn("Take the picture off", "x", () => {
+              s.pic = null;
+              changed();
+              drawScenes();
+            }, "small"))
+          )
+        );
+      }));
+    }
+    async function paintOne(words, kind, on3, sig) {
+      if (byServer) return api("POST", "/images", { prompt: `${words}. ${STYLES[kind][1]}`, size: "1024x1024" });
+      let blob;
+      if (who() === "flux") try {
+        blob = (await finishPicture((await fluxPaint(words, { kind, colours: "own", size: "wide" }, on3, sig)).blob, { kind, native: true }, on3, sig)).blob;
+      } catch (e) {
+        if (e.name === "AbortError" || !hasPainter()) throw e;
+        toast("FLUX could not paint this one, so Janus-Pro is painting it.", "info");
+      }
+      blob ||= (await finishPicture(await paint(words, { kind, colours: "own" }, on3, sig), { kind, size: "wide" }, on3, sig)).blob;
+      return upload(new File([blob], `${nameOf2(board).replace(/[^\p{L}\p{N} -]/gu, "").slice(0, 30).trim() || "Storyboard"} scene ${board.scenes.indexOf(painting) + 1}.png`, { type: "image/png" }), "ai");
+    }
+    async function run(list2) {
+      if (stop) return;
+      bad.hidden = true;
+      if (!who()) {
+        drawNeeds();
+        needs.scrollIntoView({ block: "center", behavior: "smooth" });
+        return toast(hasFlux() ? 'Open "Start FLUX" on your computer first.' : "Claddy needs his picture brain first.", "info");
+      }
+      if (!list2.length) return toast("Write what happens in a scene first.", "info");
+      if (list2.length === 1 && !list2[0].text.trim()) return toast("Write what happens in this scene first.", "info");
+      stop = new AbortController();
+      const sig = stop.signal, b = board;
+      work.hidden = false;
+      let done = 0;
+      try {
+        for (const s of list2) {
+          painting = s;
+          drawScenes();
+          const words = scenePrompt(s, b), lead = list2.length > 1 ? `Picture ${done + 1} of ${list2.length}. ` : "";
+          bar.removeAttribute("value");
+          say.textContent = `${lead}Getting ready…`;
+          if (notAllowed(words)) throw new Error(`Claddy keeps pictures friendly for everyone, so he cannot paint scene ${b.scenes.indexOf(s) + 1} as it is written. Change a few words and try again.`);
+          const u = await paintOne(words, b.style, ({ text: t9, share: share2 }) => {
+            bar.value = share2;
+            say.textContent = `${lead}${t9} ${Math.round(share2 * 100)}%`;
+          }, sig);
+          urls2.set(u.id, u.url);
+          s.pic = u.id;
+          done++;
+          await save2();
+        }
+        if (!gone) toast(done > 1 ? `${done} pictures are ready.` : "The picture is ready.");
+      } catch (e) {
+        if (e.name !== "AbortError") {
+          bad.hidden = false;
+          bad.textContent = `${e.message}${done ? ` The ${done} finished ${done === 1 ? "picture is" : "pictures are"} saved.` : ""}`;
+        }
+      } finally {
+        painting = null;
+        stop = null;
+        if (!gone) {
+          work.hidden = true;
+          refreshMe();
+          drawNeeds();
+          drawScenes();
+        }
+      }
+    }
+    const ready2 = () => board.scenes.filter((s) => s.text.trim() || s.said.trim() || picOf(s));
+    function show2() {
+      const list2 = ready2();
+      if (!list2.length) return toast("Write a scene first.", "info");
+      let i2 = 0;
+      const img = h("img", { alt: "" }), blank2 = h("p", { class: "soft" }, "No picture yet"), t9 = h("p", { class: "what" }), q2 = h("p", { class: "says" }), n = h("span", { class: "small" }), back = btn("Back", "left", () => turn(-1)), next = btn("Next", "right", () => turn(1), "go");
+      const d = h("dialog", { class: "boardshow", "aria-label": nameOf2(board) }, h("div", { class: "row" }, h("strong", { class: "grow" }, nameOf2(board)), n, iconBtn("Close", "x", () => d.close())), h("div", { class: "stagepic" }, img, blank2), h("div", { class: "words", "aria-live": "polite" }, t9, q2), h("div", { class: "row" }, back, h("span", { class: "grow" }), next));
+      const draw2 = () => {
+        const s = list2[i2], src = picOf(s);
+        img.hidden = !src;
+        blank2.hidden = !!src;
+        if (src) img.src = src;
+        t9.textContent = s.text;
+        q2.textContent = s.said;
+        q2.hidden = !s.said.trim();
+        n.textContent = `Scene ${i2 + 1} of ${list2.length}`;
+        back.disabled = i2 === 0;
+        next.disabled = i2 === list2.length - 1;
+      }, turn = (x2) => {
+        i2 = Math.max(0, Math.min(list2.length - 1, i2 + x2));
+        draw2();
+      };
+      d.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") turn(1);
+        if (e.key === "ArrowLeft") turn(-1);
+      });
+      d.addEventListener("close", () => {
+        d.remove();
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {
+        });
+      });
+      draw2();
+      document.body.append(d);
+      d.showModal();
+      d.requestFullscreen?.().catch(() => {
+      });
+      next.focus();
+    }
+    const makePdf = busy2(async () => {
+      if (!ready2().length) return toast("Write a scene first.", "info");
+      const b = await storyPdf(board, async (s) => {
+        const u = picOf(s);
+        if (!u) return null;
+        try {
+          return await createImageBitmap(await (await fetch(u)).blob());
+        } catch {
+          return null;
+        }
+      });
+      await saveBlob(b, `${nameOf2(board).replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 60) || "My"} storyboard.pdf`);
+    });
+    const add = () => {
+      if (full()) return;
+      board.scenes.push(newScene());
+      changed();
+      drawScenes();
+      const c = cards.lastElementChild;
+      c.scrollIntoView({ block: "center", behavior: "smooth" });
+      c.querySelector("textarea").focus({ preventScroll: true });
+    };
+    const el = h(
+      "div",
+      { class: "wrap widew stack storyboard" },
+      top,
+      helper,
+      h("section", { class: "stack" }, h("div", { class: "row" }, count, btn("Paint all the missing pictures", "sparkle", () => {
+        const l = board.scenes.filter((s) => !picOf(s) && s.text.trim());
+        if (!l.length && ready2().length) return toast("Every scene with words already has a picture.", "info");
+        run(l);
+      }, "go")), needs, work, bad, cards, h("div", { class: "row" }, btn("Add a scene", "plus", add)), h("p", { class: "soft small" }, "AI pictures can have mistakes, and a character can look a bit different from scene to scene. If one looks wrong, press Paint it again. Every picture is also kept in Image Maker.")),
+      h("section", { class: "panel stack" }, h("h2", {}, "4. Show it to people"), h("div", { class: "row" }, btn("Show it full screen", "play", show2, "go"), btn("Download PDF", "download", makePdf)), h("p", { class: "soft small" }, "Full screen is handy for sharing your screen on a video call. The PDF has a front page, then two scenes on each page."))
+    );
+    drawTop();
+    drawNeeds();
+    drawScenes();
+    return { title: "Storyboard", el, destroy() {
+      gone = true;
+      stop?.abort();
+      soon.cancel();
+      saveBoards(all).catch(oops);
+    } };
+  }
+  var init_storyboard2 = __esm({
+    "../claddy-online/js/pages/storyboard.js"() {
+      init_api();
+      init_storyboard();
+      init_painter();
+      init_enhancer();
+      init_flux();
+      init_ui();
+    }
+  });
+
   // ../claddy-online/js/pages/tools.js
   var tools_exports = {};
   __export(tools_exports, {
@@ -21912,6 +22447,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t9) => {
         "./pages/search.js": () => Promise.resolve().then(() => (init_search(), search_exports)),
         "./pages/settings.js": () => Promise.resolve().then(() => (init_settings(), settings_exports)),
         "./pages/spreadsheets.js": () => Promise.resolve().then(() => (init_spreadsheets(), spreadsheets_exports)),
+        "./pages/storyboard.js": () => Promise.resolve().then(() => (init_storyboard2(), storyboard_exports)),
         "./pages/tools.js": () => Promise.resolve().then(() => (init_tools(), tools_exports)),
         "./pages/writing.js": () => Promise.resolve().then(() => (init_writing(), writing_exports))
       });
@@ -21941,16 +22477,16 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t9) => {
   async function saveSettings(settings) {
     setMe(await api("PATCH", "/me", { settings }));
   }
-  async function setModel(id) {
-    const m = store.me.models.find((x2) => x2.id === id);
+  async function setModel(id2) {
+    const m = store.me.models.find((x2) => x2.id === id2);
     if (!m?.ready) {
       setMe(store.me);
       nav.go("#/models");
       return toast(`Press Download on ${m?.name} to use it.`, "info");
     }
     try {
-      await saveSettings({ model: id });
-      toast(`Now using ${store.me.models.find((m2) => m2.id === id)?.name}`);
+      await saveSettings({ model: id2 });
+      toast(`Now using ${store.me.models.find((m2) => m2.id === id2)?.name}`);
     } catch (e) {
       oops(e);
     }
@@ -22042,10 +22578,10 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t9) => {
     els.status.replaceChildren(h("span", { class: "dot" }), ok2 ? "Online" : "Offline");
   }
   async function show() {
-    const my = ++seq, [r = "", id = "", extra = ""] = nav.hash.replace(/^#\/?/, "").split("?")[0].split("/"), name = ROUTES[r] ? r : "home";
+    const my = ++seq, [r = "", id2 = "", extra = ""] = nav.hash.replace(/^#\/?/, "").split("?")[0].split("/"), name = ROUTES[r] ? r : "home";
     const q2 = new URLSearchParams(nav.hash.split("?")[1] || "");
     for (const a of app.querySelectorAll(".nav a[data-r]")) {
-      const on3 = a.dataset.r === name && !(name === "chat" && id);
+      const on3 = a.dataset.r === name && !(name === "chat" && id2);
       a.classList.toggle("on", on3);
       on3 ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
     }
@@ -22059,7 +22595,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t9) => {
     document.querySelectorAll("dialog[open]").forEach((d) => d.close());
     document.querySelectorAll(".toast:has(button)").forEach((t9) => t9.remove());
     try {
-      const mod = await ROUTES[name](), p2 = await mod.default({ id, extra, q: q2, me: store.me });
+      const mod = await ROUTES[name](), p2 = await mod.default({ id: id2, extra, q: q2, me: store.me });
       if (my !== seq) return p2.destroy?.();
       page = p2;
       els.title.textContent = p2.title;
@@ -22124,6 +22660,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t9) => {
         music: P("music"),
         musicvideo: P("musicvideo"),
         designs: P("designs"),
+        storyboard: P("storyboard"),
         writing: P("writing"),
         analysis: P("analysis"),
         search: P("search"),
@@ -22153,6 +22690,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t9) => {
         ["music", "Music Creator", "music"],
         ["musicvideo", "Music Video", "video"],
         ["designs", "Easy Designs", "star"],
+        ["storyboard", "Storyboard", "slides"],
         ["analysis", "File Analysis", "filetext"],
         ["writing", "Writing Assistant", "pencil"],
         ["aitools", "AI Tools", "star4", "more"],
