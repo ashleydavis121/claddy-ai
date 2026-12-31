@@ -1,4 +1,4 @@
-CLADDY AI - UPDATE 14
+CLADDY AI - UPDATE 14.1
 
 Unzip this folder first. Then upload these 8 files to GitHub (repository claddy-ai).
 Keep the names exactly as they are. You can also upload README.txt; it does no harm.
@@ -13,7 +13,7 @@ Keep the names exactly as they are. You can also upload README.txt; it does no h
   LICENSES.txt            licences
 
 After uploading, wait 2 minutes, open Claddy and press Ctrl + F5.
-Settings should say: update 14.
+Settings should say: update 14.1.
 
 THE FIVE TEST PICTURES (use Claddy Image Brain - FLUX, size Square)
 1. A cute purple baby dragon with big sparkling blue eyes and golden horns, smiling and waving on a fluffy cloud in a bright sunny sky.

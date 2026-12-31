@@ -9184,7 +9184,19 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
         await loadPics();
       });
     }
+    const clear = btn("Clear the words", "trash", () => {
+      const old = prompt.value;
+      prompt.value = "";
+      chosen = false;
+      notice();
+      prompt.focus();
+      toast("The words box is empty. Your pictures are safe.", "ok", ["Undo", () => {
+        prompt.value = old;
+        notice();
+      }]);
+    }, "small", { hidden: true });
     const notice = () => {
+      clear.hidden = !prompt.value;
       const t = prompt.value.trim(), k = !chosen && styleIn(t), parts = partsOf(t);
       if (k) kind.value = k;
       seen.textContent = parts.length > 1 ? `I can see you want: ${parts.join(", ")}.` : "";
@@ -9196,7 +9208,7 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
         if (ready2()) make();
       }
     });
-    const ai = h("section", { class: "panel stack" }, brains, prompt, seen, h("div", { class: "picopts" }, field("Style", kind), field("Colours", colours), field("Size", picSize), field("How many", count)), holder, work, note2, result, h("p", { class: "soft small" }, "Keep it friendly and legal: nothing harmful, nothing sexual, and no real people in a bad light. ", !byServer && [hasPainter() && h("a", { href: "https://github.com/deepseek-ai/Janus/blob/main/LICENSE-MODEL", target: "_blank", rel: "noopener" }, "Rules for using Janus-Pro"), ". "], "AI pictures can have mistakes, so look closely before you use one."));
+    const ai = h("section", { class: "panel stack" }, brains, prompt, h("div", {}, clear), seen, h("div", { class: "picopts" }, field("Style", kind), field("Colours", colours), field("Size", picSize), field("How many", count)), holder, work, note2, result, h("p", { class: "soft small" }, "Keep it friendly and legal: nothing harmful, nothing sexual, and no real people in a bad light. ", !byServer && hasPainter() && [h("a", { href: "https://github.com/deepseek-ai/Janus/blob/main/LICENSE-MODEL", target: "_blank", rel: "noopener" }, "Rules for using Janus-Pro"), ". "], "AI pictures can have mistakes, so look closely before you use one."));
     showBrains();
     show2();
     let sheetSrc = null, sheetName = "Picture", sheetBlob = null, turn = 0;
@@ -10574,7 +10586,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 14"),
+      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 14.1"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy2(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
