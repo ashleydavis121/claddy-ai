@@ -7732,8 +7732,8 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         for (const f of await pickFiles(accept, multiple)) out.push(await upload(f, source));
         return out;
       };
-      go = (hash5) => {
-        nav.go(hash5);
+      go = (hash6) => {
+        nav.go(hash6);
       };
       empty = (text2, ...actions) => h("div", { class: "empty" }, h("img", { src: CLADDY_IMG['claddy-avatar.webp'], alt: "" }), h("p", {}, text2), actions.length ? h("div", { class: "row" }, actions) : null);
       debounce = (fn2, ms2) => {
@@ -9204,8 +9204,8 @@ ${start3}
     x2.fill();
   }
   function cottage(x2, X3, Y, w, h2, i2, panes) {
-    const wall = ["#c79a6b", "#b9705c", "#d3b489", "#8f9a72", "#c08a78", "#a8876b"][i2 % 6], roof = h2 * 0.52, L2 = X3 - w / 2, R3 = X3 + w / 2, T3 = Y - h2 * 0.55;
-    x2.fillStyle = down(x2, T3, Y, wall, "#4d3448");
+    const wall2 = ["#c79a6b", "#b9705c", "#d3b489", "#8f9a72", "#c08a78", "#a8876b"][i2 % 6], roof = h2 * 0.52, L2 = X3 - w / 2, R3 = X3 + w / 2, T3 = Y - h2 * 0.55;
+    x2.fillStyle = down(x2, T3, Y, wall2, "#4d3448");
     x2.fillRect(L2, T3, w, Y - T3);
     poly2(x2, [[L2, T3], [X3, T3 - roof * 0.86], [R3, T3]]);
     x2.fill();
@@ -9547,7 +9547,7 @@ ${start3}
     }
   }
   function shop(x2, X3, Y, w, h2, i2) {
-    const wall = ["#c9674f", "#f3e3c0", "#a9cfe0", "#d98a5b", "#f6c9c0", "#cfe0b4", "#b8584a"][i2 % 7], brick = i2 % 7 === 0 || i2 % 7 === 6 || i2 % 7 === 3, name = ["BAKERY", "BOOKS", "CAFE", "FLOWERS", "SWEETS", "TOYS", "MUSIC", "TEA ROOM", "PIZZA", "RECORDS"][i2 % 10], stripe = ["#e5484d", "#2f8fd8", "#43a85c", "#ff8a3d", "#c85a9a"][i2 % 5], L2 = X3 - w / 2, T3 = Y - h2;
+    const wall2 = ["#c9674f", "#f3e3c0", "#a9cfe0", "#d98a5b", "#f6c9c0", "#cfe0b4", "#b8584a"][i2 % 7], brick = i2 % 7 === 0 || i2 % 7 === 6 || i2 % 7 === 3, name = ["BAKERY", "BOOKS", "CAFE", "FLOWERS", "SWEETS", "TOYS", "MUSIC", "TEA ROOM", "PIZZA", "RECORDS"][i2 % 10], stripe = ["#e5484d", "#2f8fd8", "#43a85c", "#ff8a3d", "#c85a9a"][i2 % 5], L2 = X3 - w / 2, T3 = Y - h2;
     x2.fillStyle = "#6d7587";
     poly2(x2, [[L2 - w * 0.03, T3], [L2 + w * 0.1, T3 - h2 * 0.17], [L2 + w * 0.9, T3 - h2 * 0.17], [L2 + w * 1.03, T3]]);
     x2.fill();
@@ -9555,7 +9555,7 @@ ${start3}
     x2.fillRect(L2 + w * (i2 % 2 ? 0.68 : 0.16), T3 - h2 * 0.27, w * 0.15, h2 * 0.16);
     x2.fillStyle = "#d98a5b";
     for (const q2 of [0.02, 0.09]) x2.fillRect(L2 + w * ((i2 % 2 ? 0.68 : 0.16) + q2), T3 - h2 * 0.31, w * 0.045, h2 * 0.05);
-    x2.fillStyle = down(x2, T3, Y, wall, wall);
+    x2.fillStyle = down(x2, T3, Y, wall2, wall2);
     x2.fillRect(L2, T3, w, h2);
     if (brick) {
       x2.strokeStyle = "rgba(255,235,215,.28)";
@@ -9695,8 +9695,8 @@ ${start3}
     }
   }
   function store2(x2, X3, Y, w, h2, i2) {
-    const [wall, sign, ink] = [["#efe2c8", "#b3263a", "#ffffff"], ["#c9d6e2", "#1d4f91", "#ffffff"], ["#d7a184", "#20302f", "#ffe08a"], ["#f4f1ea", "#d6336c", "#ffffff"], ["#c4b7a4", "#1f7a5a", "#ffffff"], ["#dfe7ee", "#e8751a", "#ffffff"]][i2 % 6], name = ["CITY STORE", "CINEMA", "FASHION", "MEGA TOYS", "SHOES", "MUSIC HALL", "GAMES", "COFFEE", "BOOKSHOP", "FOOD HALL"][i2 % 10], L2 = X3 - w / 2, T3 = Y - h2;
-    x2.fillStyle = wall;
+    const [wall2, sign, ink] = [["#efe2c8", "#b3263a", "#ffffff"], ["#c9d6e2", "#1d4f91", "#ffffff"], ["#d7a184", "#20302f", "#ffe08a"], ["#f4f1ea", "#d6336c", "#ffffff"], ["#c4b7a4", "#1f7a5a", "#ffffff"], ["#dfe7ee", "#e8751a", "#ffffff"]][i2 % 6], name = ["CITY STORE", "CINEMA", "FASHION", "MEGA TOYS", "SHOES", "MUSIC HALL", "GAMES", "COFFEE", "BOOKSHOP", "FOOD HALL"][i2 % 10], L2 = X3 - w / 2, T3 = Y - h2;
+    x2.fillStyle = wall2;
     x2.fillRect(L2, T3, w, h2);
     x2.fillStyle = "rgba(255,255,255,.75)";
     x2.fillRect(L2 - w * 0.012, T3, w * 1.024, h2 * 0.045);
@@ -10215,6 +10215,507 @@ ${start3}
     }
   });
 
+  // ../claddy-online/js/online/castle.js
+  function stones(x2, L2, T3, w, h2, u, seed) {
+    x2.save();
+    x2.beginPath();
+    x2.rect(L2, T3, w, h2);
+    x2.clip();
+    const rh = u * 0.17, bw = u * 0.36;
+    for (let r = 0; r * rh < h2; r++) for (let c = -1; c * bw < w; c++) {
+      const v = hash4(seed + r * 31 + c * 7);
+      if (v > 0.62) {
+        x2.fillStyle = v > 0.82 ? "rgba(255,214,190,.13)" : "rgba(40,16,70,.13)";
+        x2.beginPath();
+        x2.roundRect(L2 + (c + r % 2 * 0.5) * bw, T3 + r * rh, bw * 0.92, rh * 0.86, rh * 0.2);
+        x2.fill();
+      }
+    }
+    x2.restore();
+  }
+  function teeth(x2, L2, T3, w, u, c) {
+    const n = Math.max(3, Math.round(w / (u * 0.3))) * 2 - 1, d = w / n;
+    x2.fillStyle = c;
+    for (let i2 = 0; i2 < n; i2 += 2) x2.fillRect(L2 + i2 * d, T3 - u * 0.2, d, u * 0.22);
+  }
+  function lit(x2, X3, Y, w, h2, lamps) {
+    x2.fillStyle = "#4b2f63";
+    x2.beginPath();
+    x2.roundRect(X3 - w * 0.68, Y - h2 * 0.6, w * 1.36, h2 * 1.2, [w * 0.68, w * 0.68, 2, 2]);
+    x2.fill();
+    x2.fillStyle = down(x2, Y - h2 / 2, Y + h2 / 2, "#fff0ae", "#ff9d3c");
+    x2.beginPath();
+    x2.roundRect(X3 - w / 2, Y - h2 / 2, w, h2, [w / 2, w / 2, 1, 1]);
+    x2.fill();
+    x2.strokeStyle = "#4b2f63";
+    x2.lineWidth = w * 0.12;
+    x2.beginPath();
+    x2.moveTo(X3, Y - h2 / 2);
+    x2.lineTo(X3, Y + h2 / 2);
+    x2.moveTo(X3 - w / 2, Y + h2 * 0.04);
+    x2.lineTo(X3 + w / 2, Y + h2 * 0.04);
+    x2.stroke();
+    lamps.push([X3, Y, w]);
+  }
+  function tower2(x2, X3, Y, w, h2, u, i2, lamps, flags) {
+    const L2 = X3 - w / 2, T3 = Y - h2, g = x2.createLinearGradient(L2, 0, L2 + w, 0);
+    g.addColorStop(0, "#dba9ad");
+    g.addColorStop(0.35, "#a983ab");
+    g.addColorStop(1, "#5d4583");
+    x2.fillStyle = g;
+    x2.fillRect(L2, T3, w, h2);
+    stones(x2, L2, T3, w, h2, u, i2 * 90);
+    x2.fillStyle = g;
+    x2.beginPath();
+    x2.moveTo(L2, T3 + u * 0.42);
+    x2.lineTo(L2 - w * 0.13, T3 + u * 0.2);
+    x2.lineTo(L2 - w * 0.13, T3);
+    x2.lineTo(L2 + w * 1.13, T3);
+    x2.lineTo(L2 + w * 1.13, T3 + u * 0.2);
+    x2.lineTo(L2 + w, T3 + u * 0.42);
+    x2.fill();
+    x2.fillStyle = "rgba(45,20,75,.3)";
+    x2.fillRect(L2, T3 + u * 0.4, w, u * 0.07);
+    const rh = w * 1.35, r = x2.createLinearGradient(L2, 0, L2 + w, 0);
+    r.addColorStop(0, "#b06bff");
+    r.addColorStop(0.45, "#7a2fd6");
+    r.addColorStop(1, "#3d1286");
+    x2.fillStyle = r;
+    poly2(x2, [[L2 - w * 0.24, T3 + u * 0.03], [X3, T3 - rh], [L2 + w * 1.24, T3 + u * 0.03]]);
+    x2.fill();
+    x2.strokeStyle = "rgba(255,210,255,.22)";
+    x2.lineWidth = u * 0.018;
+    for (let k2 = 1; k2 < 6; k2++) {
+      const q2 = k2 / 6, y2 = T3 - rh * (1 - q2), a = w * 0.74 * q2;
+      x2.beginPath();
+      x2.moveTo(X3 - a, y2);
+      x2.quadraticCurveTo(X3, y2 + u * 0.07, X3 + a, y2);
+      x2.stroke();
+    }
+    x2.fillStyle = "#ffc44d";
+    x2.fillRect(L2 - w * 0.24, T3, w * 1.48, u * 0.06);
+    x2.strokeStyle = "#ffd98a";
+    x2.lineWidth = u * 0.035;
+    x2.beginPath();
+    x2.moveTo(X3, T3 - rh);
+    x2.lineTo(X3, T3 - rh - u * 0.55);
+    x2.stroke();
+    flags.push([X3, T3 - rh - u * 0.52, u * 0.62, i2]);
+    for (let y2 = T3 + u * 0.85, k2 = 0; y2 < Y - u * 0.5 && k2 < 3; y2 += u * 1.05, k2++) lit(x2, X3, y2, w * 0.22, u * 0.42, lamps);
+  }
+  function wall(x2, L2, T3, w, h2, u, seed) {
+    x2.fillStyle = down(x2, T3, T3 + h2, "#b58ba9", "#6a4f8c");
+    x2.fillRect(L2, T3, w, h2);
+    stones(x2, L2, T3, w, h2, u, seed);
+    teeth(x2, L2, T3, w, u, "#b58ba9");
+    x2.fillStyle = "rgba(45,20,75,.28)";
+    x2.fillRect(L2, T3 + u * 0.12, w, u * 0.06);
+  }
+  function still3(W3, H2, U, floor, kind) {
+    const key = [W3, H2, kind].join();
+    if (kept3?.key === key) return kept3;
+    const c = document.createElement("canvas");
+    c.width = W3 * 2;
+    c.height = H2 * 2;
+    const x2 = c.getContext("2d"), lamps = [], flags = [];
+    x2.scale(2, 2);
+    x2.fillStyle = down(x2, 0, floor * 0.8, "#2a1263", "#6d2a92", "#d6497f", "#ff8f4f", "#ffd98a");
+    x2.fillRect(0, 0, W3, floor + 4);
+    for (let i2 = 0; i2 < 70; i2++) {
+      x2.globalAlpha = 0.25 + hash4(i2) * 0.6;
+      x2.fillStyle = "#fff";
+      x2.beginPath();
+      x2.arc(hash4(i2 + 300) * W3, hash4(i2 + 600) * floor * 0.38, U * (8e-3 + hash4(i2 + 900) * 0.013), 0, TAU4);
+      x2.fill();
+    }
+    x2.globalAlpha = 1;
+    const sx = W3 * (kind === "wide" ? 0.36 : 0.2), sy = floor - U * 1.5;
+    glow(x2, sx, sy, U * 5, "#ffd98a", 0.6);
+    x2.fillStyle = "#fff0b8";
+    x2.beginPath();
+    x2.arc(sx, sy, U * 0.75, 0, TAU4);
+    x2.fill();
+    for (const [d, a, b, k3] of [[2.7, "#8a3f86", "#a8557f", 0.62], [1.7, "#5f2f7c", "#7a3a7a", 0.9]]) {
+      x2.fillStyle = down(x2, floor - U * d, floor, a, b);
+      x2.beginPath();
+      x2.moveTo(0, floor + 4);
+      for (let i2 = 0; i2 <= 26; i2++) x2.lineTo(W3 * i2 / 26, floor - U * d * (0.42 + 0.58 * Math.abs(Math.sin(i2 * k3 + d * 5)) * (0.7 + hash4(i2 + d * 9) * 0.3)));
+      x2.lineTo(W3, floor + 4);
+      x2.fill();
+    }
+    const u = kind === "wide" ? U : kind === "tall" ? U * 1.12 : U * 0.96, C = W3 / 2 + (kind === "wide" ? U * 0.35 : 0), B2 = floor + U * 0.1, top = floor - U * 0.12, k2 = Math.min(1, W3 / (u * 11.5)), at2 = (q2) => C + q2 * u * k2 * 1.02, high = top / u;
+    wall(x2, 0, B2 - u * 1.5, W3, u * 1.5, u, 5);
+    for (const q2 of [-0.95, 0.95]) tower2(x2, C + q2 * W3 * 0.46, B2, u * 0.95, u * Math.min(2.35, high * 0.44), u, 7 + q2, lamps, flags);
+    wall(x2, at2(-3.3), B2 - u * high * 0.4, at2(3.3) - at2(-3.3), u * high * 0.4, u, 11);
+    tower2(x2, at2(-3.45), B2, u * 1.02, u * high * 0.5, u, 1, lamps, flags);
+    tower2(x2, at2(3.45), B2, u * 1.02, u * high * 0.46, u, 2, lamps, flags);
+    wall(x2, at2(-1.3), B2 - u * high * 0.52, at2(1.3) - at2(-1.3), u * high * 0.52, u, 17);
+    tower2(x2, at2(-1.55), B2, u * 0.86, u * high * 0.58, u, 3, lamps, flags);
+    tower2(x2, at2(1.55), B2, u * 0.86, u * high * 0.53, u, 4, lamps, flags);
+    for (const q2 of [-0.65, 0, 0.65]) lit(x2, at2(q2), B2 - u * high * 0.43, u * 0.2, u * 0.42, lamps);
+    for (const q2 of [-2.45, 2.45]) {
+      pinned(x2, at2(q2), B2 - u * high * 0.36, u * 0.5, u * 1.05);
+    }
+    x2.fillStyle = down(x2, floor, H2, "#e0a08f", "#a56f8c", "#4d2f66");
+    x2.fillRect(0, floor + U * 0.06, W3, H2 - floor);
+    const deep = H2 - floor, go3 = (q2, y2) => W3 / 2 + q2 * U * (0.6 + 1.7 * (y2 - floor) / deep);
+    x2.fillStyle = "rgba(45,18,75,.35)";
+    x2.fillRect(0, floor + U * 0.06, W3, U * 0.09);
+    x2.strokeStyle = "rgba(70,30,90,.32)";
+    x2.lineWidth = 1.5;
+    for (let r = 0; r < 14; r++) {
+      const y0 = floor + U * 0.1 + deep * (r / 14) ** 1.5, y1 = floor + U * 0.1 + deep * ((r + 1) / 14) ** 1.5;
+      for (let q2 = -16; q2 < 16; q2++) {
+        const v = hash4(r * 40 + q2), m = r % 2 * 0.5;
+        x2.fillStyle = v > 0.7 ? "rgba(255,225,190,.14)" : v < 0.25 ? "rgba(50,15,80,.12)" : "transparent";
+        poly2(x2, [[go3(q2 + m, y0), y0], [go3(q2 + 1 + m, y0), y0], [go3(q2 + 1 + m, y1), y1], [go3(q2 + m, y1), y1]]);
+        x2.fill();
+        x2.stroke();
+      }
+    }
+    const mid2 = kind === "wide" ? 0.12 : 0;
+    for (const [w, col] of [[1.32, "#ffc44d"], [1.2, "#c01f45"]]) {
+      x2.fillStyle = col;
+      poly2(x2, [[go3(mid2 - w, floor), floor + U * 0.08], [go3(mid2 + w, floor), floor + U * 0.08], [go3(mid2 + w, H2), H2], [go3(mid2 - w, H2), H2]]);
+      x2.fill();
+    }
+    return kept3 = { key, c, lamps, flags };
+  }
+  function flame(x2, X3, Y, s, t9, k2) {
+    glow(x2, X3, Y - s * 0.5, s * 2.6, "#ff9a3c", 0.5 + Math.sin(t9 * 11 + k2) * 0.07);
+    for (const [c, q2] of [["#ff5a1f", 1], ["#ffa02e", 0.7], ["#fff0a0", 0.38]]) {
+      const h2 = s * 1.5 * q2 * (1 + Math.sin(t9 * 13 + k2 * 3 + q2 * 4) * 0.12), w = s * 0.42 * q2, l = Math.sin(t9 * 8 + k2 + q2) * s * 0.16;
+      x2.fillStyle = c;
+      x2.beginPath();
+      x2.moveTo(X3 - w, Y - s * 0.1);
+      x2.bezierCurveTo(X3 - w * 1.5, Y - h2 * 0.5, X3 - w * 0.2 + l * 0.4, Y - h2 * 0.6, X3 + l, Y - h2);
+      x2.bezierCurveTo(X3 + w * 0.5 + l * 0.4, Y - h2 * 0.6, X3 + w * 1.5, Y - h2 * 0.45, X3 + w, Y - s * 0.1);
+      x2.quadraticCurveTo(X3, Y + s * 0.12, X3 - w, Y - s * 0.1);
+      x2.fill();
+    }
+  }
+  function torch(x2, X3, Y, h2, t9, k2) {
+    x2.fillStyle = "#2b1a3d";
+    x2.fillRect(X3 - h2 * 0.025, Y - h2 * 0.78, h2 * 0.05, h2 * 0.78);
+    poly2(x2, [[X3 - h2 * 0.13, Y], [X3, Y - h2 * 0.16], [X3 + h2 * 0.13, Y]]);
+    x2.fill();
+    flame(x2, X3, Y - h2 * 0.86, h2 * 0.24, t9, k2);
+    x2.fillStyle = "#c98f2e";
+    poly2(x2, [[X3 - h2 * 0.13, Y - h2 * 0.9], [X3 + h2 * 0.13, Y - h2 * 0.9], [X3 + h2 * 0.06, Y - h2 * 0.74], [X3 - h2 * 0.06, Y - h2 * 0.74]]);
+    x2.fill();
+    x2.fillStyle = "#ffd66b";
+    x2.fillRect(X3 - h2 * 0.145, Y - h2 * 0.915, h2 * 0.29, h2 * 0.03);
+  }
+  function flyer(x2, X3, Y, s, dir, t9, k2, look2, fire) {
+    x2.save();
+    x2.translate(X3, Y + Math.sin(t9 * 5.2 + k2) * s * 0.035);
+    x2.scale(dir * s, s);
+    x2.rotate(-0.07 + Math.sin(t9 * 0.9 + k2) * 0.05);
+    x2.lineJoin = x2.lineCap = "round";
+    const u = 0.62 + 0.42 * Math.sin(t9 * 5.2 + k2 + 1.4), wag = Math.sin(t9 * 2.6 + k2);
+    const wing = (ox, dim) => {
+      const a = [0.1 + ox, -0.07], b = [0.13 + ox, -0.07 - 0.36 * u], tip = [-0.16 + ox, -0.07 - 0.74 * u], f2 = [-0.42 + ox, -0.05 - 0.52 * u], f3 = [-0.5 + ox, -0.03 - 0.22 * u], r = [-0.24 + ox, -0.02];
+      const g = x2.createLinearGradient(b[0], b[1], f3[0], f3[1]);
+      g.addColorStop(0, look2.wing[0]);
+      g.addColorStop(1, look2.wing[1]);
+      x2.fillStyle = g;
+      const scoop = (p2, q2) => x2.quadraticCurveTo((p2[0] + q2[0]) / 2 + 0.075, (p2[1] + q2[1]) / 2 + 0.03, q2[0], q2[1]);
+      x2.beginPath();
+      x2.moveTo(...a);
+      x2.lineTo(...b);
+      x2.quadraticCurveTo(0.06 + ox, b[1] - 0.24 * u, ...tip);
+      scoop(tip, f2);
+      scoop(f2, f3);
+      scoop(f3, r);
+      x2.closePath();
+      x2.fill();
+      if (dim) {
+        x2.fillStyle = "rgba(40,5,40,.38)";
+        x2.fill();
+      }
+      x2.strokeStyle = look2.bone;
+      x2.lineWidth = 0.012;
+      for (const p2 of [f2, f3]) {
+        x2.beginPath();
+        x2.moveTo(...b);
+        x2.quadraticCurveTo((b[0] + p2[0]) / 2, (b[1] + p2[1]) / 2 - 0.05 * u, ...p2);
+        x2.stroke();
+      }
+      x2.lineWidth = 0.028;
+      x2.beginPath();
+      x2.moveTo(...a);
+      x2.lineTo(...b);
+      x2.quadraticCurveTo(0.06 + ox, b[1] - 0.24 * u, ...tip);
+      x2.stroke();
+    };
+    wing(0.07, true);
+    const line3 = [[-0.98, -0.06 + wag * 0.1, 4e-3], [-0.82, 0.02 + wag * 0.07, 0.016], [-0.62, 0.07 + wag * 0.03, 0.034], [-0.4, 0.05, 0.06], [-0.18, 0.01, 0.1], [0.04, 0, 0.118], [0.22, -0.03, 0.095], [0.36, -0.11, 0.062], [0.46, -0.2, 0.05], [0.56, -0.25, 0.05]], pts2 = [];
+    for (let i2 = 0; i2 < line3.length - 1; i2++) {
+      const p2 = [line3[Math.max(0, i2 - 1)], line3[i2], line3[i2 + 1], line3[Math.min(line3.length - 1, i2 + 2)]];
+      for (let q2 = 0; q2 < 1; q2 += 0.2) pts2.push([0, 1, 2].map((c) => 0.5 * (2 * p2[1][c] + (p2[2][c] - p2[0][c]) * q2 + (2 * p2[0][c] - 5 * p2[1][c] + 4 * p2[2][c] - p2[3][c]) * q2 * q2 + (3 * p2[1][c] - p2[0][c] - 3 * p2[2][c] + p2[3][c]) * q2 ** 3)));
+    }
+    pts2.push(line3.at(-1));
+    const nrm = pts2.map((p2, i2) => {
+      const a = pts2[Math.max(0, i2 - 1)], b = pts2[Math.min(pts2.length - 1, i2 + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l];
+    }), side = (q2) => pts2.map((p2, i2) => [p2[0] + nrm[i2][0] * p2[2] * q2, p2[1] + nrm[i2][1] * p2[2] * q2]);
+    x2.fillStyle = look2.bone;
+    for (let i2 = 3; i2 < pts2.length - 2; i2 += 3) {
+      const p2 = pts2[i2], n = nrm[i2], h2 = 0.03 + p2[2] * 0.42, a = [p2[0] + n[0] * p2[2] * 0.9, p2[1] + n[1] * p2[2] * 0.9];
+      poly2(x2, [[a[0] - 0.026, a[1]], [a[0] + n[0] * h2 - 0.025, a[1] + n[1] * h2], [a[0] + 0.026, a[1]]]);
+      x2.fill();
+    }
+    poly2(x2, [[-0.93, -0.05 + wag * 0.09], [-1, -0.15 + wag * 0.1], [-1.1, -0.07 + wag * 0.11], [-1.01, 0.02 + wag * 0.1]]);
+    x2.fill();
+    x2.strokeStyle = look2.skin[1];
+    for (const [a, b, c] of [[-0.24, 0.05, 1], [-0.16, 0.06, 0], [0.16, 0.05, 1]]) {
+      x2.lineWidth = 0.055;
+      x2.beginPath();
+      x2.moveTo(a, b);
+      x2.lineTo(a - 0.09, b + 0.12);
+      x2.stroke();
+      x2.lineWidth = 0.035;
+      x2.beginPath();
+      x2.moveTo(a - 0.09, b + 0.12);
+      x2.lineTo(a - 0.19 + c * 0.02, b + 0.14);
+      x2.stroke();
+    }
+    x2.fillStyle = down(x2, -0.24, 0.12, look2.skin[0], look2.skin[1]);
+    x2.beginPath();
+    side(1).concat(side(-1).reverse()).forEach((p2) => x2.lineTo(...p2));
+    x2.closePath();
+    x2.fill();
+    x2.fillStyle = look2.belly;
+    x2.beginPath();
+    side(-0.42).slice(12).concat(side(-1).slice(12).reverse()).forEach((p2) => x2.lineTo(...p2));
+    x2.closePath();
+    x2.fill();
+    x2.strokeStyle = "rgba(120,50,20,.35)";
+    x2.lineWidth = 6e-3;
+    {
+      const a = side(-0.42), b = side(-1);
+      for (let i2 = 14; i2 < pts2.length - 1; i2 += 2) {
+        x2.beginPath();
+        x2.moveTo(...a[i2]);
+        x2.lineTo(...b[i2]);
+        x2.stroke();
+      }
+    }
+    const o = 0.12 + fire * 0.4;
+    x2.save();
+    x2.translate(0.56, -0.26);
+    x2.rotate(0.16);
+    x2.fillStyle = "#ffe3a8";
+    for (const [a, b] of [[-0.02, -0.05], [0.025, -0.06]]) {
+      x2.beginPath();
+      x2.moveTo(a - 0.02, b + 0.02);
+      x2.quadraticCurveTo(a - 0.09, b - 0.05, a - 0.2, b - 0.07);
+      x2.quadraticCurveTo(a - 0.08, b - 0.09, a + 0.025, b);
+      x2.fill();
+    }
+    if (fire > 0.05) {
+      x2.save();
+      for (const [n, base, cols] of [[34, 0.055, ["#ff7a1f", "#ff4a14", "#c92a12"]], [26, 0.036, ["#ffd84d", "#ffab2e", "#ff6a1c"]], [14, 0.022, ["#fffbe0", "#fff0a0", "#ffd84d"]]]) for (let i2 = n - 1; i2 >= 0; i2--) {
+        const q2 = (hash4(i2 + n) + t9 * 1.5) % 1, far = n === 14 ? 0.45 : n === 26 ? 0.8 : 1, r = base * (0.55 + q2 * 3) * (0.55 + fire * 0.5), px = 0.19 + q2 * 1.15 * far * fire, py = 0.05 + q2 * q2 * 0.14 + (hash4(i2 + 50 + n) - 0.5) * q2 * 0.2;
+        x2.globalAlpha = Math.min(1, (1 - q2) * 1.5) * 0.8;
+        x2.fillStyle = cols[Math.floor(q2 * 2.99)];
+        x2.beginPath();
+        x2.arc(px, py, r, 0, TAU4);
+        x2.fill();
+      }
+      x2.restore();
+    }
+    x2.save();
+    x2.translate(0.02, 0.035);
+    x2.rotate(o);
+    x2.fillStyle = look2.skin[1];
+    x2.beginPath();
+    x2.moveTo(-0.05, -0.02);
+    x2.lineTo(0.17, -0.012);
+    x2.quadraticCurveTo(0.2, 0.012, 0.16, 0.022);
+    x2.lineTo(-0.01, 0.034);
+    x2.closePath();
+    x2.fill();
+    x2.fillStyle = "#fff";
+    for (const q2 of [0.09, 0.13, 0.165]) {
+      poly2(x2, [[q2 - 0.01, -0.013], [q2, -0.04], [q2 + 0.01, -0.012]]);
+      x2.fill();
+    }
+    x2.restore();
+    x2.fillStyle = down(x2, -0.08, 0.06, look2.skin[0], look2.skin[1]);
+    x2.beginPath();
+    x2.moveTo(-0.075, 0.045);
+    x2.quadraticCurveTo(-0.08, -0.07, 0.02, -0.075);
+    x2.quadraticCurveTo(0.08, -0.07, 0.12, -0.035);
+    x2.quadraticCurveTo(0.2, -0.055, 0.225, -0.012);
+    x2.quadraticCurveTo(0.23, 0.022, 0.19, 0.022);
+    x2.lineTo(0.02, 0.032);
+    x2.closePath();
+    x2.fill();
+    x2.fillStyle = "#fff";
+    for (const q2 of [0.12, 0.155, 0.19]) {
+      poly2(x2, [[q2 - 0.01, 0.02], [q2, 0.046], [q2 + 0.01, 0.02]]);
+      x2.fill();
+    }
+    x2.fillStyle = "#ffe45c";
+    x2.beginPath();
+    x2.ellipse(0.05, -0.03, 0.021, 0.017, 0.2, 0, TAU4);
+    x2.fill();
+    x2.fillStyle = "#1a0610";
+    x2.beginPath();
+    x2.ellipse(0.054, -0.03, 6e-3, 0.015, 0, 0, TAU4);
+    x2.fill();
+    x2.strokeStyle = look2.bone;
+    x2.lineWidth = 0.014;
+    x2.beginPath();
+    x2.moveTo(0.02, -0.055);
+    x2.lineTo(0.075, -0.045);
+    x2.stroke();
+    x2.fillStyle = look2.bone;
+    x2.beginPath();
+    x2.arc(0.2, -0.022, 8e-3, 0, TAU4);
+    x2.fill();
+    x2.restore();
+    wing(-0.02, false);
+    x2.restore();
+  }
+  function redDragon(W3, H2, t9, U, kind) {
+    const b = U * (kind === "tall" ? 1.75 : 1.5), pad = b * 1.4, n = Math.floor((t9 + 2.75) / 11), q2 = (t9 + 2.75) / 11 - n, X3 = -pad + q2 * (W3 + pad * 2), d = n % 2 ? -1 : 1, puff = (a, z2) => Math.max(0, Math.min(1, (q2 - a) * 30, (z2 - q2) * 22));
+    return [d > 0 ? X3 : W3 - X3, H2 * { wide: 0.165, tall: 0.13, square: 0.13 }[kind] + Math.sin(t9 * 0.8 + 1) * U * 0.22, b, d, Math.max(puff(0.31, 0.47), puff(0.56, 0.74))];
+  }
+  function backdrop3(x2, W3, H2, t9, { U, floor, beat, kind }) {
+    const s = still3(W3, H2, U, floor, kind);
+    x2.drawImage(s.c, 0, 0, W3, H2);
+    for (let i2 = 0; i2 < 5; i2++) {
+      const w = U * (1.4 + hash4(i2) * 1.4), span = W3 + w * 2, X3 = (hash4(i2 + 9) * span + t9 * U * 0.07 * (1 + i2 * 0.2)) % span - w, Y = floor * (0.12 + hash4(i2 + 4) * 0.4);
+      x2.fillStyle = "rgba(255,190,170,.2)";
+      for (const [a, b, c] of [[0, 0, 1], [-0.3, -0.05, 0.55], [0.25, 0.05, 0.7]]) {
+        x2.beginPath();
+        x2.ellipse(X3 + a * w, Y + b * w, w * 0.5 * c, U * 0.13 * c, 0, 0, TAU4);
+        x2.fill();
+      }
+    }
+    s.lamps.forEach(([a, b, c], i2) => glow(x2, a, b, c * 2.4, "#ffb13d", 0.38 + 0.1 * Math.sin(t9 * 2.3 + i2 * 2.1)));
+    for (const [X3, Y, w, i2] of s.flags) {
+      x2.fillStyle = i2 % 2 ? "#ffc44d" : "#ff4d9d";
+      x2.beginPath();
+      x2.moveTo(X3, Y);
+      for (let k2 = 0; k2 <= 8; k2++) x2.lineTo(X3 + w * k2 / 8, Y + Math.sin(k2 * 0.8 - t9 * 6 + i2) * w * 0.07 * (k2 / 8) + w * 0.22 * k2 / 16);
+      for (let k2 = 8; k2 >= 0; k2--) x2.lineTo(X3 + w * k2 / 8, Y + w * 0.46 - w * 0.22 * k2 / 16 + Math.sin(k2 * 0.8 - t9 * 6 + i2) * w * 0.07 * (k2 / 8));
+      x2.fill();
+    }
+    const pass = (len, off, pad) => {
+      const n = Math.floor((t9 + off) / len), q2 = (t9 + off) / len - n;
+      return [n % 2 ? -1 : 1, -pad + q2 * (W3 + pad * 2), q2];
+    };
+    {
+      const [d, X3] = pass(15, 5, U * 1.5);
+      flyer(x2, d > 0 ? X3 : W3 - X3, H2 * (kind === "wide" ? 0.075 : 0.045) + Math.sin(t9 * 0.7) * U * 0.15, U * 0.72, d, t9, 2, DRAGONS[1], 0);
+    }
+    {
+      const [X3, Y, b, d, f] = redDragon(W3, H2, t9, U, kind);
+      flyer(x2, X3, Y, b, d, t9, 0, DRAGONS[0], f);
+      if (f > 0.1) glow(x2, X3 + d * b, Y + b * 0.1, U * 3, "#ff7a2e", f * 0.4);
+    }
+    const side = kind === "wide" ? [[0.035, 0.75], [0.965, 0.72], [0.32, 0.4], [0.635, 0.4]] : [[0.05, 0.5], [0.95, 0.5]];
+    side.forEach(([a, b], i2) => torch(x2, W3 * a, floor + U * b, U * (i2 < 2 ? 2.5 : 1.7) * (1 + beat * 0.015), t9, i2 * 2.4));
+  }
+  function plinth(x2, X3, Y, w, h2, t9, beat, seed, taper = 0) {
+    poly2(x2, [[X3 - w / 2, Y], [X3 + w / 2, Y], [X3 + w / 2 - taper, Y + h2], [X3 - w / 2 + taper, Y + h2]]);
+    x2.fillStyle = down(x2, Y, Y + h2, "#c39cb0", "#59407a");
+    x2.fill();
+    x2.save();
+    x2.clip();
+    stones(x2, X3 - w / 2, Y, w, h2, h2 * 0.9, seed * 50 + 3);
+    x2.restore();
+    const n = Math.max(1, Math.round(w / (h2 * 1.5))), sw = w / n;
+    for (let i2 = 0; i2 < n; i2++) {
+      const a = X3 - w / 2 + (i2 + 0.5) * sw, c = Math.min(sw * 0.72, h2 * 1.5), sway = Math.sin(t9 * 1.8 + i2 + seed) * h2 * 0.02;
+      x2.fillStyle = down(x2, Y, Y + h2 * 0.75, "#8c2be0", "#4c1196");
+      poly2(x2, [[a - c / 2, Y], [a + c / 2, Y], [a + c / 2 + sway, Y + h2 * 0.5], [a + sway, Y + h2 * 0.74], [a - c / 2 + sway, Y + h2 * 0.5]]);
+      x2.fill();
+      x2.strokeStyle = "#ffc44d";
+      x2.lineWidth = Math.max(1.5, h2 * 0.035);
+      x2.stroke();
+    }
+  }
+  function helmet(x2, r, id) {
+    if (id % 3 === 0) {
+      x2.fillStyle = "#ffc93f";
+      poly2(x2, [[-r * 0.95, -r * 0.55], [-r * 1.08, -r * 1.65], [-r * 0.5, -r * 1.15], [0, -r * 1.85], [r * 0.5, -r * 1.15], [r * 1.08, -r * 1.65], [r * 0.95, -r * 0.55]]);
+      x2.fill();
+      x2.fillStyle = "#ff4d9d";
+      x2.beginPath();
+      x2.arc(0, -r * 0.85, r * 0.17, 0, TAU4);
+      x2.fill();
+      return;
+    }
+    x2.fillStyle = down(x2, -r * 1.3, r, "#eef0fb", "#7f86a8");
+    x2.beginPath();
+    x2.moveTo(-r * 1.12, r * 0.85);
+    x2.lineTo(-r * 1.12, -r * 0.2);
+    x2.quadraticCurveTo(-r * 1.05, -r * 1.35, 0, -r * 1.4);
+    x2.quadraticCurveTo(r * 1.05, -r * 1.35, r * 1.12, -r * 0.2);
+    x2.lineTo(r * 1.12, r * 0.85);
+    x2.quadraticCurveTo(0, r * 1.25, -r * 1.12, r * 0.85);
+    x2.fill();
+    x2.strokeStyle = "rgba(50,40,90,.45)";
+    x2.lineWidth = r * 0.1;
+    x2.beginPath();
+    x2.moveTo(0, -r * 1.35);
+    x2.lineTo(0, r * 1);
+    x2.moveTo(-r * 1.1, r * 0.35);
+    x2.quadraticCurveTo(0, r * 0.65, r * 1.1, r * 0.35);
+    x2.stroke();
+    x2.fillStyle = ["#ff4d5e", "#8c3bff", "#ffc44d", "#36b6ff"][id % 4];
+    x2.beginPath();
+    x2.moveTo(-r * 0.12, -r * 1.3);
+    x2.quadraticCurveTo(-r * 0.3, -r * 2.5, r * 0.75, -r * 2.2);
+    x2.quadraticCurveTo(r * 0.3, -r * 1.9, r * 0.15, -r * 1.3);
+    x2.fill();
+  }
+  function embers(x2, W3, H2, U, t9) {
+    x2.save();
+    x2.globalCompositeOperation = "lighter";
+    for (let i2 = 0; i2 < 70; i2++) {
+      const z2 = hash4(i2 + 20), q2 = (hash4(i2) + t9 * (0.05 + z2 * 0.09)) % 1.05, X3 = (hash4(i2 + 500) + Math.sin(t9 * 0.9 + i2) * 0.018) * W3;
+      x2.globalAlpha = (1 - q2) * (0.45 + 0.45 * Math.sin(t9 * 6 + i2));
+      x2.fillStyle = z2 > 0.5 ? "#ffb347" : "#ff7a3c";
+      x2.beginPath();
+      x2.arc(X3, H2 * (1.02 - q2), U * (0.012 + z2 * 0.028), 0, TAU4);
+      x2.fill();
+    }
+    x2.restore();
+  }
+  var TAU4, hash4, pinned, kept3, DRAGONS, KNIGHTS;
+  var init_castle = __esm({
+    "../claddy-online/js/online/castle.js"() {
+      init_village();
+      TAU4 = Math.PI * 2;
+      hash4 = (i2) => {
+        const x2 = Math.sin(i2 * 63.7 + 2.9) * 41758.137;
+        return x2 - Math.floor(x2);
+      };
+      pinned = (x2, X3, Y, w, h2) => {
+        x2.fillStyle = down(x2, Y, Y + h2, "#8c2be0", "#5a14a8");
+        poly2(x2, [[X3 - w / 2, Y], [X3 + w / 2, Y], [X3 + w / 2, Y + h2 * 0.84], [X3, Y + h2], [X3 - w / 2, Y + h2 * 0.84]]);
+        x2.fill();
+        x2.strokeStyle = "#ffc44d";
+        x2.lineWidth = w * 0.07;
+        x2.stroke();
+        x2.fillStyle = "#ffd66b";
+        x2.font = `800 ${w * 0.8}px Hind, system-ui, sans-serif`;
+        x2.textAlign = "center";
+        x2.textBaseline = "middle";
+        x2.fillText("C", X3, Y + h2 * 0.45);
+        x2.textBaseline = "alphabetic";
+      };
+      kept3 = null;
+      DRAGONS = [{ skin: ["#ff6a4d", "#a3152f"], wing: ["#ff9a4d", "#b3203c"], bone: "#7d0f2a", belly: "#ffd27a" }, { skin: ["#5fd0a0", "#137a68"], wing: ["#9af0b8", "#1f8f78"], bone: "#0e5a50", belly: "#f3f0a8" }];
+      KNIGHTS = { col: ["#4a2468", "#2f1450", "#190930"], rim: ["#ffb27a", "#d9764f", "#8f4a52"], knights: true };
+    }
+  });
+
   // ../claddy-online/js/online/concert.js
   function cousin(art, turn, light = 1) {
     const c = mk(art.width * 0.62, art.height * 0.62), x2 = c.getContext("2d", { willReadFrequently: true });
@@ -10272,7 +10773,7 @@ ${start3}
     x2.stroke();
     x2.fillStyle = "#d5d8ea";
     x2.beginPath();
-    x2.ellipse(bx, foot, h2 * 0.07, h2 * 0.014, 0, 0, TAU4);
+    x2.ellipse(bx, foot, h2 * 0.07, h2 * 0.014, 0, 0, TAU5);
     x2.fill();
     x2.translate(X3, Y);
     x2.rotate(-0.82);
@@ -10289,7 +10790,7 @@ ${start3}
     g.addColorStop(1, "#5d6078");
     x2.fillStyle = g;
     x2.beginPath();
-    x2.ellipse(0, -h2 * 4e-3, h2 * 0.05, h2 * 0.058, 0, 0, TAU4);
+    x2.ellipse(0, -h2 * 4e-3, h2 * 0.05, h2 * 0.058, 0, 0, TAU5);
     x2.fill();
     x2.save();
     x2.clip();
@@ -10372,7 +10873,7 @@ ${start3}
       x2.rotate(Math.sin(t9 * 13 + k2) * 0.05 * (0.3 + beat * 2) + k2 * 0.08);
       x2.fillStyle = shine(x2, -r * 0.2, r * 0.2, "#fff0b8", "#c98a1c");
       x2.beginPath();
-      x2.ellipse(0, 0, r, r * 0.17, 0, 0, TAU4);
+      x2.ellipse(0, 0, r, r * 0.17, 0, 0, TAU5);
       x2.fill();
       x2.restore();
     };
@@ -10385,7 +10886,7 @@ ${start3}
       x2.fill();
       x2.fillStyle = "#f4f0ff";
       x2.beginPath();
-      x2.ellipse(cx, cy, r, r * 0.3, 0, 0, TAU4);
+      x2.ellipse(cx, cy, r, r * 0.3, 0, 0, TAU5);
       x2.fill();
       x2.strokeStyle = "#ffc44d";
       x2.lineWidth = h2 * 0.012;
@@ -10400,7 +10901,7 @@ ${start3}
     g.addColorStop(1, "#cfc2f5");
     x2.fillStyle = g;
     x2.beginPath();
-    x2.arc(0, -h2 * 0.2, R3, 0, TAU4);
+    x2.arc(0, -h2 * 0.2, R3, 0, TAU5);
     x2.fill();
     x2.strokeStyle = "#8c3bff";
     x2.lineWidth = h2 * 0.035;
@@ -10408,7 +10909,7 @@ ${start3}
     x2.strokeStyle = "#ffc44d";
     x2.lineWidth = h2 * 0.01;
     x2.beginPath();
-    x2.arc(0, -h2 * 0.2, R3 + h2 * 0.02, 0, TAU4);
+    x2.arc(0, -h2 * 0.2, R3 + h2 * 0.02, 0, TAU5);
     x2.stroke();
     x2.fillStyle = "#6a1fd0";
     x2.font = `800 ${Math.round(h2 * 0.26)}px Hind, system-ui, sans-serif`;
@@ -10468,17 +10969,18 @@ ${start3}
       x2.fillStyle = GLOW[(i2 + seed + Math.floor(t9 * 3)) % 6];
       x2.globalAlpha = 0.35 + 0.5 * Math.abs(Math.sin(t9 * 3 + i2 * 0.8 + seed)) * (0.5 + beat);
       x2.beginPath();
-      x2.arc(X3 - w / 2 + w * (i2 + 0.5) / n, Y + h2 * 0.2, h2 * 0.05 + 1, 0, TAU4);
+      x2.arc(X3 - w / 2 + w * (i2 + 0.5) / n, Y + h2 * 0.2, h2 * 0.05 + 1, 0, TAU5);
       x2.fill();
     }
     x2.globalAlpha = 1;
     x2.fillStyle = "#ffc44d";
     x2.fillRect(X3 - w / 2, Y, w, Math.max(2, h2 * 0.03));
   }
-  function shot(t9, whoAt, end) {
+  function shot(t9, whoAt, end, sky) {
     const len = 5.5, k2 = Math.floor(t9 / len), into = (t9 - k2 * len) / len;
     if (k2 === 0 || t9 > end - 4.5) return ["wide", into];
     const who = whoAt((k2 + 0.5) * len);
+    if (sky && who === "" && k2 % 2 === 0) return ["sky", into];
     const list2 = who === "back" ? ["back", "wide"] : "abc".includes(who || "-") ? ["back", "wide", "back"] : who === "" ? ["drums", "guitar", "wide", "fans"] : who === "both" ? ["wide", "near", "back", "close"] : ["near", "wide", "close", "wide"];
     return [list2[k2 % list2.length], into];
   }
@@ -10488,7 +10990,7 @@ ${start3}
       const s = U * (0.62 + Math.min(row, 4) * 0.2), gap = s * 0.98, n = Math.ceil(W3 / gap) + 4, y0 = base + row * U * 0.52;
       const col = (look2.col || ["#2a1160", "#1a0a42", "#0c0526"])[Math.min(row, 2)], rim = (look2.rim || ["#b06bff", "#8a4be0", "#5a2fa8"])[Math.min(row, 2)];
       for (let i2 = 0; i2 < n; i2++) {
-        const id = row * 97 + i2, a = hash4(id), b = hash4(id + 500), X3 = W3 / 2 + (i2 - (n - 1) / 2) * gap + (a - 0.5) * gap * 0.5 + row % 2 * gap * 0.5, jump = Math.abs(Math.sin(t9 * (3.6 + a * 1.1) + b * 6)) * s * (0.1 + joy * 0.16) + beat * s * 0.12, y2 = y0 + (b - 0.5) * s * 0.3 - jump, r = s * 0.24;
+        const id = row * 97 + i2, a = hash5(id), b = hash5(id + 500), X3 = W3 / 2 + (i2 - (n - 1) / 2) * gap + (a - 0.5) * gap * 0.5 + row % 2 * gap * 0.5, jump = Math.abs(Math.sin(t9 * (3.6 + a * 1.1) + b * 6)) * s * (0.1 + joy * 0.16) + beat * s * 0.12, y2 = y0 + (b - 0.5) * s * 0.3 - jump, r = s * 0.24;
         x2.save();
         x2.translate(X3, y2);
         x2.lineCap = "round";
@@ -10534,7 +11036,7 @@ ${start3}
           x2.quadraticCurveTo(s * 0.5, s * 0.32, s * 0.46, s * 1.6);
           x2.closePath();
         };
-        const kind = Math.floor(hash4(id + 77) * 5);
+        const kind = look2.knights ? 3 : Math.floor(hash5(id + 77) * 5);
         const head2 = (paint3) => {
           x2.beginPath();
           if (kind === 0) {
@@ -10551,10 +11053,10 @@ ${start3}
             x2.lineTo(r * 1.15, r * 1.7);
             x2.lineTo(r, 0);
           }
-          if (kind === 2) x2.ellipse(0, -r * 1.35, r * 0.5, r * 0.45, 0, 0, TAU4);
+          if (kind === 2) x2.ellipse(0, -r * 1.35, r * 0.5, r * 0.45, 0, 0, TAU5);
           paint3();
           x2.beginPath();
-          x2.ellipse(0, 0, r, r * 1.14, 0, 0, TAU4);
+          x2.ellipse(0, 0, r, r * 1.14, 0, 0, TAU5);
           paint3();
         };
         x2.strokeStyle = rim;
@@ -10570,34 +11072,36 @@ ${start3}
           const c = ["#c8323c", "#2f8f57", "#3b6fd0", "#d8a02c"][id % 4];
           x2.fillStyle = c;
           x2.beginPath();
-          x2.ellipse(0, -r * 0.35, r * 1.06, r * 1.05, 0, Math.PI, TAU4);
+          x2.ellipse(0, -r * 0.35, r * 1.06, r * 1.05, 0, Math.PI, TAU5);
           x2.fill();
           x2.fillStyle = "#eef3ff";
           x2.beginPath();
           x2.roundRect(-r * 1.14, -r * 0.5, r * 2.28, r * 0.42, r * 0.2);
           x2.fill();
           x2.beginPath();
-          x2.arc(0, -r * 1.48, r * 0.34, 0, TAU4);
+          x2.arc(0, -r * 1.48, r * 0.34, 0, TAU5);
           x2.fill();
           x2.fillStyle = c;
           x2.beginPath();
           x2.roundRect(-r * 1.1, r * 1.02, r * 2.2, r * 0.5, r * 0.22);
           x2.fill();
         }
+        if (look2.knights) helmet(x2, r, id);
         x2.restore();
       }
     }
   }
   function drawConcert(x2, W3, H2, t9, { band: band2, heard, f, lead, open: open3, wide, who, whoAt, moves, end, place = "concert" }) {
-    const village = place === "village", city = place === "city", town = city || place === "town", platform = village ? wood : town ? stand : box;
+    const village = place === "village", city = place === "city", town = city || place === "town", castle = place === "castle", scene = village || town || castle, edge = village ? "#f3f7ff" : town ? "#c98f55" : "#ffc44d", platform = village ? wood : town ? stand : castle ? plinth : box;
     const U = Math.min(W3 / 9.5, H2 / 9), P2 = H2 > W3 * 1.2 ? PLACES.narrow : W3 > H2 * 1.2 ? PLACES.wide : PLACES.square, beat = heard.beat[f], cx = W3 / 2, floor = H2 * P2.floor, bop = (k2) => Math.sin(t9 * 4.2 + k2) * 0.03, joy = who === "" || who === "both" ? 1 : 0.45, at2 = ([a, b, s]) => [cx + a * U, H2 * b, s * U];
-    const [name, into] = shot(t9, whoAt, end), [lx, ly, ls2] = at2(P2.lead), [bx, by2, bs2] = at2(P2.back[1]), ease = into * 0.09, aim = { wide: [1 + ease * 0.6, cx, H2 * 0.5], near: [1.45 + ease, lx + ls2 * 0.06, ly - ls2 * 0.42], close: [2 + ease, lx + ls2 * 0.08, ly - ls2 * 0.56], back: [(P2 === PLACES.wide ? 1.85 : 1.22) + ease, bx, by2 - bs2 * 0.36], drums: [1.9 + ease, ...((p2) => [p2[0], p2[1] - p2[2] * 0.42])(at2(P2.drums))], guitar: [1.8 + ease, ...((p2) => [p2[0], p2[1] - p2[2] * 0.42])(at2(P2.guitar))], fans: [1.18 + ease, cx, H2 * 0.6] }[name], z2 = aim[0], fx = clamp(aim[1], W3 / 2 / z2, W3 - W3 / 2 / z2), fy = clamp(aim[2], H2 / 2 / z2, H2 - H2 / 2 / z2);
+    const [name, into] = shot(t9, whoAt, end, castle), kindOf3 = P2 === PLACES.wide ? "wide" : P2 === PLACES.narrow ? "tall" : "square", [lx, ly, ls2] = at2(P2.lead), [bx, by2, bs2] = at2(P2.back[1]), ease = into * 0.09, aim = { wide: [1 + ease * 0.6, cx, H2 * 0.5], near: [1.45 + ease, lx + ls2 * 0.06, ly - ls2 * 0.42], close: [2 + ease, lx + ls2 * 0.08, ly - ls2 * 0.56], back: [(P2 === PLACES.wide ? 1.85 : 1.22) + ease, bx, by2 - bs2 * 0.36], drums: [1.9 + ease, ...((p2) => [p2[0], p2[1] - p2[2] * 0.42])(at2(P2.drums))], guitar: [1.8 + ease, ...((p2) => [p2[0], p2[1] - p2[2] * 0.42])(at2(P2.guitar))], fans: [1.18 + ease, cx, H2 * 0.6], sky: (([X3, Y, b, d]) => [(kindOf3 === "wide" ? 2.1 : 1.55) + ease, X3 + d * b * 0.35, Y])(redDragon(W3, H2, t9, U, kindOf3)) }[name], z2 = aim[0], fx = clamp(aim[1], W3 / 2 / z2, W3 - W3 / 2 / z2), fy = clamp(aim[2], H2 / 2 / z2, H2 - H2 / 2 / z2);
     x2.save();
     x2.translate(W3 / 2, H2 / 2);
     x2.scale(z2, z2);
     x2.translate(-fx, -fy);
     if (town) backdrop2(x2, W3, H2, t9, { U, floor, beat, joy, city, kind: P2 === PLACES.wide ? "wide" : P2 === PLACES.narrow ? "tall" : "square" });
     else if (village) backdrop(x2, W3, H2, t9, { U, floor, beat, kind: P2 === PLACES.wide ? "wide" : "tall" });
+    else if (castle) backdrop3(x2, W3, H2, t9, { U, floor, beat, kind: kindOf3 });
     else {
       x2.fillStyle = shine(x2, 0, H2, "#12043a", "#05010f");
       x2.fillRect(0, 0, W3, H2);
@@ -10615,10 +11119,10 @@ ${start3}
       x2.globalAlpha = 0.16 + beat * 0.14;
       x2.fillStyle = "#fff";
       for (let i2 = 0; i2 < rays; i2++) {
-        const a = i2 / rays * TAU4 + t9 * 0.18;
+        const a = i2 / rays * TAU5 + t9 * 0.18;
         x2.beginPath();
         x2.moveTo(cx, sy + sh * 0.62);
-        x2.arc(cx, sy + sh * 0.62, sw, a, a + TAU4 / rays / 2.4);
+        x2.arc(cx, sy + sh * 0.62, sw, a, a + TAU5 / rays / 2.4);
         x2.fill();
       }
       const bars = 30;
@@ -10647,7 +11151,7 @@ ${start3}
           for (const [r, c] of [[0.34 + beat * 0.03, "#2b1b52"], [0.2 + beat * 0.03, "#0a0518"], [0.08, "#6b4fb8"]]) {
             x2.fillStyle = c;
             x2.beginPath();
-            x2.arc(X3, y2 + U * 0.47, U * r, 0, TAU4);
+            x2.arc(X3, y2 + U * 0.47, U * r, 0, TAU5);
             x2.fill();
           }
         }
@@ -10692,7 +11196,7 @@ ${start3}
       dragon(x2, band2.back[i2], X3, Y + s * 0.03, s, solo === i2 ? bo2 : back ? Math.min(1, (bo2 * 2 + lag) / 3) : 0, wide, sway, false);
       mic(x2, X3 + s * 0.155, Y - s * 0.375, Y + s * 0.02, s, ["#ff4d9d", "#36d6ff", "#ffc44d"][i2]);
     });
-    x2.fillStyle = village ? "#f3f7ff" : town ? "#c98f55" : "#ffc44d";
+    x2.fillStyle = edge;
     x2.fillRect((r0 + r2) / 2 - (r2 - r0 + rs2 * 1.15) / 2, ry + rs2 * 0.025, r2 - r0 + rs2 * 1.15, U * 0.05);
     {
       const [X3, Y, s] = at2(P2.drums);
@@ -10720,7 +11224,7 @@ ${start3}
       guitar(x2, s, beat, t9);
       x2.restore();
       const w = s * 1.05;
-      if (village || town) platform(x2, X3, Y - s * 0.02, w, s * 0.32, t9, beat, 4);
+      if (scene) platform(x2, X3, Y - s * 0.02, w, s * 0.32, t9, beat, 4);
       else {
         x2.fillStyle = shine(x2, Y - s * 0.05, Y + s * 0.26, "#2a2140", "#0b0616");
         x2.beginPath();
@@ -10735,7 +11239,7 @@ ${start3}
         x2.fillStyle = "#17102a";
         for (const q2 of [-0.22, 0.22]) {
           x2.beginPath();
-          x2.ellipse(X3 + w * q2, Y + s * 0.1, s * 0.13, s * 0.085, 0, 0, TAU4);
+          x2.ellipse(X3 + w * q2, Y + s * 0.1, s * 0.13, s * 0.085, 0, 0, TAU5);
           x2.fill();
         }
       }
@@ -10749,7 +11253,7 @@ ${start3}
         const X3 = W3 * ((i2 + 0.5) / lamps), a = Math.sin(t9 * (0.7 + i2 % 3 * 0.22) + i2 * 1.3) * 0.62 + Math.sin(t9 * 0.31 + i2) * 0.15, L2 = H2 * 0.95, ex = X3 + Math.sin(a) * L2, ey = H2 * 0.05 + Math.cos(a) * L2, w = U * 0.75, q2 = x2.createLinearGradient(X3, H2 * 0.05, ex, ey);
         q2.addColorStop(0, GLOW[(i2 + Math.floor(t9 / 5.5)) % 6]);
         q2.addColorStop(1, "transparent");
-        x2.globalAlpha = (0.24 + beat * 0.24) * (village ? 0.55 : 1);
+        x2.globalAlpha = (0.24 + beat * 0.24) * (village ? 0.55 : castle ? 0.45 : 1);
         x2.fillStyle = q2;
         x2.beginPath();
         x2.moveTo(X3 - 3, H2 * 0.05);
@@ -10758,7 +11262,7 @@ ${start3}
         x2.lineTo(ex - w, ey);
         x2.fill();
       }
-      x2.globalAlpha = village ? 0.12 : 0.3;
+      x2.globalAlpha = village || castle ? 0.12 : 0.3;
       const sp = x2.createLinearGradient(0, 0, 0, ly);
       sp.addColorStop(0, "#fff6d8");
       sp.addColorStop(1, "rgba(255,246,216,.12)");
@@ -10771,7 +11275,7 @@ ${start3}
       x2.fill();
       x2.restore();
     }
-    if (!village && !town) {
+    if (!scene) {
       x2.fillStyle = "#1d1238";
       x2.fillRect(0, H2 * 0.03, W3, H2 * 0.018);
       x2.strokeStyle = "#4a3780";
@@ -10786,14 +11290,14 @@ ${start3}
         x2.shadowColor = GLOW[(i2 + Math.floor(t9 / 5.5)) % 6];
         x2.shadowBlur = U * 0.3;
         x2.beginPath();
-        x2.arc(W3 * ((i2 + 0.5) / lamps), H2 * 0.053, U * 0.09, 0, TAU4);
+        x2.arc(W3 * ((i2 + 0.5) / lamps), H2 * 0.053, U * 0.09, 0, TAU5);
         x2.fill();
       }
       x2.shadowBlur = 0;
     }
     {
       const [a, b, w, h2] = lead.box || [0, 0, lead.pic.width, lead.pic.height], s = Math.min(ls2 / h2, ls2 * 1.75 / w), pw = ls2 * (lead.desk ? 0.98 : 0.9), ph = H2 - ly, mid2 = lead.desk ? lead.pic.width * BODY : a + w / 2;
-      if (village || town) platform(x2, lx, ly - ls2 * 0.015, pw * 1.04, Math.min(ph, ls2 * 0.5), t9, beat, 1, pw * 0.05);
+      if (scene) platform(x2, lx, ly - ls2 * 0.015, pw * 1.04, Math.min(ph, ls2 * 0.5), t9, beat, 1, pw * 0.05);
       else {
         x2.fillStyle = shine(x2, ly, ly + ph * 0.7, "#6a24c8", "#1a0742");
         x2.beginPath();
@@ -10811,7 +11315,7 @@ ${start3}
       x2.shadowBlur = U * 0.25;
       x2.drawImage(lead.face, a, b, w, h2, (a - mid2) * s, -h2 * s, w * s, h2 * s);
       x2.restore();
-      x2.fillStyle = village ? "#f3f7ff" : town ? "#c98f55" : "#ffc44d";
+      x2.fillStyle = edge;
       round2(x2, lx - pw * 0.54, ly - ls2 * 0.03, pw * 1.08, ls2 * 0.045, ls2 * 0.02);
       x2.fill();
       x2.save();
@@ -10820,7 +11324,7 @@ ${start3}
       x2.fillStyle = "#fff";
       x2.shadowColor = "#d48bff";
       x2.shadowBlur = U * (0.2 + beat * 0.2);
-      if (lead.desk) x2.fillText("CLADDY", lx, ly + ls2 * (village || town ? 0.26 : 0.155));
+      if (lead.desk) x2.fillText("CLADDY", lx, ly + ls2 * (scene ? 0.26 : 0.155));
       x2.restore();
       const m = lead.mouth;
       mic(x2, lx + (m.x * lead.pic.width - mid2) * s + ls2 * 0.075, ly - (b + h2 - m.y * lead.pic.height) * s + ls2 * 0.12, ly, ls2 * 0.95);
@@ -10833,11 +11337,11 @@ ${start3}
       x2.scale(1 + (z2 - 1) * 0.6, 1 + (z2 - 1) * 0.6);
       x2.translate(-W3 / 2, -H2);
       if (town) crowd(x2, W3, H2, U, H2 * P2.crowd + U * 0.3 + up3, t9, beat, joy);
-      else fans(x2, W3, H2, U, H2 * P2.crowd + U * 0.3 + up3, t9, beat, joy, village ? PEOPLE : void 0);
+      else fans(x2, W3, H2, U, H2 * P2.crowd + U * 0.3 + up3, t9, beat, joy, village ? PEOPLE : castle ? KNIGHTS : void 0);
       x2.restore();
     }
     if (who === "both") for (let i2 = 0; i2 < 70; i2++) {
-      const y2 = (hash4(i2) + t9 * (0.09 + hash4(i2 + 40) * 0.09)) % 1.1 * H2, X3 = (hash4(i2 + 9) + Math.sin(t9 * 1.4 + i2) * 0.02) * W3;
+      const y2 = (hash5(i2) + t9 * (0.09 + hash5(i2 + 40) * 0.09)) % 1.1 * H2, X3 = (hash5(i2 + 9) + Math.sin(t9 * 1.4 + i2) * 0.02) * W3;
       x2.save();
       x2.translate(X3, y2);
       x2.rotate(t9 * 3 + i2);
@@ -10846,6 +11350,7 @@ ${start3}
       x2.restore();
     }
     if (village) snow(x2, W3, H2, U, t9);
+    else if (castle) embers(x2, W3, H2, U, t9);
     else if (!town && beat > 0.8) {
       x2.save();
       x2.globalCompositeOperation = "lighter";
@@ -10855,13 +11360,14 @@ ${start3}
       x2.restore();
     }
   }
-  var TAU4, hash4, mk, clamp, GLOW, BODY, shine, round2, PLACES;
+  var TAU5, hash5, mk, clamp, GLOW, BODY, shine, round2, PLACES;
   var init_concert = __esm({
     "../claddy-online/js/online/concert.js"() {
       init_town();
+      init_castle();
       init_village();
-      TAU4 = Math.PI * 2;
-      hash4 = (i2) => {
+      TAU5 = Math.PI * 2;
+      hash5 = (i2) => {
         const x2 = Math.sin(i2 * 91.7 + 3.1) * 43758.5453;
         return x2 - Math.floor(x2);
       };
@@ -16937,7 +17443,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
         }
         const o = (j * w + i2) * 4;
         if (gap) {
-          const deep = Y / (to2 || 1), tongue = Math.hypot(u / 0.62, (deep - 1.02) / 0.5) < 1, teeth = deep < 0.2 && to2 > H2 * 0.3 && Math.abs(u) < 0.78, c2 = teeth ? [246, 242, 236] : tongue ? [206, 74, 92] : [54, 10, 22], edge = Math.min(1, Math.min(Y, to2 - Y) / 1.6);
+          const deep = Y / (to2 || 1), tongue = Math.hypot(u / 0.62, (deep - 1.02) / 0.5) < 1, teeth2 = deep < 0.2 && to2 > H2 * 0.3 && Math.abs(u) < 0.78, c2 = teeth2 ? [246, 242, 236] : tongue ? [206, 74, 92] : [54, 10, 22], edge = Math.min(1, Math.min(Y, to2 - Y) / 1.6);
           for (let k2 = 0; k2 < 3; k2++) D[o + k2] = S[o + k2] * (1 - edge) * 0.6 + c2[k2] * edge;
           D[o + 3] = 255;
           continue;
@@ -17043,7 +17549,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       x2.scale(z2 * 1.02, z2 * 1.02);
       x2.drawImage(face2, -w / 2, -h2 / 2, w, h2);
       x2.restore();
-    } else if (["concert", "city", "town", "village"].includes(set.stage) && set.band) {
+    } else if (["concert", "castle", "city", "town", "village"].includes(set.stage) && set.band) {
       const whoAt = (s) => singer(set.marks?.length ? lineAt(set.marks, s) : null, set, heard, s);
       drawConcert(x2, W3, H2, t9, { place: set.stage, band: set.band, heard, f, lead: { face: face2, pic, box: set.box, desk: set.desk, mouth: set.mouth }, open: open3, wide: heard.wide[f], who: whoAt(t9), whoAt, moves: set.moves, end: heard.seconds || 1e9 });
     } else {
@@ -17156,7 +17662,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       };
       LEVELS = 20;
       SHAPES2 = { wide: ["Wide, for YouTube", 1280, 720], tall: ["Tall, for TikTok and Reels", 720, 1280], square: ["Square, for Facebook", 1080, 1080] };
-      STAGES = { concert: ["Concert: band, crowd and moving lights", "#1b0640", "#07020f", ["#a24bff", "#ffc44d", "#6a2bff", "#ff8be8"]], city: ["Summer city centre: big shops, tall buildings, huge crowd", "#5dbcf7", "#1f6fb8", ["#ffe45c", "#ff8a7a", "#7ccf8a", "#ffffff"]], town: ["Summer town: blue sky, sunshine and small shops", "#5dbcf7", "#1f6fb8", ["#ffe45c", "#ff8a7a", "#7ccf8a", "#ffffff"]], village: ["Christmas village: snow, a tree and fairy lights", "#0b2547", "#030a18", ["#ff4d5e", "#4be08a", "#ffe08a", "#8fd0ff"]], own: ["Keep the picture's own background"], purple: ["Purple and gold stage", "#1b0640", "#07020f", ["#a24bff", "#ffc44d", "#6a2bff", "#ff8be8"]], snow: ["Christmas snow", "#0b2547", "#030a18", ["#ff4d5e", "#4be08a", "#ffe08a", "#8fd0ff"]], sunset: ["Sunset", "#5a1a4c", "#170618", ["#ff8a4d", "#ffd34d", "#ff4d8d", "#c86bff"]], ocean: ["Ocean blue", "#053a5c", "#02101c", ["#36d6ff", "#4dffd0", "#3b7bff", "#b8f1ff"]] };
+      STAGES = { concert: ["Concert: band, crowd and moving lights", "#1b0640", "#07020f", ["#a24bff", "#ffc44d", "#6a2bff", "#ff8be8"]], castle: ["Castle at sunset: a flying dragon, fire and knights", "#5b2482", "#24104f", ["#ff8a4d", "#ffd34d", "#ff4d8d", "#c86bff"]], city: ["Summer city centre: big shops, tall buildings, huge crowd", "#5dbcf7", "#1f6fb8", ["#ffe45c", "#ff8a7a", "#7ccf8a", "#ffffff"]], town: ["Summer town: blue sky, sunshine and small shops", "#5dbcf7", "#1f6fb8", ["#ffe45c", "#ff8a7a", "#7ccf8a", "#ffffff"]], village: ["Christmas village: snow, a tree and fairy lights", "#0b2547", "#030a18", ["#ff4d5e", "#4be08a", "#ffe08a", "#8fd0ff"]], own: ["Keep the picture's own background"], purple: ["Purple and gold stage", "#1b0640", "#07020f", ["#a24bff", "#ffc44d", "#6a2bff", "#ff8be8"]], snow: ["Christmas snow", "#0b2547", "#030a18", ["#ff4d5e", "#4be08a", "#ffe08a", "#8fd0ff"]], sunset: ["Sunset", "#5a1a4c", "#170618", ["#ff8a4d", "#ffd34d", "#ff4d8d", "#c86bff"]], ocean: ["Ocean blue", "#053a5c", "#02101c", ["#36d6ff", "#4dffd0", "#3b7bff", "#b8f1ff"]] };
       rnd = (i2) => {
         const x2 = Math.sin(i2 * 127.1 + 11.7) * 43758.5453;
         return x2 - Math.floor(x2);
@@ -17345,7 +17851,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       const c = await toCanvas(await (await fetch(STAGE)).blob());
       return { c, face: rig(c, MOUTH), band: band(c, MOUTH), box: trim(c) };
     })();
-    async function still3(scene, w, hh) {
+    async function still4(scene, w, hh) {
       const a = await people(), c = canvas3(w, hh), one2 = { frames: 1, seconds: 60, open: [0.95], wide: [0], beat: [0.35], full: [1], quiet: [0] };
       drawMoment(c, a.face, a.c, one2, { stage: scene, cut: true, desk: true, band: a.band, mouth: MOUTH, box: a.box, marks: [{ t: 0, text: "x", who: "both" }], words: false, moves: 1 }, 2.1);
       return c;
@@ -17357,7 +17863,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       try {
         if (p2.scene) {
           const [w, hh] = K().size, k2 = Math.min(1, 1700 / Math.max(w, hh));
-          got = { img: await still3(p2.scene, Math.round(w * k2), Math.round(hh * k2)), cut: false };
+          got = { img: await still4(p2.scene, Math.round(w * k2), Math.round(hh * k2)), cut: false };
         } else if (p2.id !== "none") {
           const c = p2.canvas || await toCanvas(p2.blob || await (await fetch(p2.url)).blob());
           if (seeThrough(c)) got = { img: c, cut: true, box: trim(c) };
@@ -17491,7 +17997,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       for (const p2 of list2.filter((x2) => x2.scene)) {
         if (gone) return;
         try {
-          p2.thumb = (await still3(p2.scene, 480, 480)).toDataURL("image/jpeg", 0.7);
+          p2.thumb = (await still4(p2.scene, 480, 480)).toDataURL("image/jpeg", 0.7);
         } catch {
         }
         await new Promise((r) => setTimeout(r));
@@ -17513,7 +18019,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       KEEP = "claddy-designs";
       MOUTH = { x: 0.692, y: 0.502, w: 0.122, h: 0.088, tilt: 16, kind: "open" };
       STAGE = CLADDY_IMG['claddy-stage.webp'];
-      SCENES = { concert: "Concert", city: "City centre", town: "Summer town", village: "Christmas village" };
+      SCENES = { concert: "Concert", castle: "Castle", city: "City centre", town: "Summer town", village: "Christmas village" };
       canvas3 = (w, hh) => {
         const c = document.createElement("canvas");
         c.width = w;
@@ -20828,7 +21334,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 31 December 2026, update 22"),
+      h("p", { class: "muted" }, "Claddy version: 31 December 2026, update 23"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy2(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
