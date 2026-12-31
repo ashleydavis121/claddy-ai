@@ -264,6 +264,7 @@ body, .main, .hero, [data-theme=light] .main { background: var(--bg); } .side, .
 .player { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--raise); } .player .time { font-variant-numeric: tabular-nums; min-width: 38px; text-align: center; font-size: 14.5px; } .player .grow { min-width: 80px; } .player .vol { width: 90px; } .player .playb { width: 46px; height: 46px; border-radius: 50%; background: var(--violet, #7a2bf0); color: #fff; flex: none; }
 .songcard { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); } .songcard h3 { margin: 0; overflow-wrap: anywhere; } .songcard .words { white-space: pre-wrap; font: inherit; margin: 8px 0 0; } .songcard .wraprow { flex-wrap: wrap; } .changer { padding: 14px; border: 1px dashed var(--line); border-radius: 12px; }
 @media (max-width: 600px) { .player { flex-wrap: wrap; } .player .grow { flex: 1 1 100%; order: 5; } .player .vol { flex: 1; } }
+.picker .chosen .chip.on { background: linear-gradient(135deg, var(--violet, #7a2bf0), #4b1a9e); color: #fff; border-color: var(--gold); } .picker .chosen .chip svg { width: 15px; height: 15px; } .picker .tabsrow .tab { border-radius: 99px; font-size: 14.5px; background: transparent; } .picker .tabsrow .tab[aria-pressed=true] { border-color: var(--gold); font-weight: 600; box-shadow: inset 0 0 0 1px var(--gold); } .picker .tabsrow { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 
   </style>
   <script>
@@ -431,20 +432,20 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     mod
   ));
 
-  // claddy-online/js/online/env.js
+  // ../claddy-online/js/online/env.js
   var embedded, memo, feature;
   var init_env = __esm({
-    "claddy-online/js/online/env.js"() {
+    "../claddy-online/js/online/env.js"() {
       embedded = !!window.CLADDY_PREVIEW || typeof window.claude?.use === "function";
       memo = {};
       feature = (name) => memo[name] ||= embedded && window.claude?.use ? Promise.resolve(window.claude.use(name)).catch(() => null) : Promise.resolve(null);
     }
   });
 
-  // claddy-online/js/nav.js
+  // ../claddy-online/js/nav.js
   var KEY, listeners, here, keep, tell, nav;
   var init_nav = __esm({
-    "claddy-online/js/nav.js"() {
+    "../claddy-online/js/nav.js"() {
       init_env();
       KEY = "claddy-page";
       listeners = [];
@@ -494,10 +495,10 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // claddy-online/js/config.js
+  // ../claddy-online/js/config.js
   var CONFIG;
   var init_config = __esm({
-    "claddy-online/js/config.js"() {
+    "../claddy-online/js/config.js"() {
       CONFIG = {
         // Leave empty: Claddy's AI runs on each visitor's own device (free, private, no accounts).
         // Or put the address of YOUR OWN AI server so every visitor uses it, for example 'https://ai.example.com/v1'.
@@ -525,10 +526,10 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // claddy-online/js/vendor/buffer.js
+  // ../claddy-online/js/vendor/buffer.js
   var __create2, __defProp2, __getOwnPropDesc2, __getOwnPropNames2, __getProtoOf2, __hasOwnProp2, __commonJS, __copyProps2, __toESM2, require_base64_js, require_ieee754, require_buffer, import_buffer, export_Buffer;
   var init_buffer = __esm({
-    "claddy-online/js/vendor/buffer.js"() {
+    "../claddy-online/js/vendor/buffer.js"() {
       __create2 = Object.create;
       __defProp2 = Object.defineProperty;
       __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -2333,7 +2334,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // claddy-online/js/shared/formula.js
+  // ../claddy-online/js/shared/formula.js
   function tokenize(src) {
     const re = /\s*(?:(\d+(?:\.\d*)?(?:[eE][+-]?\d+)?|\.\d+)|"((?:[^"]|"")*)"|(\$?[A-Za-z]{1,3}\$?\d+(?::\$?[A-Za-z]{1,3}\$?\d+)?)(?![\w(])|([A-Za-z_][\w.]*)|(<=|>=|<>|[-+*/^&=<>(),%;]))/y;
     const out = [];
@@ -2590,7 +2591,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   var colName, colIndex, FormulaError, err, num, txt, nums, crit, round, FN, FUNCTIONS, toCsv;
   var init_formula = __esm({
-    "claddy-online/js/shared/formula.js"() {
+    "../claddy-online/js/shared/formula.js"() {
       colName = (n) => {
         let s = "";
         for (n++; n > 0; n = Math.floor((n - 1) / 26)) s = String.fromCharCode(65 + (n - 1) % 26) + s;
@@ -2676,10 +2677,10 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // claddy-online/js/online/common.js
+  // ../claddy-online/js/online/common.js
   var AppError, fail, O, MIME, extOf, mimeOf, safeFileName, uid;
   var init_common = __esm({
-    "claddy-online/js/online/common.js"() {
+    "../claddy-online/js/online/common.js"() {
       AppError = class extends Error {
         constructor(status, message, code) {
           super(message);
@@ -2738,7 +2739,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // claddy-online/js/online/store.js
+  // ../claddy-online/js/online/store.js
   async function load() {
     try {
       const steps2 = (async () => {
@@ -2824,7 +2825,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   var TABLES, T, blobs, durable, db, queue, writing, lastError, me, bc, open, readAll, put, del, putBlob, last, now;
   var init_store = __esm({
-    "claddy-online/js/online/store.js"() {
+    "../claddy-online/js/online/store.js"() {
       init_common();
       TABLES = ["projects", "files", "versions", "conversations", "messages", "items", "uploads", "meta"];
       T = Object.fromEntries(TABLES.map((t) => [t, /* @__PURE__ */ new Map()]));
@@ -2893,7 +2894,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // claddy-online/js/online/ai.js
+  // ../claddy-online/js/online/ai.js
   async function look() {
     if (embedded) {
       gpu = false;
@@ -3160,7 +3161,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   }
   var DEVICE, gpu, f16, why, worker, buffer, chip, gpuInfo, others, hasF16, onDeviceError, looking, aiCheck, installed, server, setServer, deviceProblem, hasAI, lib, engine, loaded, loading, report, line, fileId, text, specialist, specialists, roomFor, ask;
   var init_ai = __esm({
-    "claddy-online/js/online/ai.js"() {
+    "../claddy-online/js/online/ai.js"() {
       init_config();
       init_common();
       init_env();
@@ -3212,7 +3213,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
     }
   });
 
-  // claddy-online/js/online/build.js
+  // ../claddy-online/js/online/build.js
   function cleanPath(p) {
     const s = String(p || "").trim().replace(/\\/g, "/").replace(/^(\.?\/)+/, "").replace(/\/{2,}/g, "/");
     if (!s || s.length > 200 || s.endsWith("/") || /[\u0000-\u001f<>:"|?*#%]/.test(s) || s.split("/").some((x2) => x2 === ".." || x2 === "." || !x2.trim())) fail(400, `"${String(p).slice(0, 80)}" is not a usable file name.`);
@@ -3270,7 +3271,7 @@ ${add.join("\n")}
   }
   var TEXT_EXT, isText, BUILD_PROMPT, BlockParser, SMALL_BUILD_PROMPT, ABOUT_THIS, LOOK_PROMPT, JUST_CODE;
   var init_build = __esm({
-    "claddy-online/js/online/build.js"() {
+    "../claddy-online/js/online/build.js"() {
       init_common();
       TEXT_EXT = /* @__PURE__ */ new Set(["html", "htm", "css", "js", "mjs", "json", "txt", "md", "svg", "xml", "csv", "webmanifest", "ts", "jsx", "tsx", "py", "yml", "yaml", ""]);
       isText = (p) => TEXT_EXT.has(extOf(p));
@@ -3387,7 +3388,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     }
   });
 
-  // claddy-online/js/online/intent.js
+  // ../claddy-online/js/online/intent.js
   function justChat(t) {
     if (t.length > 140 || /\?/.test(t.replace(/\bhow('?s| are| is)?\s*(you|u|things|it going)[^?]*\?/gi, ""))) return false;
     const rest = t.replace(/\bfor now\b/gi, " ").replace(/\b(?:thanks|thank you|cheers|ta)\b(?:\s+(?:so much|very much|a lot|again|claddy|mate|friend))*(?:\s+for\s+[^,.!;]*?(?=\s+(?:and|but|now|can|could|please)\b|[,.!;]|$))?/gi, " "), kind = /\b(thanks|thank you|cheers|ta|hi|hiya|hello|hey|bye|goodbye|good (?:morning|afternoon|evening|night)|see you|how are you|how's it going|brilliant|perfect|lovely|amazing|awesome|fantastic|wonderful|great|nice|well done|good job|love it|looks good|cool)\b/i;
@@ -3395,7 +3396,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
   }
   var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange, wantsLook, wantsPart, THING_ONLY, wantsWork, PICTURE, PIC_ASK, wantsPicture;
   var init_intent = __esm({
-    "claddy-online/js/online/intent.js"() {
+    "../claddy-online/js/online/intent.js"() {
       THING = String.raw`(web\s?-?sit\w*|web\s?-?pages?|home\s?page|landing page|web\s?-?apps?|apps?|games?|calculator|quiz|portfolio|online (?:shop|store)|(?:one|single)[- ]page\w*|html(?: page)?)`;
       MAKE = String.raw`(?:build|biuld|bulid|buld|make|mak|create|creat|design|code|generate|develop|do|start)(?:ing)?`;
       ASK = new RegExp(String.raw`\b${MAKE}\b[^.?!\n]{0,60}?\b${THING}\b`, "i");
@@ -3413,7 +3414,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     }
   });
 
-  // claddy-online/js/online/look.js
+  // ../claddy-online/js/online/look.js
   function colourOf(t) {
     const m = t.match(COLOUR);
     if (!m) return "";
@@ -3472,7 +3473,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
   }
   var PARTS, SHADES, HUE, COLOUR, ok, tidy, find;
   var init_look = __esm({
-    "claddy-online/js/online/look.js"() {
+    "../claddy-online/js/online/look.js"() {
       PARTS = [
         ["footer", /\b(?:footer|foot ?er|bottom (?:bar|bit|part|section))\b/i, ["footer", ".footer", "#footer", ".site-footer"], "back"],
         ["header", /\b(?:header|hedder|heder|headder|banner|top (?:bar|bit|part|section))\b/i, ["header", ".header", "#header", ".hero", ".banner"], "back"],
@@ -3491,7 +3492,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     }
   });
 
-  // claddy-online/js/online/pieces.js
+  // ../claddy-online/js/online/pieces.js
   function blocks(d) {
     let b = d.body;
     for (let i2 = 0; i2 < 3; i2++) {
@@ -3523,24 +3524,24 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     const root = d.querySelector(tag) || (d.body.children.length === 1 && /^(SECTION|DIV|HEADER|FOOTER|ASIDE|ARTICLE|NAV)$/.test(d.body.firstElementChild.tagName) ? d.body.firstElementChild : d.body);
     return root.querySelector("*") || raw !== answer && textOf(root) ? root : null;
   }
-  function noInvented(html, known) {
+  function noInvented(html, known2) {
     const t = textOf(parse(html).body);
     let out = html, n = 0;
-    for (const x2 of phones(t)) if (!known.replace(/\D/g, "").includes(x2.replace(/\D/g, ""))) {
+    for (const x2 of phones(t)) if (!known2.replace(/\D/g, "").includes(x2.replace(/\D/g, ""))) {
       out = out.split(x2).join("[your phone number]");
       n++;
     }
-    for (const x2 of mails(t)) if (!known.toLowerCase().includes(x2.toLowerCase())) {
+    for (const x2 of mails(t)) if (!known2.toLowerCase().includes(x2.toLowerCase())) {
       out = out.split(x2).join("[your email]");
       n++;
     }
-    return { html: out.replace(/href="(?:tel|mailto):[^"]*\[[^"]*"/gi, 'href="#"').replace(/href="(tel|mailto):([^"]*)"/gi, (m, k, v) => known.replace(/\s/g, "").toLowerCase().includes(v.replace(/\s/g, "").toLowerCase()) || !n ? m : 'href="#"'), n };
+    return { html: out.replace(/href="(?:tel|mailto):[^"]*\[[^"]*"/gi, 'href="#"').replace(/href="(tel|mailto):([^"]*)"/gi, (m, k, v) => known2.replace(/\s/g, "").toLowerCase().includes(v.replace(/\s/g, "").toLowerCase()) || !n ? m : 'href="#"'), n };
   }
-  async function piece(ai, tag, asks, known, good) {
+  async function piece(ai, tag, asks, known2, good) {
     for (const more of ["", "\nReply with the html code block only."]) {
       const root = read(await ai(PIECE, asks + more), tag);
       if (!root) continue;
-      const inner = noInvented(root.innerHTML, known).html.trim();
+      const inner = noInvented(root.innerHTML, known2).html.trim();
       if (good(inner)) return inner;
     }
     return null;
@@ -3590,7 +3591,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     if (d.body.innerHTML === was) return { problem: problem || "Your menu is already there and up to date." };
     return { html: print2(d), ...old ? { say: "the menu" } : { added: "a menu" }, problem };
   }
-  async function one(html, t, ai, known) {
+  async function one(html, t, ai, known2) {
     const d = parse(html), low = t.toLowerCase();
     let m;
     if ((m = t.match(/\b(?:main )?(?:heading|title|headline)\b[^"“]*?\b(?:to say|to read|to|say|says|as)\s+["“']?(.+?)["”']?\s*$/i)) && !/\b(add|remove|delete)\b/i.test(t) && d.querySelector("h1")) {
@@ -3689,7 +3690,7 @@ This piece is now:
 ${old.slice(0, 5e3)}
 </${tag2}>
 
-Write the whole <${tag2}> again with this change, and keep everything else in it: ${t}`, `${known} ${textOf(d.body)}`, good);
+Write the whole <${tag2}> again with this change, and keep everything else in it: ${t}`, `${known2} ${textOf(d.body)}`, good);
       if (n) {
         target.innerHTML = adding ? keepFacts(n, t) : n;
         return { html: print2(d), say: `the ${nameOf(target)}`.replace(/^the "/, '"') };
@@ -3708,7 +3709,7 @@ ${like && tag === "section" ? `A piece that is already on the page, only to show
 ${like.outerHTML.slice(0, 900)}
 
 ` : ""}Write a new <${tag}> for this: ${t}
-It must be about that, and not repeat what is there.`, `${known} ${textOf(d.body)}`, (n) => textOf(parse(n).body).length > 3);
+It must be about that, and not repeat what is there.`, `${known2} ${textOf(d.body)}`, (n) => textOf(parse(n).body).length > 3);
     if (!inner) return { problem: "Claddy could not write that piece, so your page is exactly as it was. Press Try again." };
     const el = d.createElement(tag === "section" && like ? like.tagName : tag);
     if (tag === "section" && like?.className) el.className = like.className;
@@ -3741,13 +3742,13 @@ It must be about that, and not repeat what is there.`, `${known} ${textOf(d.body
     if (!/^[a-z][\w-]*$/i.test(e.id)) e.id = slug(e);
     return { html: print2(d), only: [`#${e.id}`] };
   }
-  async function editPage(html, text2, ai, known, prior = []) {
+  async function editPage(html, text2, ai, known2, prior = []) {
     const it = [...prior, text2].flatMap((x2) => KIND.filter(([, re]) => re.test(String(x2).replace(/\b(above|below|under|on top of|before|after)\b.*$/i, ""))).map(([k]) => k)).at(-1);
     const notes = [], left = [];
     let now2 = html;
-    known += ` ${text2}`;
+    known2 += ` ${text2}`;
     for (const raw of clauses(text2)) {
-      const lead = raw.replace(/\b(above|below|under|on top of|before|after)\b.*$/i, ""), c = it && !kindOf(lead) && /\b(above|below|under|on top of|before|after|top|bottom)\b/i.test(raw) ? raw.replace(/\b(it|that|this)\b(?! section| part)/i, `the ${it}`) : raw, r = await one(now2, c, ai, known);
+      const lead = raw.replace(/\b(above|below|under|on top of|before|after)\b.*$/i, ""), c = it && !kindOf(lead) && /\b(above|below|under|on top of|before|after|top|bottom)\b/i.test(raw) ? raw.replace(/\b(it|that|this)\b(?! section| part)/i, `the ${it}`) : raw, r = await one(now2, c, ai, known2);
       if (!r) {
         left.push(c);
         continue;
@@ -3770,7 +3771,7 @@ It must be about that, and not repeat what is there.`, `${known} ${textOf(d.body
   }
   var parse, print2, PHONE, MAIL, realPhone, phones, mails, VERB, clauses, skip, textOf, SEL, KIND, isBox, head, COMMON, stem, slug, kindOf, nameOf, PIECE, facts, keepFacts, about, swapText, style, firstBlock, put2, tell2;
   var init_pieces = __esm({
-    "claddy-online/js/online/pieces.js"() {
+    "../claddy-online/js/online/pieces.js"() {
       init_build();
       init_intent();
       init_look();
@@ -3841,7 +3842,7 @@ ${css}
     }
   });
 
-  // claddy-online/js/online/frontdesk.js
+  // ../claddy-online/js/online/frontdesk.js
   function kindOf2(t, files = []) {
     if (files.length && files.every(isPic)) return PHOTO.test(t) || BETTER.test(t) ? "photo" : "chat";
     const make = near(SHEET).test(t) ? "spreadsheet" : near(SLIDES).test(t) ? "slides" : "";
@@ -3874,7 +3875,7 @@ ${css}
   }
   var DO, near, SHEET, SLIDES, DOCS, WORDS, LANG, CODE, REWORK, FILEY, BETTER, PHOTO, ASKING, isPic, wantsSong, START, besidePage, changesLast, LABEL, wantsBetter;
   var init_frontdesk = __esm({
-    "claddy-online/js/online/frontdesk.js"() {
+    "../claddy-online/js/online/frontdesk.js"() {
       init_intent();
       DO = String.raw`(?:write|make|create|creat|build|draft|prepare|do|give|generate|design|produce|put together|type up|need|want|get|compose|set up|start|help me (?:with|write|make))`;
       near = (things) => new RegExp(String.raw`\b${DO}\b[^.?!\n]{0,60}?\b(?:${things})\b`, "i");
@@ -3899,7 +3900,7 @@ ${css}
     }
   });
 
-  // claddy-online/js/markdown.js
+  // ../claddy-online/js/markdown.js
   function inline(s) {
     const keep2 = [], hold = (x2) => `${keep2.push(x2) - 1}`;
     s = s.replace(/[\u0001\u0002]/g, "").replace(/(`+)([\s\S]*?[^`])\1(?!`)/g, (_, _t, c) => hold(`<code>${esc(c.trim())}</code>`));
@@ -4017,7 +4018,7 @@ ${css}
   }
   var esc, dedent, LIST, cells, md, OK;
   var init_markdown = __esm({
-    "claddy-online/js/markdown.js"() {
+    "../claddy-online/js/markdown.js"() {
       esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       dedent = (ls) => {
         const n = Math.min(...ls.filter((l) => l.trim()).map((l) => l.match(/^\s*/)[0].length));
@@ -4030,7 +4031,7 @@ ${css}
     }
   });
 
-  // claddy-online/js/online/coordinator.js
+  // ../claddy-online/js/online/coordinator.js
   function readDoc(answer) {
     const raw = (fence(answer) && fence(answer).length > answer.length * 0.6 ? fence(answer) : answer).trim(), html = cleanHtml(/<(h1|h2|p|ul)\b/i.test(raw) ? raw : md(raw));
     if (plain(html).length < 40) return null;
@@ -4279,7 +4280,7 @@ ${tell4}: ${wish}`, 3e3), data.slides[0]?.title || "Slides");
   }
   var BRIEF, fence, plain, short, sheetOk, NAME;
   var init_coordinator = __esm({
-    "claddy-online/js/online/coordinator.js"() {
+    "../claddy-online/js/online/coordinator.js"() {
       init_markdown();
       init_formula();
       init_frontdesk();
@@ -4315,7 +4316,7 @@ ${tell4}: ${wish}`, 3e3), data.slides[0]?.title || "Slides");
     }
   });
 
-  // claddy-online/js/online/painter.js
+  // ../claddy-online/js/online/painter.js
   function stopPainter() {
     worker2?.terminate();
     worker2 = null;
@@ -4387,7 +4388,7 @@ ${tell4}: ${wish}`, 3e3), data.slides[0]?.title || "Slides");
   }
   var LIB, MODEL, GUESS, CODE2, worker2, busy, hasPainter, alone, getPainter, NO, notAllowed, subject, kindIn, STYLES, COLOURS, styleIn, partsOf, paint;
   var init_painter = __esm({
-    "claddy-online/js/online/painter.js"() {
+    "../claddy-online/js/online/painter.js"() {
       init_ai();
       init_store();
       LIB = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.1/dist/transformers.min.js";
@@ -4466,7 +4467,7 @@ postMessage({ type: 'up' });
     }
   });
 
-  // claddy-online/js/online/enhancer.js
+  // ../claddy-online/js/online/enhancer.js
   function trueSize(c) {
     const big = Math.max(c.width, c.height), one2 = pixels(c).data;
     for (const n of [256, 320, 384, 448, 512, 640]) {
@@ -4563,7 +4564,7 @@ postMessage({ type: 'up' });
   }
   var ORT, PAD, TILE, CODE3, canvas, draw, pixels, toPng, model, getModel, SHAPES;
   var init_enhancer = __esm({
-    "claddy-online/js/online/enhancer.js"() {
+    "../claddy-online/js/online/enhancer.js"() {
       ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/";
       PAD = 12;
       TILE = 128;
@@ -4607,7 +4608,7 @@ self.onmessage = async ({ data: d }) => { try {
     }
   });
 
-  // claddy-online/js/online/flux.js
+  // ../claddy-online/js/online/flux.js
   async function allowed() {
     for (const name of ["loopback-network", "local-network-access"]) {
       try {
@@ -4737,7 +4738,7 @@ self.onmessage = async ({ data: d }) => { try {
   }
   var FLUX_AT, SIZE, FLUX_SIZES, wait, stopped, fail2, up, hasFlux, fluxUp, base64, SAY, fluxPaint, engine2, chooseEngine, ENGINES;
   var init_flux = __esm({
-    "claddy-online/js/online/flux.js"() {
+    "../claddy-online/js/online/flux.js"() {
       init_common();
       init_env();
       init_painter();
@@ -4775,7 +4776,7 @@ self.onmessage = async ({ data: d }) => { try {
     }
   });
 
-  // claddy-online/js/online/outline.js
+  // ../claddy-online/js/online/outline.js
   async function open2(blob) {
     return createImageBitmap(blob, { imageOrientation: "from-image" });
   }
@@ -4848,13 +4849,13 @@ self.onmessage = async ({ data: d }) => { try {
   }
   var canvas2, png;
   var init_outline = __esm({
-    "claddy-online/js/online/outline.js"() {
+    "../claddy-online/js/online/outline.js"() {
       canvas2 = (w, h2) => Object.assign(document.createElement("canvas"), { width: w, height: h2 });
       png = (c) => new Promise((ok2, no) => c.toBlob((b) => b ? ok2(b) : no(new Error("The picture could not be saved.")), "image/png"));
     }
   });
 
-  // claddy-online/js/vendor/fflate.js
+  // ../claddy-online/js/vendor/fflate.js
   function deflateSync(data, opts) {
     return dopt(data, opts || {}, 0, 0);
   }
@@ -4863,7 +4864,7 @@ self.onmessage = async ({ data: d }) => { try {
   }
   var u8, u16, i32, fleb, fdeb, clim, freb, _a, fl, revfl, _b, fd, revfd, rev, x, i, hMap, flt, i, i, i, i, fdt, i, flm, flrm, fdm, fdrm, max, bits, bits16, shft, slc, ec, err2, inflt, wbits, wbits16, hTree, ln, lc, clen, wfblk, wblk, deo, et, dflt, dopt, td, tds;
   var init_fflate = __esm({
-    "claddy-online/js/vendor/fflate.js"() {
+    "../claddy-online/js/vendor/fflate.js"() {
       u8 = Uint8Array;
       u16 = Uint16Array;
       i32 = Int32Array;
@@ -5536,7 +5537,7 @@ self.onmessage = async ({ data: d }) => { try {
     }
   });
 
-  // claddy-online/js/online/zip.js
+  // ../claddy-online/js/online/zip.js
   function makeZip(entries, date = /* @__PURE__ */ new Date()) {
     const time = date.getHours() << 11 | date.getMinutes() << 5 | date.getSeconds() >> 1;
     const day2 = Math.max(1980, date.getFullYear()) - 1980 << 9 | date.getMonth() + 1 << 5 | date.getDate();
@@ -5599,7 +5600,7 @@ self.onmessage = async ({ data: d }) => { try {
   }
   var TABLE, crc32, inflate;
   var init_zip = __esm({
-    "claddy-online/js/online/zip.js"() {
+    "../claddy-online/js/online/zip.js"() {
       init_fflate();
       init_buffer();
       TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
@@ -5618,7 +5619,7 @@ self.onmessage = async ({ data: d }) => { try {
     }
   });
 
-  // claddy-online/js/online/extract.js
+  // ../claddy-online/js/online/extract.js
   function xlsxRows(buf) {
     const z = readZip(buf), read4 = (n) => z.get(n)?.().toString("utf8") || "";
     const shared = [...read4("xl/sharedStrings.xml").matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map((m) => [...(m[1] || "").replace(/<rPh[\s\S]*?<\/rPh>/g, "").matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((t) => un(t[1])).join(""));
@@ -5692,7 +5693,7 @@ ${page2.trim()}`);
   }
   var un, TEXT, pdfLib, onePieceReader;
   var init_extract = __esm({
-    "claddy-online/js/online/extract.js"() {
+    "../claddy-online/js/online/extract.js"() {
       init_common();
       init_zip();
       un = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (_, h2) => String.fromCodePoint(parseInt(h2, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&amp;/g, "&");
@@ -5707,7 +5708,7 @@ ${page2.trim()}`);
     }
   });
 
-  // claddy-online/js/online/inline.js
+  // ../claddy-online/js/online/inline.js
   function singleHtml(read4, listAll, page2 = "index.html") {
     const warnings = [], used2 = /* @__PURE__ */ new Set([page2]);
     const load2 = (from, ref) => {
@@ -5778,7 +5779,7 @@ ${js}
   }
   var folder, joinPath;
   var init_inline = __esm({
-    "claddy-online/js/online/inline.js"() {
+    "../claddy-online/js/online/inline.js"() {
       init_common();
       folder = (p) => p.split("/").slice(0, -1);
       joinPath = (dir, ref) => {
@@ -5792,7 +5793,7 @@ ${js}
     }
   });
 
-  // claddy-online/js/online/links.js
+  // ../claddy-online/js/online/links.js
   async function pack(data, password) {
     const body = deflateSync(new TextEncoder().encode(JSON.stringify(data)), { level: 9 });
     if (!password) return "o." + url64(body);
@@ -5801,7 +5802,7 @@ ${js}
   }
   var url64, keyFrom;
   var init_links = __esm({
-    "claddy-online/js/online/links.js"() {
+    "../claddy-online/js/online/links.js"() {
       init_fflate();
       init_buffer();
       url64 = (u) => export_Buffer.from(u).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -5809,7 +5810,7 @@ ${js}
     }
   });
 
-  // claddy-online/js/online/ooxml.js
+  // ../claddy-online/js/online/ooxml.js
   function htmlBlocks(html) {
     const blocks3 = [];
     let cur = null, row = null, cell = null;
@@ -6064,7 +6065,7 @@ ${js}
   }
   var X, esc2, REL, PKG, rels, types, ENT, unent, plain2, htmlToText, md2, htmlToMd, THEMES;
   var init_ooxml = __esm({
-    "claddy-online/js/online/ooxml.js"() {
+    "../claddy-online/js/online/ooxml.js"() {
       init_zip();
       init_formula();
       X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n';
@@ -6104,7 +6105,7 @@ ${js}
     }
   });
 
-  // claddy-online/js/online/preview.js
+  // ../claddy-online/js/online/preview.js
   function pageHtml(read4, list2, page2 = "index.html") {
     const r = singleHtml(read4, list2, page2);
     if (!r) return `<!doctype html><meta charset="utf-8"><body style="font:18px system-ui;display:grid;place-items:center;min-height:90vh;color:#4b3f70;text-align:center">${page2 === "index.html" ? "This project does not have an index.html page yet." : "This project has no page with that name."}`;
@@ -6113,7 +6114,7 @@ ${js}
   }
   var SANDBOX, HELPER, linkedPage;
   var init_preview = __esm({
-    "claddy-online/js/online/preview.js"() {
+    "../claddy-online/js/online/preview.js"() {
       init_inline();
       SANDBOX = "allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-downloads allow-pointer-lock";
       HELPER = `<script>(function(){function m(){var d={};return{getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}
@@ -6133,11 +6134,11 @@ addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a
     }
   });
 
-  // claddy-online/js/online/prompts.js
+  // ../claddy-online/js/online/prompts.js
   function chatHint(text2, name) {
-    const has = (re) => re.test(text2), todo = [];
-    const hello = has(/^\W*(hi|hiya|hello|hey|heya|yo|good (morning|afternoon|evening)|morning|evening|alright)\b/i), how = has(/\bhow('?s| is| are| r)?\s*(you|u|ya|it|things|your day|life)\b(?=\s*(doing|going|today|been|feeling|keeping|mate|friend|claddy|so far|this|\?|!|,|\.|$))/i);
-    const named = has(/\bmy name(?:'s| is|s)\b/i), nice = has(/\b(nice|good|great|lovely|pleased) to (meet|chat|talk|speak|see)/i), thanks = has(/\b(thanks|thank you|cheers)\b/i), bye = has(/\b(bye|goodbye|good night|see you later|see ya)\b/i);
+    const has2 = (re) => re.test(text2), todo = [];
+    const hello = has2(/^\W*(hi|hiya|hello|hey|heya|yo|good (morning|afternoon|evening)|morning|evening|alright)\b/i), how = has2(/\bhow('?s| is| are| r)?\s*(you|u|ya|it|things|your day|life)\b(?=\s*(doing|going|today|been|feeling|keeping|mate|friend|claddy|so far|this|\?|!|,|\.|$))/i);
+    const named = has2(/\bmy name(?:'s| is|s)\b/i), nice = has2(/\b(nice|good|great|lovely|pleased) to (meet|chat|talk|speak|see)/i), thanks = has2(/\b(thanks|thank you|cheers)\b/i), bye = has2(/\b(bye|goodbye|good night|see you later|see ya)\b/i);
     if (text2.length > 300 || !(hello || how || named || nice || thanks || bye)) return "";
     if (hello) todo.push(`say hello back${name ? ` to ${name}` : ""}`);
     if (how) todo.push("say how you are doing today");
@@ -6151,7 +6152,7 @@ addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a
   }
   var CHAT_PROMPT, PLAIN, ASSIST, SMALL_CHAT_PROMPT, CHAT_EXAMPLES, NOT_NAMES, nameSaid, QUICK_CHAT_PROMPT, QUICK_EXAMPLES, AFTER_PROMPT, AFTER, AFTER_EXAMPLES, NOTES_PROMPT, saysThanks;
   var init_prompts = __esm({
-    "claddy-online/js/online/prompts.js"() {
+    "../claddy-online/js/online/prompts.js"() {
       CHAT_PROMPT = (userName) => `You are Claddy AI, a friendly, capable assistant with a cheerful purple dragon personality. Be warm, clear and genuinely useful, and answer first without filler. Use Markdown when it helps. Put code in fenced code blocks with the language named.
 Be honest about what you can do in this chat: you can read attached files and pictures, write and explain. You cannot send messages, make purchases, or change anything outside this chat. If the customer wants a website or app built, tell them they can press "Live Preview" at the top of the chat to have you build it with a live view beside the conversation, or you can give them a single HTML file here - it is their choice.
 Today is ${(/* @__PURE__ */ new Date()).toDateString()}.${userName ? ` The customer's name is ${userName}.` : ""}`;
@@ -6213,10 +6214,10 @@ What happened: ${what.slice(0, 300)}`;
     }
   });
 
-  // claddy-online/js/online/templates.js
+  // ../claddy-online/js/online/templates.js
   var TEMPLATES, FILES;
   var init_templates = __esm({
-    "claddy-online/js/online/templates.js"() {
+    "../claddy-online/js/online/templates.js"() {
       TEMPLATES = [
         {
           "id": "music-store",
@@ -6341,7 +6342,7 @@ showBasket();
     }
   });
 
-  // claddy-online/js/online/backend.js
+  // ../claddy-online/js/online/backend.js
   function write2(pid, path, data) {
     if (data.length > 25 * 1048576) fail(413, "That file is too large for a project (25 MB limit).");
     const k = fkey(pid, path), old = T.files.get(k), same = old && blobs.get(old.blob);
@@ -6535,10 +6536,10 @@ ${v.notes}`;
           s.send("file", { path, action: "failed" });
         }
       };
-      const flat = (t) => t.replace(/\s+/g, " ").trim(), same = (path, body) => {
+      const flat2 = (t) => t.replace(/\s+/g, " ").trim(), same = (path, body) => {
         try {
           const q = cleanPath(path);
-          return small && T.files.has(fkey(p.id, q)) && flat(read2(p.id, q).toString("utf8")) === flat(body);
+          return small && T.files.has(fkey(p.id, q)) && flat2(read2(p.id, q).toString("utf8")) === flat2(body);
         } catch {
           return false;
         }
@@ -6678,8 +6679,8 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
     }
     return null;
   }
-  async function finishDesk(v, model2, text2, results, note2, s) {
-    const meta = { model: model2.name, results: results.map(({ kind, ok: ok2, title: t, id, problem, undo }) => ({ kind, ok: ok2, title: t, id, problem, undo })), ...note2 && { note: note2 } };
+  async function finishDesk(v, model2, text2, results, note3, s) {
+    const meta = { model: model2.name, results: results.map(({ kind, ok: ok2, title: t, id, problem, undo }) => ({ kind, ok: ok2, title: t, id, problem, undo })), ...note3 && { note: note3 } };
     addMsg(v.id, "assistant", text2, [], meta);
     await saved();
     s.send("saved", { ...meta, files: [] });
@@ -6950,7 +6951,7 @@ ${h2}
   }
   var MAX_UPLOAD, B, ready, title, own, by, newest, bytes, filesOf, fkey, read2, touch, removeFile, reader, paths, project, previewPage, urls, fileOut, convOut, itemOut, msgs, chatMd, profile, quota, used, personal, note, withSearch, addMsg, newConv, steps, asker, ITEM, system0, esc3, R, on, OK2, KINDS;
   var init_backend = __esm({
-    "claddy-online/js/online/backend.js"() {
+    "../claddy-online/js/online/backend.js"() {
       init_config();
       init_buffer();
       init_formula();
@@ -7286,9 +7287,9 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // claddy-online/js/api.js
+  // ../claddy-online/js/api.js
   async function assist2(mode, input, { attachments: attachments2, onText, signal } = {}) {
-    let out = "", note2 = "";
+    let out = "", note3 = "";
     const status = (d) => dispatchEvent(new CustomEvent("claddy-status", { detail: d.text }));
     try {
       await stream("/assist", { mode, input, attachments: attachments2, model: store.me.user.settings.model }, { text: (t) => {
@@ -7296,13 +7297,13 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         out += t;
         onText?.(out);
       }, status, done: (d) => {
-        note2 = d.note;
+        note3 = d.note;
       } }, signal);
     } finally {
       status({ text: "" });
       refreshMe();
     }
-    if (!out.trim()) throw Object.assign(new Error(note2 || "The AI returned an empty answer. Please try again."), { code: "empty" });
+    if (!out.trim()) throw Object.assign(new Error(note3 || "The AI returned an empty answer. Please try again."), { code: "empty" });
     return out;
   }
   async function upload(file, source = "") {
@@ -7312,7 +7313,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var store, listeners2, onMe, setMe, timer, refreshMe, api, putRaw, stream2;
   var init_api = __esm({
-    "claddy-online/js/api.js"() {
+    "../claddy-online/js/api.js"() {
       init_backend();
       store = { me: null, pending: null };
       listeners2 = /* @__PURE__ */ new Set();
@@ -7333,7 +7334,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // claddy-online/js/online/device.js
+  // ../claddy-online/js/online/device.js
   async function lookAtDevice() {
     const gpu2 = await recheck(), info = gpuInfo(), memory = navigator.deviceMemory || 0, cores = navigator.hardwareConcurrency || 0;
     let free = 0;
@@ -7353,13 +7354,13 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var GB;
   var init_device = __esm({
-    "claddy-online/js/online/device.js"() {
+    "../claddy-online/js/online/device.js"() {
       init_ai();
       GB = 1073741824;
     }
   });
 
-  // claddy-online/js/brain.js
+  // ../claddy-online/js/brain.js
   async function getBrain(id) {
     if (job3) return job3.done;
     job3 = { id, share: 0, text: "Starting" };
@@ -7420,7 +7421,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var SIZE2, job3, watchers, onJob, tell3, tick;
   var init_brain = __esm({
-    "claddy-online/js/brain.js"() {
+    "../claddy-online/js/brain.js"() {
       init_api();
       init_ui();
       init_ai();
@@ -7435,7 +7436,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // claddy-online/js/ui.js
+  // ../claddy-online/js/ui.js
   function icon(name, cls = "") {
     const s = document.createElementNS(SVG, "svg"), u = document.createElementNS(SVG, "use");
     s.setAttribute("class", `i ${cls}`.trim());
@@ -7633,7 +7634,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
   }
   var SVG, fill, btn, iconBtn, field, select, bytes2, ago, oops, busy2, confirmBox, askText, copyText, pickFiles, pickAndUpload, go, empty, debounce, needsAI;
   var init_ui = __esm({
-    "claddy-online/js/ui.js"() {
+    "../claddy-online/js/ui.js"() {
       init_nav();
       init_api();
       init_ai();
@@ -7734,7 +7735,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     }
   });
 
-  // claddy-online/js/pages/account.js
+  // ../claddy-online/js/pages/account.js
   var account_exports = {};
   __export(account_exports, {
     default: () => account_default
@@ -7762,13 +7763,13 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
     ) };
   }
   var init_account = __esm({
-    "claddy-online/js/pages/account.js"() {
+    "../claddy-online/js/pages/account.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // claddy-online/js/chatpanel.js
+  // ../claddy-online/js/chatpanel.js
   function richText(text2, { preview = true } = {}) {
     const el = h("div", { class: "md", innerHTML: md(text2) });
     for (const c of el.querySelectorAll(".code")) {
@@ -8203,7 +8204,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var AV, EXT, stepName;
   var init_chatpanel = __esm({
-    "claddy-online/js/chatpanel.js"() {
+    "../claddy-online/js/chatpanel.js"() {
       init_api();
       init_ui();
       init_brain();
@@ -8218,7 +8219,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // claddy-online/js/pages/library.js
+  // ../claddy-online/js/pages/library.js
   var library_exports = {};
   __export(library_exports, {
     askBox: () => askBox,
@@ -8292,14 +8293,14 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   }
   var init_library = __esm({
-    "claddy-online/js/pages/library.js"() {
+    "../claddy-online/js/pages/library.js"() {
       init_nav();
       init_api();
       init_ui();
     }
   });
 
-  // claddy-online/js/pages/agents.js
+  // ../claddy-online/js/pages/agents.js
   var agents_exports = {};
   __export(agents_exports, {
     default: () => agents_default
@@ -8391,7 +8392,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var EX;
   var init_agents = __esm({
-    "claddy-online/js/pages/agents.js"() {
+    "../claddy-online/js/pages/agents.js"() {
       init_api();
       init_ui();
       init_chatpanel();
@@ -8404,7 +8405,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // claddy-online/js/pages/aitools.js
+  // ../claddy-online/js/pages/aitools.js
   var aitools_exports = {};
   __export(aitools_exports, {
     default: () => aitools_default,
@@ -8415,7 +8416,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var CARDS, toolCards;
   var init_aitools = __esm({
-    "claddy-online/js/pages/aitools.js"() {
+    "../claddy-online/js/pages/aitools.js"() {
       init_ui();
       CARDS = [
         ["live", "Live Preview", "eye", "#2ee66b", "Build a website or app and watch it appear"],
@@ -8442,7 +8443,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // claddy-online/js/pages/analysis.js
+  // ../claddy-online/js/pages/analysis.js
   var analysis_exports = {};
   __export(analysis_exports, {
     default: () => analysis_default
@@ -8523,7 +8524,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   }
   var QS;
   var init_analysis = __esm({
-    "claddy-online/js/pages/analysis.js"() {
+    "../claddy-online/js/pages/analysis.js"() {
       init_nav();
       init_api();
       init_ui();
@@ -8533,7 +8534,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // claddy-online/js/pages/chat.js
+  // ../claddy-online/js/pages/chat.js
   var chat_exports = {};
   __export(chat_exports, {
     default: () => chat_default
@@ -8617,7 +8618,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     };
   }
   var init_chat = __esm({
-    "claddy-online/js/pages/chat.js"() {
+    "../claddy-online/js/pages/chat.js"() {
       init_nav();
       init_api();
       init_ui();
@@ -8625,7 +8626,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     }
   });
 
-  // claddy-online/js/pages/code.js
+  // ../claddy-online/js/pages/code.js
   var code_exports = {};
   __export(code_exports, {
     default: () => code_default
@@ -8690,9 +8691,9 @@ Preferred language: ${lang}`}`, { signal: ctl.signal, onText: (x2) => out.replac
     };
     function run() {
       if (!area.value.trim()) return toast("There is no code to run yet.", "info");
-      const f = h("iframe", { class: "runner", sandbox: "allow-scripts allow-modals", title: "Code output" }), safe = area.value.replace(/<\/script/gi, "<\\/script").replace(/<\!--/g, "<\\!--");
+      const f = h("iframe", { class: "runner", sandbox: "allow-scripts allow-modals", title: "Code output" }), safe2 = area.value.replace(/<\/script/gi, "<\\/script").replace(/<\!--/g, "<\\!--");
       f.srcdoc = lang === "HTML" ? area.value : `<!doctype html><meta charset="utf-8"><body style="margin:0;padding:12px;font:14px/1.5 ui-monospace,Consolas,monospace;background:#0b0620;color:#e9e2ff;white-space:pre-wrap"><script>(function(){var n=0;function line(t,c){n++;var d=document.createElement('div');d.textContent=t;if(c)d.style.color=c;document.body.append(d)}function show(v){if(typeof v==='string')return v;if(v instanceof Error)return String(v);try{return JSON.stringify(v,null,2)||String(v)}catch(x){return String(v)}}['log','info','warn','error'].forEach(function(k){console[k]=function(){line([].map.call(arguments,show).join(' '),{warn:'#ffd166',error:'#ff8a8a'}[k])}});onerror=function(m){line(m,'#ff8a8a')};addEventListener('unhandledrejection',function(e){line(String(e.reason),'#ff8a8a')});addEventListener('load',function(){setTimeout(function(){if(!n)line('The code ran and printed nothing. Use console.log to show results.','#a99fc4')},300)})})()<\/script><script>
-${safe}
+${safe2}
 <\/script>`;
       out.replaceChildren(h("h3", {}, "Output"), f);
     }
@@ -8730,7 +8731,7 @@ ${safe}
   }
   var LANGS, EXT2, DO2;
   var init_code = __esm({
-    "claddy-online/js/pages/code.js"() {
+    "../claddy-online/js/pages/code.js"() {
       init_api();
       init_ui();
       init_chatpanel();
@@ -8740,7 +8741,7 @@ ${safe}
     }
   });
 
-  // claddy-online/js/pages/documents.js
+  // ../claddy-online/js/pages/documents.js
   var documents_exports = {};
   __export(documents_exports, {
     default: () => documents_default
@@ -8755,7 +8756,7 @@ ${safe}
       words.textContent = `${t ? t.split(/\s+/).length : 0} words`;
       page2.classList.toggle("blank", !t && !page2.querySelector("li,table,hr"));
     };
-    const save = autosave(async () => {
+    const save2 = autosave(async () => {
       await api("PUT", "/items/" + doc.id, { title: title2.value || "Untitled document", data: { html: cleanHtml(page2.innerHTML) } });
       refreshMe();
     });
@@ -8763,12 +8764,12 @@ ${safe}
       page2.focus();
       document.execCommand(c, false, v);
       count();
-      save.mark();
+      save2.mark();
     };
-    title2.oninput = save.mark;
+    title2.oninput = save2.mark;
     page2.addEventListener("input", () => {
       count();
-      save.mark();
+      save2.mark();
     });
     page2.addEventListener("paste", (e) => {
       const x2 = e.clipboardData.getData("text/html");
@@ -8790,7 +8791,7 @@ ${safe}
     };
     document.addEventListener("selectionchange", sel);
     const write3 = async (ask4) => {
-      const before = page2.innerHTML, has = page2.innerText.trim(), out = await assist2("document", has ? `Here is the current document:
+      const before = page2.innerHTML, has2 = page2.innerText.trim(), out = await assist2("document", has2 ? `Here is the current document:
 ${cleanHtml(before)}
 
 Change it as follows and return the whole updated document: ${ask4}` : ask4, { onText: (t) => {
@@ -8804,15 +8805,15 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
       const h1 = page2.querySelector("h1");
       if (h1 && /^Untitled/.test(title2.value)) title2.value = h1.textContent.slice(0, 120);
       count();
-      save.mark();
+      save2.mark();
       toast("Draft ready", "ok", ["Undo", () => {
         page2.innerHTML = before;
         count();
-        save.mark();
+        save2.mark();
       }]);
     };
     const exp = btn("Download", "download", () => menu2(exp, [["Word (.docx)", "doc", "docx"], ["Web page (.html)", "html", "html"], ["Markdown (.md)", "file", "md"], ["Plain text (.txt)", "filetext", "txt"]].map(([t, ic, f]) => [t, ic, busy2(async () => {
-      await save.flush();
+      await save2.flush();
       await download(`/items/${doc.id}/export?format=${f}`);
     })])), "go");
     count();
@@ -8822,18 +8823,18 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
       el: h(
         "div",
         { class: "wrap" },
-        h("div", { class: "row noprint" }, h("a", { class: "btn small", href: "#/documents" }, "All documents"), h("div", { class: "grow" }, title2), words, save.el, exp),
+        h("div", { class: "row noprint" }, h("a", { class: "btn small", href: "#/documents" }, "All documents"), h("div", { class: "grow" }, title2), words, save2.el, exp),
         h("div", { class: "noprint stack" }, needsAI(), askBox("Ask Claddy to write or change this document, for example: a cover letter for a bakery job", "Write it", write3)),
         h("div", { class: "panel docpanel" }, h("div", { class: "toolbar noprint", role: "toolbar", "aria-label": "Formatting" }, style2, tool("Bold", "bold", () => cmd("bold")), tool("Italic", "italic", () => cmd("italic")), tool("Underline", "underline", () => cmd("underline")), tool("Bullet list", "ul", () => cmd("insertUnorderedList")), tool("Numbered list", "ol", () => cmd("insertOrderedList")), tool("Quote", "quote", () => cmd("formatBlock", "blockquote")), tool("Table", "table", table), tool("Undo", "undo", () => cmd("undo")), !embedded && tool("Print or save as PDF", "print", () => print())), page2)
       ),
       async destroy() {
         document.removeEventListener("selectionchange", sel);
-        await save.stop();
+        await save2.stop();
       }
     };
   }
   var init_documents = __esm({
-    "claddy-online/js/pages/documents.js"() {
+    "../claddy-online/js/pages/documents.js"() {
       init_api();
       init_ui();
       init_env();
@@ -8842,7 +8843,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     }
   });
 
-  // claddy-online/js/pages/files.js
+  // ../claddy-online/js/pages/files.js
   var files_exports = {};
   __export(files_exports, {
     default: () => files_default
@@ -8900,13 +8901,13 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     }), "go")), list2) };
   }
   var init_files = __esm({
-    "claddy-online/js/pages/files.js"() {
+    "../claddy-online/js/pages/files.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // claddy-online/js/pages/history.js
+  // ../claddy-online/js/pages/history.js
   var history_exports = {};
   __export(history_exports, {
     default: () => history_default
@@ -8959,13 +8960,13 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     })), list2) };
   }
   var init_history = __esm({
-    "claddy-online/js/pages/history.js"() {
+    "../claddy-online/js/pages/history.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // claddy-online/js/pages/home.js
+  // ../claddy-online/js/pages/home.js
   var home_exports = {};
   __export(home_exports, {
     default: () => home_default
@@ -9017,7 +9018,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     };
   }
   var init_home = __esm({
-    "claddy-online/js/pages/home.js"() {
+    "../claddy-online/js/pages/home.js"() {
       init_api();
       init_ui();
       init_aitools();
@@ -9025,7 +9026,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     }
   });
 
-  // claddy-online/js/online/cutout.js
+  // ../claddy-online/js/online/cutout.js
   async function removeBackground(blob, { strength = 3, gaps = true } = {}) {
     const { c, x: x2, w, h: h2, img } = await read3(blob), d = img.data, n = w * h2;
     for (let i2 = 3; i2 < n * 4; i2 += 4 * 97) if (d[i2] < 250) return { problem: "This picture already has a see-through background." };
@@ -9123,7 +9124,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
   }
   var read3;
   var init_cutout = __esm({
-    "claddy-online/js/online/cutout.js"() {
+    "../claddy-online/js/online/cutout.js"() {
       read3 = async (blob) => {
         const b = await createImageBitmap(blob), k = Math.min(1, 2400 / Math.max(b.width, b.height)), c = Object.assign(document.createElement("canvas"), { width: Math.round(b.width * k), height: Math.round(b.height * k) }), x2 = c.getContext("2d", { willReadFrequently: true });
         x2.drawImage(b, 0, 0, c.width, c.height);
@@ -9132,7 +9133,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     }
   });
 
-  // claddy-online/js/pages/images.js
+  // ../claddy-online/js/pages/images.js
   var images_exports = {};
   __export(images_exports, {
     default: () => images_default
@@ -9164,7 +9165,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     const now2 = () => byServer ? "server" : engine2(hasPainter()), ready2 = () => !!now2();
     const prompt = h("textarea", { rows: 3, placeholder: "Describe one thing clearly, for example: a friendly purple dragon flying over a castle", "aria-label": "Describe the picture" }), kind = select(KINDS2, "colour", () => {
       chosen = true;
-    }), colours = select(Object.entries(COLOURS).map(([k, v]) => [k, v[0]]), "own"), picSize = select(Object.entries(SHAPES).map(([k, v]) => [k, v[0]]), "square"), count = select([["1", "1 picture"], ["2", "2, to compare"], ["4", "4, to pick the best"]], "1"), seen = h("p", { class: "soft small", role: "status" }), result = h("div", { class: "result" }), bar = h("progress", { max: 1, value: 0 }), say = h("p", { class: "small", role: "status" }), work = h("div", { class: "stack tightg", hidden: true }, bar, say), note2 = h("p", { class: "small err", role: "alert", hidden: true }), holder = h("div", { class: "stack" });
+    }), colours = select(Object.entries(COLOURS).map(([k, v]) => [k, v[0]]), "own"), picSize = select(Object.entries(SHAPES).map(([k, v]) => [k, v[0]]), "square"), count = select([["1", "1 picture"], ["2", "2, to compare"], ["4", "4, to pick the best"]], "1"), seen = h("p", { class: "soft small", role: "status" }), result = h("div", { class: "result" }), bar = h("progress", { max: 1, value: 0 }), say = h("p", { class: "small", role: "status" }), work = h("div", { class: "stack tightg", hidden: true }, bar, say), note3 = h("p", { class: "small err", role: "alert", hidden: true }), holder = h("div", { class: "stack" });
     let stop = null, chosen = false, turnText = "";
     const on2 = ({ text: text2, share }) => {
       bar.value = share;
@@ -9190,13 +9191,13 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     };
     const trouble = (e) => {
       if (e.name === "AbortError") return;
-      note2.hidden = false;
-      note2.textContent = `${e.message}${e.detail ? ` (Details: ${e.detail})` : ""}`;
+      note3.hidden = false;
+      note3.textContent = `${e.message}${e.detail ? ` (Details: ${e.detail})` : ""}`;
     };
     async function during(fn) {
       if (stop) return;
       stop = new AbortController();
-      note2.hidden = true;
+      note3.hidden = true;
       work.hidden = false;
       bar.removeAttribute("value");
       say.textContent = "Getting ready…";
@@ -9271,7 +9272,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
       show2();
       tabs.set("ai");
       view("ai");
-      note2.hidden = true;
+      note3.hidden = true;
       const c = card(p, p.name.replace(/\.\w+$/, ""), "Type what should be different, then press Paint it. Your old picture is kept.", true);
       result.replaceChildren(c);
       c.querySelector("form").hidden = false;
@@ -9366,7 +9367,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
         if (ready2()) make();
       }
     });
-    const ai = h("section", { class: "panel stack" }, brains, prompt, h("div", {}, clear), seen, h("div", { class: "picopts" }, field("Style", kind), field("Colours", colours), field("Size", picSize), field("How many", count)), holder, work, note2, result, h("p", { class: "soft small" }, "Keep it friendly and legal: nothing harmful, nothing sexual, and no real people in a bad light. ", !byServer && hasPainter() && [h("a", { href: "https://github.com/deepseek-ai/Janus/blob/main/LICENSE-MODEL", target: "_blank", rel: "noopener" }, "Rules for using Janus-Pro"), ". "], "AI pictures can have mistakes, so look closely before you use one."));
+    const ai = h("section", { class: "panel stack" }, brains, prompt, h("div", {}, clear), seen, h("div", { class: "picopts" }, field("Style", kind), field("Colours", colours), field("Size", picSize), field("How many", count)), holder, work, note3, result, h("p", { class: "soft small" }, "Keep it friendly and legal: nothing harmful, nothing sexual, and no real people in a bad light. ", !byServer && hasPainter() && [h("a", { href: "https://github.com/deepseek-ai/Janus/blob/main/LICENSE-MODEL", target: "_blank", rel: "noopener" }, "Rules for using Janus-Pro"), ". "], "AI pictures can have mistakes, so look closely before you use one."));
     showBrains();
     show2();
     let sheetSrc = null, sheetName = "Picture", sheetBlob = null, turn = 0;
@@ -9581,7 +9582,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
   }
   var SIZES;
   var init_images = __esm({
-    "claddy-online/js/pages/images.js"() {
+    "../claddy-online/js/pages/images.js"() {
       init_api();
       init_painter();
       init_enhancer();
@@ -9596,7 +9597,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     }
   });
 
-  // claddy-online/js/deliver.js
+  // ../claddy-online/js/deliver.js
   async function deliver(proj) {
     let chk;
     try {
@@ -9650,7 +9651,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     ], { wide: true });
   }
   var init_deliver = __esm({
-    "claddy-online/js/deliver.js"() {
+    "../claddy-online/js/deliver.js"() {
       init_nav();
       init_api();
       init_ui();
@@ -9658,7 +9659,7 @@ Change it as follows and return the whole updated document: ${ask4}` : ask4, { o
     }
   });
 
-  // claddy-online/js/pages/live.js
+  // ../claddy-online/js/pages/live.js
   var live_exports = {};
   __export(live_exports, {
     default: () => live_default
@@ -9875,7 +9876,7 @@ ${problems.join("\n")}`);
         oops(e);
       }
     } });
-    const save = busy2(async () => {
+    const save2 = busy2(async () => {
       const label = await askText("Save this version", "Give it a name so you can find it again", "My version " + (/* @__PURE__ */ new Date()).toLocaleDateString());
       if (!label) return;
       await saver.flush();
@@ -9892,7 +9893,7 @@ ${problems.join("\n")}`);
         toast("Version restored");
       }), "small"))), !list2.length && h("p", { class: "soft" }, "No versions yet."))]);
     });
-    const bar = h("div", { class: "pbar" }, icon("folder", "pic"), pname, h("span", { class: "grow" }), btn("Versions", "recent", versions, "small"), btn("Save project", "save", save, "small"), btn("Finish & deliver", "package", busy2(async () => {
+    const bar = h("div", { class: "pbar" }, icon("folder", "pic"), pname, h("span", { class: "grow" }), btn("Versions", "recent", versions, "small"), btn("Save project", "save", save2, "small"), btn("Finish & deliver", "package", busy2(async () => {
       await saver.flush();
       deliver(proj);
     }), "small gold"));
@@ -9943,14 +9944,14 @@ ${problems.join("\n")}`);
     };
     const hero = h("div", { class: "hero" }, h("img", { class: "dragon", src: CLADDY_IMG['claddy-hero.webp'], alt: "Claddy the purple dragon giving a thumbs up", width: 1389, height: 433 }), h("div", { class: "htext" }, h("p", { class: "hbig" }, "Build · Create · Preview · Refine"), h("p", {}, "Chat with Claddy AI and see your work build in real time.")), h("a", { class: "btn big homeb", href: "#/home" }, icon("home"), "Back to Home"));
     function draw2() {
-      const has = !!proj;
-      starter.hidden = has;
-      stage2.hidden = !has || tab !== "preview";
-      code.hidden = !has || tab !== "code";
-      bar.hidden = tools.hidden = !has;
-      pill.hidden = !has;
-      for (const b of mode.children) b.disabled = !has;
-      if (has) {
+      const has2 = !!proj;
+      starter.hidden = has2;
+      stage2.hidden = !has2 || tab !== "preview";
+      code.hidden = !has2 || tab !== "code";
+      bar.hidden = tools.hidden = !has2;
+      pill.hidden = !has2;
+      for (const b of mode.children) b.disabled = !has2;
+      if (has2) {
         pname.textContent = proj.name;
         drawTree();
       }
@@ -9997,7 +9998,7 @@ ${problems.join("\n")}`);
   }
   var SIZES2;
   var init_live = __esm({
-    "claddy-online/js/pages/live.js"() {
+    "../claddy-online/js/pages/live.js"() {
       init_nav();
       init_api();
       init_app();
@@ -10012,7 +10013,7 @@ ${problems.join("\n")}`);
     }
   });
 
-  // claddy-online/js/pages/media.js
+  // ../claddy-online/js/pages/media.js
   var media_exports = {};
   __export(media_exports, {
     default: () => media_default
@@ -10230,7 +10231,7 @@ ${problems.join("\n")}`);
   }
   var clock;
   var init_media = __esm({
-    "claddy-online/js/pages/media.js"() {
+    "../claddy-online/js/pages/media.js"() {
       init_api();
       init_env();
       init_ui();
@@ -10238,7 +10239,7 @@ ${problems.join("\n")}`);
     }
   });
 
-  // claddy-online/js/pages/models.js
+  // ../claddy-online/js/pages/models.js
   var models_exports = {};
   __export(models_exports, {
     default: () => models_default
@@ -10380,7 +10381,7 @@ ${problems.join("\n")}`);
     } };
   }
   var init_models = __esm({
-    "claddy-online/js/pages/models.js"() {
+    "../claddy-online/js/pages/models.js"() {
       init_api();
       init_app();
       init_ui();
@@ -10394,7 +10395,68 @@ ${problems.join("\n")}`);
     }
   });
 
-  // claddy-online/js/online/singer.js
+  // ../claddy-online/js/online/sounds.js
+  function apart(a, b) {
+    let row = Array.from({ length: b.length + 1 }, (_, i2) => i2);
+    for (let i2 = 1; i2 <= a.length; i2++) {
+      const next = [i2];
+      for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i2 - 1] === b[j - 1] ? 0 : 1));
+      row = next;
+    }
+    return row[b.length];
+  }
+  function find2(names2, typed) {
+    const q = flat(typed);
+    if (!q) return { list: [], close: false };
+    const hit = names2.filter((n) => flat(n).includes(q) || flat(ALSO[n] || "").includes(q));
+    if (hit.length) return { list: hit.sort((a, b) => flat(b).startsWith(q) - flat(a).startsWith(q)), close: false };
+    if (q.length < 3) return { list: [], close: false };
+    const far = (n) => Math.min(apart(q, flat(n)), ...n.split(/[\s-]+/).filter((w) => w.length > 2).map((w) => apart(q, flat(w)))), most = q.length < 6 ? 1 : q.length < 9 ? 2 : 3;
+    return { list: names2.map((n) => [far(n), n]).filter(([d]) => d <= most).sort((a, b) => a[0] - b[0]).slice(0, 6).map(([, n]) => n), close: true };
+  }
+  var STYLE_GROUPS, INSTRUMENT_GROUPS, GENRES, INSTRUMENTS, RENAMED, modern, SAY2, sayIt, ALSO, flat;
+  var init_sounds = __esm({
+    "../claddy-online/js/online/sounds.js"() {
+      STYLE_GROUPS = {
+        Popular: ["Pop", "Rock", "Hip-hop", "R&B", "Country", "Dance", "House", "Indie pop", "Lo-fi hip-hop", "Acoustic ballad", "Soul", "Jazz", "Reggae", "Afrobeat", "Metal", "Cinematic"],
+        Pop: ["Dance pop", "Synth pop", "Electropop", "Dream pop", "Bedroom pop", "Power pop", "Folk pop", "Baroque pop", "Bubblegum pop", "Britpop", "City pop", "Hyperpop", "K-pop", "J-pop", "Latin pop"],
+        Rock: ["Soft rock", "Classic rock", "Hard rock", "Indie", "Alternative rock", "Folk rock", "Blues rock", "Southern rock", "Garage rock", "Surf rock", "Glam rock", "Psychedelic rock", "Progressive rock", "Post-rock", "Math rock", "Shoegaze", "Grunge", "Rock and roll", "Rockabilly"],
+        "Metal and punk": ["Thrash metal", "Power metal", "Symphonic metal", "Doom metal", "Metalcore", "Nu metal", "Industrial", "Gothic rock", "Punk", "Pop punk", "Hardcore punk", "Post-punk", "Emo"],
+        "Hip-hop": ["Rap", "Trap", "Boom bap", "Drill", "Grime", "G-funk", "Cloud rap", "Jazz rap", "Phonk", "Trip-hop"],
+        "Soul and funk": ["Neo-soul", "Funk", "Disco", "Nu-disco", "Gospel", "Doo-wop", "New jack swing", "Quiet storm"],
+        Electronic: ["Electronic", "EDM", "Deep house", "Tropical house", "Progressive house", "Acid house", "Techno", "Trance", "Dubstep", "Drum and bass", "Jungle", "UK garage", "Future bass", "Breakbeat", "Big beat", "Hardstyle", "Happy hardcore", "Eurodance", "Electro swing", "Synthwave", "Chiptune"],
+        Chill: ["Ambient", "Chillout", "Downtempo", "Chillwave", "Vaporwave", "Lounge", "New age", "Meditation"],
+        "Folk and country": ["Acoustic", "Ballad", "Folk", "Indie folk", "Singer-songwriter", "Country pop", "Outlaw country", "Honky tonk", "Bluegrass", "Americana", "Celtic", "Sea shanty"],
+        "Jazz and blues": ["Blues", "Delta blues", "Chicago blues", "Smooth jazz", "Swing", "Big band", "Bebop", "Cool jazz", "Jazz fusion", "Acid jazz", "Latin jazz", "Dixieland", "Ragtime", "Boogie-woogie"],
+        "Orchestra and film": ["Orchestral", "Classical", "Baroque", "Chamber music", "Minimalist", "Waltz", "Opera", "Choral", "Musical theatre", "Epic trailer", "Fantasy score", "Horror score", "Spy theme", "Western film", "Video game music"],
+        "Latin and Caribbean": ["Bossa nova", "Samba", "Salsa", "Bachata", "Merengue", "Cumbia", "Mambo", "Bolero", "Tango", "Mariachi", "Reggaeton", "Dancehall", "Dub", "Ska", "Rocksteady", "Calypso", "Soca"],
+        "Around the world": ["Afropop", "Amapiano", "Highlife", "Desert blues", "Bhangra", "Bollywood", "Indian classical", "Qawwali", "Arabic pop", "Flamenco", "Fado", "Chanson", "Klezmer", "Balkan brass", "Polka", "Hawaiian", "Enka", "Gamelan"],
+        "Special days": ["Christmas", "Lullaby", "Children's song", "Worship", "Stadium anthem", "Marching band", "A cappella", "Barbershop"]
+      };
+      INSTRUMENT_GROUPS = {
+        Popular: ["Grand piano", "Acoustic guitar", "Electric guitar", "Bass guitar", "Live drum kit", "Drum machine", "Synth lead", "Warm pads", "String section", "Brass section", "Saxophone", "Violin", "Flute", "Ukulele", "Harmonica", "Choir"],
+        Keys: ["Upright piano", "Rhodes", "Wurlitzer", "Clavinet", "Hammond organ", "Church organ", "Harpsichord", "Celesta", "Accordion", "Harmonium", "Melodica", "Toy piano"],
+        Guitars: ["Classical guitar", "12-string guitar", "Distorted guitar", "Slide guitar", "Pedal steel guitar", "Banjo", "Mandolin", "Harp", "Lute", "Dulcimer", "Bouzouki", "Balalaika", "Sitar", "Oud", "Kora", "Koto", "Shamisen", "Pipa"],
+        Bass: ["Fretless bass", "Upright bass", "Slap bass", "Synth bass", "808 bass", "Sub bass", "Acid bass"],
+        Synths: ["Synth arpeggio", "Synth plucks", "Supersaw synth", "Synth strings", "Synth bells", "Chiptune synth", "Mellotron", "Vocoder", "Talk box", "Theremin", "Vocal chops"],
+        Drums: ["Brushed drums", "808 drums", "Breakbeat drums", "Trap hi-hats", "Marching snare", "Taiko", "Timpani", "Congas", "Bongos", "Timbales", "Djembe", "Cajon", "Tabla", "Dhol", "Bodhran", "Tambourine", "Shaker", "Cowbell", "Castanets", "Gong", "Hand claps", "Finger snaps"],
+        "Bells and chimes": ["Handpan", "Steelpan", "Marimba", "Xylophone", "Vibraphone", "Glockenspiel", "Kalimba", "Music box", "Tubular bells", "Sleigh bells", "Wind chimes", "Singing bowls"],
+        Strings: ["String quartet", "Plucked strings", "Viola", "Cello", "Fiddle", "Erhu", "Hurdy-gurdy"],
+        "Brass and wind": ["Trumpet", "Muted trumpet", "Flugelhorn", "Trombone", "French horn", "Tuba", "Clarinet", "Oboe", "Bassoon", "Piccolo", "Recorder", "Pan flute", "Tin whistle", "Ocarina", "Shakuhachi", "Duduk", "Bagpipes", "Didgeridoo"],
+        Voices: ["Gospel choir", "Children's choir", "Backing harmonies", "Humming", "Whistling", "Beatbox"]
+      };
+      GENRES = Object.values(STYLE_GROUPS).flat();
+      INSTRUMENTS = Object.values(INSTRUMENT_GROUPS).flat();
+      RENAMED = { Piano: "Grand piano", Bass: "Bass guitar", Drums: "Live drum kit", Synth: "Synth lead", Strings: "String section", Brass: "Brass section", Organ: "Hammond organ" };
+      modern = (names2) => [...new Set(names2.map((n) => RENAMED[n] || n))].filter((n) => INSTRUMENTS.includes(n));
+      SAY2 = { Cinematic: "cinematic film score", Christmas: "festive Christmas", Ballad: "slow ballad", "Acoustic ballad": "slow acoustic ballad", Indie: "indie rock", Afropop: "afrobeats afropop", "Western film": "spaghetti western film score", "Spy theme": "spy film jazz", "Epic trailer": "epic orchestral trailer", "Fantasy score": "fantasy orchestral film score", "Horror score": "dark horror film score", Hawaiian: "Hawaiian slack-key", "Stadium anthem": "anthemic arena rock", "Desert blues": "Tuareg desert blues", Enka: "Japanese enka", Chanson: "French chanson", "Synth lead": "analog synth lead", "Drum machine": "electronic drum machine", "Warm pads": "warm synth pads", "Plucked strings": "pizzicato strings", Rhodes: "Rhodes electric piano", Wurlitzer: "Wurlitzer electric piano", Taiko: "taiko drums", Recorder: "wooden recorder", Harp: "orchestral harp", "Backing harmonies": "layered backing vocal harmonies" };
+      sayIt = (n) => SAY2[n] || n.toLowerCase();
+      ALSO = { "Drum and bass": "dnb drumnbass", "Lo-fi hip-hop": "study beats", "R&B": "rhythm and blues rnb", "Synth lead": "analogue analog", "Synthwave": "80s retro", Christmas: "xmas", "Video game music": "gaming", Cinematic: "film movie score soundtrack", "Live drum kit": "acoustic drums", "Drum machine": "electronic drums", "Upright bass": "double bass", "Bass guitar": "electric bass", "Classical guitar": "nylon spanish", Steelpan: "steel drums", Handpan: "hang drum", Kalimba: "thumb piano", "Plucked strings": "pizzicato", Afropop: "afrobeats", "Rock and roll": "50s rocknroll", "Musical theatre": "show tune broadway west end", "Stadium anthem": "football chant arena", Meditation: "relaxing sleep spa", Worship: "christian church", Rhodes: "electric piano", Wurlitzer: "electric piano" };
+      flat = (t) => t.toLowerCase().replace(/&/g, "n").normalize("NFD").replace(/[^a-z0-9]/g, "");
+    }
+  });
+
+  // ../claddy-online/js/online/singer.js
   async function allowed2() {
     for (const name of ["loopback-network", "local-network-access"]) {
       try {
@@ -10470,9 +10532,9 @@ ${s}`;
     return "";
   }
   function describe(s) {
-    const g = s.genres.map((x2) => ({ Christmas: "festive Christmas", Ballad: "slow ballad" })[x2] || x2.toLowerCase()), v = VOCALS[s.voice]?.[s.vocal], out = [`${/^[AEIOU]/.test(s.mood) ? "An" : "A"} ${s.mood.toLowerCase()} ${g.join(" and ")} ${s.voice === "none" ? "instrumental" : "song"} with ${(ENERGY[s.energy] || ENERGY.medium)[1]}`];
+    const g = s.genres.map(sayIt), v = VOCALS[s.voice]?.[s.vocal], out = [`${/^[AEIOU]/.test(s.mood) ? "An" : "A"} ${s.mood.toLowerCase()} ${g.join(" and ")} ${s.voice === "none" ? "instrumental" : "song"} with ${(ENERGY[s.energy] || ENERGY.medium)[1]}`];
     out.push(s.voice === "none" ? "Instrumental, no vocals" : `${v ? v[1][0].toUpperCase() + v[1].slice(1) : "Clear"} ${s.voice} lead vocal, clear pronunciation, vocals up front`);
-    if (s.instruments.length) out.push(`Featuring ${s.instruments.join(", ").toLowerCase()}`);
+    if (s.instruments.length) out.push(`Featuring ${s.instruments.map(sayIt).join(", ")}`);
     if (s.extra?.trim()) out.push(s.extra.trim().replace(/[.\s]+$/, ""));
     out.push("Polished studio production, balanced mix");
     return `${out.join(". ")}.`;
@@ -10508,22 +10570,22 @@ ${s}`;
     put("uploads", id, { ...row, song });
     await saved();
   }
-  var MUSIC_AT, GENRES, MOODS, VOICES, VOCALS, INSTRUMENTS, LENGTHS, TEMPOS, ENERGY, SECTIONS, wait2, stopped2, fail3, up2, hasMusic, musicUp, TAG, sung, fits, clock2, COPY, NO2, STAGE, stage, makeSong, TEST, songs, soundOf;
+  var MUSIC_AT, MOODS, VOICES, VOCALS, LENGTHS, TEMPOS, ENERGY, SECTIONS, wait2, stopped2, fail3, up2, hasMusic, musicUp, TAG, sung, fits, clock2, COPY, NO2, STAGE, stage, makeSong, TEST, songs, soundOf;
   var init_singer = __esm({
-    "claddy-online/js/online/singer.js"() {
+    "../claddy-online/js/online/singer.js"() {
       init_common();
       init_env();
       init_painter();
       init_store();
+      init_sounds();
+      init_sounds();
       MUSIC_AT = "http://127.0.0.1:8369";
-      GENRES = ["Pop", "Rock", "Country", "Dance", "Electronic", "EDM", "House", "Trance", "Hip-hop", "Rap", "R&B", "Soul", "Jazz", "Blues", "Classical", "Orchestral", "Acoustic", "Folk", "Indie", "Reggae", "Gospel", "Metal", "Punk", "Disco", "Synthwave", "Ambient", "Cinematic", "Ballad", "Christmas"];
       MOODS = ["Happy", "Romantic", "Sad", "Emotional", "Hopeful", "Powerful", "Relaxed", "Dreamy", "Dark", "Epic", "Party", "Playful"];
       VOICES = { female: "Female voice", male: "Male voice", none: "No singing, music only" };
       VOCALS = {
         female: { soft: ["Soft", "soft, gentle"], powerful: ["Powerful", "powerful, belting"], warm: ["Warm", "warm, rich"], clear: ["Clear", "clear, bright"], emotional: ["Emotional", "emotional, heartfelt"], energetic: ["Energetic", "energetic, lively"] },
         male: { deep: ["Deep", "deep, low baritone"], warm: ["Warm", "warm, rich"], smooth: ["Smooth", "smooth, silky"], powerful: ["Powerful", "powerful, strong"], soft: ["Soft and emotional", "soft, emotional, tender"], energetic: ["Energetic", "energetic, lively"] }
       };
-      INSTRUMENTS = ["Piano", "Acoustic guitar", "Electric guitar", "Bass", "Drums", "Synth", "Strings", "Violin", "Brass", "Saxophone", "Organ", "Harmonica", "Banjo", "Choir"];
       LENGTHS = { fit: "Fit my lyrics", 30: "30 seconds", 60: "1 minute", 90: "1 minute 30", 120: "2 minutes", 180: "3 minutes", 240: "4 minutes" };
       TEMPOS = { auto: ["Let the style decide", null], slow: ["Slow", 72], medium: ["Medium", 100], upbeat: ["Upbeat", 120], fast: ["Fast", 140] };
       ENERGY = { calm: ["Calm", "calm, gentle energy"], medium: ["Medium", "steady energy"], high: ["High", "high energy, driving"] };
@@ -10602,7 +10664,129 @@ ${s}`;
     }
   });
 
-  // claddy-online/js/pages/music.js
+  // ../claddy-online/js/online/songfolder.js
+  async function folderState() {
+    if (!canFolder || !handle()) return "none";
+    try {
+      return await handle().queryPermission({ mode: "readwrite" }) === "granted" ? "ready" : "ask";
+    } catch {
+      return "ask";
+    }
+  }
+  async function allowFolder() {
+    if (!handle()) return false;
+    try {
+      return await handle().requestPermission({ mode: "readwrite" }) === "granted";
+    } catch {
+      return false;
+    }
+  }
+  async function chooseFolder() {
+    const dir = await window.showDirectoryPicker({ id: "claddy-songs", mode: "readwrite", startIn: "music" });
+    put("meta", "songfolder", { handle: dir });
+    await saved();
+  }
+  async function leaveFolder() {
+    del("meta", "songfolder");
+    await saved();
+  }
+  async function known() {
+    const dir = handle(), box = await dir.getDirectoryHandle(DETAILS, { create: true }), all = /* @__PURE__ */ new Map();
+    for await (const [name, f] of box.entries()) {
+      if (f.kind !== "file" || !name.endsWith(".json")) continue;
+      try {
+        const d = JSON.parse(await (await f.getFile()).text());
+        if (typeof d.id === "string" && typeof d.file === "string" && typeof d.song?.title === "string" && Array.isArray(d.song.settings?.genres)) all.set(d.id, d);
+      } catch {
+      }
+    }
+    return { dir, box, all };
+  }
+  var DETAILS, canFolder, handle, folderName, safe, has, save, note2, line2, inTurn, copySongs, bringBack, markRemoved;
+  var init_songfolder = __esm({
+    "../claddy-online/js/online/songfolder.js"() {
+      init_api();
+      init_env();
+      init_singer();
+      init_store();
+      DETAILS = "Claddy details";
+      canFolder = "showDirectoryPicker" in window && !embedded;
+      handle = () => {
+        const d = T.meta.get("songfolder")?.handle;
+        return d && d instanceof FileSystemDirectoryHandle ? d : null;
+      };
+      folderName = () => handle()?.name || "";
+      safe = (t) => t.replace(/[^\p{L}\p{N} ._()-]/gu, "").replace(/\s+/g, " ").replace(/^[. ]+|[. ]+$/g, "").slice(0, 80) || "Song";
+      has = async (dir, name) => {
+        try {
+          return (await (await dir.getFileHandle(name)).getFile()).size > 0;
+        } catch (e) {
+          if (e.name === "NotFoundError") return false;
+          throw e;
+        }
+      };
+      save = async (dir, name, data) => {
+        const w = await (await dir.getFileHandle(name, { create: true })).createWritable();
+        try {
+          await w.write(data);
+          await w.close();
+        } catch (e) {
+          await w.abort().catch(() => {
+          });
+          throw e;
+        }
+      };
+      note2 = (box, d) => save(box, `${d.id.replace(/[^\w-]/g, "")}.json`, JSON.stringify(d, null, 1));
+      line2 = Promise.resolve();
+      inTurn = (fn) => {
+        const r = line2.then(fn);
+        line2 = r.catch(() => {
+        });
+        return r;
+      };
+      copySongs = () => inTurn(async () => {
+        const { dir, box, all } = await known(), mine = songs();
+        for (const u of mine) {
+          const d = all.get(u.id);
+          if (d && !d.removed && await has(dir, d.file)) continue;
+          const base = safe(u.song.title) + (u.song.version > 1 ? ` (version ${u.song.version})` : "");
+          let file = `${base}.mp3`;
+          for (let n = 2; await has(dir, file); n++) file = `${base} - ${n}.mp3`;
+          await save(dir, file, soundOf(u.id));
+          const row = { id: u.id, file, created: u.created, song: u.song };
+          await note2(box, row);
+          all.set(u.id, row);
+        }
+        const ids = new Set(mine.map((u) => u.id));
+        return { safe: mine.length, back: [...all.values()].filter((d) => !d.removed && !ids.has(d.id)).length };
+      });
+      bringBack = () => inTurn(async () => {
+        const { dir, all } = await known();
+        let n = 0, lost = 0;
+        for (const d of [...all.values()].filter((x2) => !x2.removed && !T.uploads.has(x2.id)).sort((a, b) => a.created - b.created)) {
+          let f;
+          try {
+            f = await (await dir.getFileHandle(d.file)).getFile();
+          } catch {
+            lost++;
+            continue;
+          }
+          const u = await upload(new File([f], d.file, { type: "audio/mpeg" }), "music"), row = T.uploads.get(u.id);
+          del("uploads", u.id);
+          put("uploads", d.id, { ...row, id: d.id, created: +d.created || row.created, song: d.song });
+          await saved();
+          n++;
+        }
+        return { n, lost };
+      });
+      markRemoved = (id) => inTurn(async () => {
+        const { box, all } = await known(), d = all.get(id);
+        if (d) await note2(box, { ...d, removed: true });
+      });
+    }
+  });
+
+  // ../claddy-online/js/pages/music.js
   var music_exports = {};
   __export(music_exports, {
     default: () => music_default,
@@ -10784,13 +10968,40 @@ ${after}` : ""));
         helpB.lastChild.textContent = "Write lyrics for me";
       }
     };
-    const chips = (list2, key, max2, label) => h("div", { class: "chips picks", role: "group", "aria-label": label }, list2.map((x2) => h("button", { type: "button", class: "chip", "aria-pressed": String(s[key].includes(x2)), onclick: (e) => {
-      const on2 = s[key].includes(x2);
-      if (!on2 && s[key].length >= max2) return toast(`Choose up to ${max2}. Press one again to take it off.`, "info");
-      s[key] = on2 ? s[key].filter((y) => y !== x2) : [...s[key], x2];
-      e.currentTarget.setAttribute("aria-pressed", String(!on2));
-      info();
-    } }, x2)));
+    function picker(groups, key, max2, label, hint) {
+      const all = Object.values(groups).flat(), names2 = Object.keys(groups);
+      let open3 = names2[0];
+      const chosen = h("div", { class: "chips chosen", role: "status" }), tabs = h("div", { class: "chips tabsrow", role: "group", "aria-label": `${label} groups` }), list2 = h("div", { class: "chips picks", role: "group", "aria-label": label }), none = h("p", { class: "soft small", hidden: true });
+      const search2 = h("input", { type: "search", placeholder: hint, "aria-label": `Search ${label.toLowerCase()}`, oninput: () => draw2(), onkeydown: (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const f = find2(all, search2.value).list;
+          if (f.length === 1 && !s[key].includes(f[0])) flip(f[0]);
+        }
+      } });
+      function flip(x2) {
+        const on2 = s[key].includes(x2);
+        if (!on2 && s[key].length >= max2) return toast(`Choose up to ${max2}. Press one again to take it off.`, "info");
+        s[key] = on2 ? s[key].filter((y) => y !== x2) : [...s[key], x2];
+        draw2();
+        info();
+      }
+      function draw2() {
+        const typed = search2.value.trim(), f = find2(all, typed), show2 = typed ? f.list : groups[open3], held = document.activeElement?.dataset?.pick;
+        chosen.replaceChildren(h("span", { class: "soft small" }, s[key].length ? `Chosen (${s[key].length} of ${max2}):` : `Nothing chosen yet. Pick up to ${max2}.`), ...s[key].map((x2) => h("button", { type: "button", class: "chip on", "aria-label": `Take off ${x2}`, title: `Take off ${x2}`, onclick: () => flip(x2) }, x2, icon("x"))));
+        tabs.hidden = !!typed;
+        tabs.replaceChildren(...names2.map((n) => h("button", { type: "button", class: "chip tab", "aria-pressed": String(n === open3), onclick: () => {
+          open3 = n;
+          draw2();
+        } }, n)));
+        none.hidden = !typed || !f.close && f.list.length > 0;
+        none.textContent = f.list.length ? "Did you mean one of these?" : 'Nothing by that name. Try another word, or describe it in "Anything else about the sound" below.';
+        list2.replaceChildren(...show2.map((x2) => h("button", { type: "button", class: "chip", "data-pick": x2, "aria-pressed": String(s[key].includes(x2)), onclick: () => flip(x2) }, x2)));
+        if (held) [...list2.children].find((c) => c.dataset.pick === held)?.focus({ preventScroll: true });
+      }
+      draw2();
+      return h("div", { class: "stack tightg picker" }, chosen, search2, tabs, none, list2);
+    }
     const vocal = h("div"), drawVocal = () => vocal.replaceChildren(...s.voice === "none" ? [] : [field("Vocal style", select(Object.entries(VOCALS[s.voice]).map(([k, v]) => [k, `${v[0]} ${s.voice} voice`]), s.vocal, (v) => {
       s.vocal = v;
       keepDraft();
@@ -10805,19 +11016,20 @@ ${after}` : ""));
       s.extra = extra.value;
       keepDraft();
     } });
-    const bar = h("progress", { max: 1, value: 0 }), say = h("p", { class: "small", role: "status" }), work = h("div", { class: "stack tightg", hidden: true }, bar, say), note2 = h("p", { class: "small err", role: "alert", hidden: true }), goRow = h("div", { class: "row" }), result = h("div", { class: "stack" });
+    const bar = h("progress", { max: 1, value: 0 }), say = h("p", { class: "small", role: "status" }), work = h("div", { class: "stack tightg", hidden: true }, bar, say), note3 = h("p", { class: "small err", role: "alert", hidden: true }), goRow = h("div", { class: "row" }), result = h("div", { class: "stack" });
     const drawGo = () => goRow.replaceChildren(h("span", { class: "grow" }), stop ? btn("Stop", "stop", () => stop?.abort()) : btn("Generate music", "music", () => make({ ...s, genres: [...s.genres], instruments: [...s.instruments] }), "go big", { disabled: !musicUp(), title: musicUp() ? "" : "Set up the singing brain first" }));
     async function make(set, { how = "new", of = null, seed, steps: steps2, from, keep: keep2 } = {}) {
       const bad = problemWith(set);
-      note2.hidden = true;
+      note3.hidden = true;
       if (bad) {
-        note2.hidden = false;
-        note2.textContent = bad;
-        note2.scrollIntoView({ block: "center", behavior: "smooth" });
+        note3.hidden = false;
+        note3.textContent = bad;
+        note3.scrollIntoView({ block: "center", behavior: "smooth" });
         return;
       }
       if (stop) return toast("Please wait for this song to finish first.", "info");
       stop = new AbortController();
+      if (await folderState() === "ask") await allowFolder();
       work.hidden = false;
       bar.removeAttribute("value");
       say.textContent = "Getting ready…";
@@ -10834,13 +11046,14 @@ ${after}` : ""));
         await keepSong(u.id, song);
         result.replaceChildren(card({ ...u, song }));
         drawLibrary();
+        drawFolder();
         result.scrollIntoView({ block: "center", behavior: "smooth" });
         toast("Your song is ready. Press Play!");
       } catch (e) {
         if (e.name === "AbortError") toast("Stopped. The music program may still be finishing that one, so the next song might wait a moment.", "info");
         else {
-          note2.hidden = false;
-          note2.textContent = `${e.message}${e.detail ? ` (Details: ${e.detail})` : ""}`;
+          note3.hidden = false;
+          note3.textContent = `${e.message}${e.detail ? ` (Details: ${e.detail})` : ""}`;
           drawSetup();
         }
       } finally {
@@ -10857,7 +11070,7 @@ ${after}` : ""));
         toast('Open "Start Music" on your computer first, then press Look again.', "bad");
         return false;
       };
-      const ng = select(GENRES, st.genres[0]), nv = select(Object.entries(VOICES).slice(0, 2), st.voice === "none" ? "female" : st.voice, () => drawNs()), nsBox = h("div");
+      const ng = h("select", {}, Object.entries(STYLE_GROUPS).map(([n, l]) => h("optgroup", { label: n }, l.map((x2) => h("option", { value: x2, selected: x2 === st.genres[0] }, x2))))), nv = select(Object.entries(VOICES).slice(0, 2), st.voice === "none" ? "female" : st.voice, () => drawNs()), nsBox = h("div");
       let ns;
       const drawNs = () => {
         ns = select(Object.entries(VOCALS[nv.value]).map(([k, v]) => [k, v[0]]), VOCALS[nv.value][st.vocal] ? st.vocal : Object.keys(VOCALS[nv.value])[0]);
@@ -10886,11 +11099,14 @@ ${after}` : ""));
           setWords(s.lyrics);
           title2.scrollIntoView({ block: "center", behavior: "smooth" });
         }, "small"), iconBtn("Delete", "trash", async () => {
-          if (await confirmBox("Delete this song?", `"${g.title}"${g.version > 1 ? ` (version ${g.version})` : ""} will be removed for good.`)) {
+          if (await confirmBox("Delete this song?", `"${g.title}"${g.version > 1 ? ` (version ${g.version})` : ""} will be removed from Claddy for good.${folderName() ? ` Any copy in your "${folderName()}" folder stays there.` : ""}`)) {
             try {
               src.stop();
               await api("DELETE", `/files/${u.id}`);
               refreshMe();
+              if (await folderState() === "ready") await markRemoved(u.id).catch(() => {
+              });
+              drawFolder();
               if (result.querySelector(`[data-id="${u.id}"]`)) result.replaceChildren();
               drawLibrary();
             } catch (e) {
@@ -10907,9 +11123,45 @@ ${after}` : ""));
       const all = (await api("GET", "/files")).filter((f) => f.song);
       library2.replaceChildren(...all.length ? all.map((u) => card(u, false)) : [empty("Songs you make are kept here.")]);
     }
+    const folder2 = h("section", { class: "panel stack tightg songfolder", id: "songfolder" });
+    async function drawFolder() {
+      const how = await folderState(), pick2 = busy2(async () => {
+        try {
+          await chooseFolder();
+        } catch (e) {
+          if (e.name === "AbortError") return;
+          throw e;
+        }
+        await drawFolder();
+      }), show2 = (ok2, text2, ...b) => folder2.replaceChildren(h("div", { class: "row" }, icon("folder", "pic"), h("h3", { class: "grow" }, "Song folder"), h("span", { class: `badge ${ok2 ? "ok" : "no"}` }, ok2 ? "On" : "Off")), h("p", { class: "soft", role: "status" }, text2), b.length > 0 && h("div", { class: "row" }, b));
+      if (!canFolder) return show2(false, "Your songs are saved in this browser. This browser cannot copy them into a folder by itself, so press Download on any song you want to keep safe. Chrome and Edge on a computer can do it for you.");
+      if (how === "none") return show2(false, "Your songs are saved in this browser, but clearing the browser would remove them. Choose a folder on your computer and every song is copied there by itself.", btn("Choose a song folder", "folder", pick2, "go"));
+      if (how === "ask") return show2(false, `Your browser needs your OK to use the "${folderName()}" folder again. If it offers "Allow on every visit", choose that.`, btn("Allow the folder", "check", busy2(async () => {
+        if (!await allowFolder()) toast("The folder was not allowed, so new songs are only in this browser.", "info");
+        await drawFolder();
+      }), "go"), btn("Choose another folder", "folder", pick2, "small"));
+      try {
+        const { safe: safe2, back } = await copySongs(), many = (n) => `${n} song${n === 1 ? "" : "s"}`;
+        show2(true, safe2 ? `${safe2 === 1 ? "Your song is" : `All ${safe2} songs are`} saved in the "${folderName()}" folder on this computer. New songs are copied there by themselves.` : `New songs will be copied into the "${folderName()}" folder on this computer.`, back > 0 && btn(`Bring back ${many(back)}`, "undo", busy2(async () => {
+          const { n, lost } = await bringBack();
+          refreshMe();
+          await drawLibrary();
+          await drawFolder();
+          toast(`${many(n)} brought back.${lost ? ` ${many(lost)} could not be found in the folder.` : ""}`, lost ? "info" : "ok");
+        }), "go"), btn("Change folder", "folder", pick2, "small"), btn("Stop using it", "x", busy2(async () => {
+          await leaveFolder();
+          await drawFolder();
+          toast("Stopped. The songs already in the folder stay there.", "info");
+        }), "small"));
+      } catch (e) {
+        console.warn("[songs]", e);
+        show2(false, `Claddy could not save into the "${folderName()}" folder. It may have been moved, renamed or be full. Your songs are still safe in this browser.`, btn("Try again", "retry", busy2(drawFolder), "go"), btn("Choose another folder", "folder", pick2, "small"));
+      }
+    }
     const styleBox = h("div"), instBox = h("div"), opts = h("div", { class: "picopts" }), rebuild2 = () => {
-      styleBox.replaceChildren(chips(GENRES, "genres", 3, "Music style"));
-      instBox.replaceChildren(chips(INSTRUMENTS, "instruments", 5, "Instruments"));
+      s.instruments = modern(s.instruments);
+      styleBox.replaceChildren(picker(STYLE_GROUPS, "genres", 3, "Music style", "Search styles, like funk or lo-fi"));
+      instBox.replaceChildren(picker(INSTRUMENT_GROUPS, "instruments", 5, "Instruments", "Search instruments, like flute or ukulele"));
       voice.value = s.voice;
       drawVocal();
       opts.replaceChildren(field("Singing voice", voice), vocal, field("Mood", select(MOODS, s.mood, (v) => {
@@ -10943,7 +11195,7 @@ ${after}` : ""));
       field("Anything else about the sound", extra),
       goRow,
       work,
-      note2,
+      note3,
       result,
       h("p", { class: "soft small" }, "Only use words you wrote, or have permission to use. The voices are made up by AI and are not copies of real singers.")
     );
@@ -10951,6 +11203,7 @@ ${after}` : ""));
     drawGo();
     info();
     await drawLibrary();
+    drawFolder();
     return { title: "Music Creator", destroy() {
       stop?.abort();
       testing?.abort();
@@ -10960,14 +11213,15 @@ ${after}` : ""));
         p.audio.src = "";
       }
       if (shown) URL.revokeObjectURL(shown.src);
-    }, el: h("div", { class: "wrap widew" }, setup2, studio, h("section", { class: "stack" }, h("h2", {}, "My Music"), library2)) };
+    }, el: h("div", { class: "wrap widew" }, setup2, studio, h("section", { class: "stack" }, h("h2", {}, "My Music"), folder2, library2)) };
   }
   var DRAFT, FRESH, voiceName, day, playing;
   var init_music = __esm({
-    "claddy-online/js/pages/music.js"() {
+    "../claddy-online/js/pages/music.js"() {
       init_api();
       init_api();
       init_singer();
+      init_songfolder();
       init_store();
       init_ui();
       DRAFT = "claddy-song";
@@ -10978,7 +11232,7 @@ ${after}` : ""));
     }
   });
 
-  // claddy-online/js/pages/presentations.js
+  // ../claddy-online/js/pages/presentations.js
   var presentations_exports = {};
   __export(presentations_exports, {
     default: () => presentations_default
@@ -10995,11 +11249,11 @@ ${after}` : ""));
     let d = { ...blank(), ...it.data }, n = 0;
     if (!d.slides.length) d.slides = blank().slides;
     const title2 = h("input", { class: "titlein", value: it.title, "aria-label": "Presentation name", maxlength: 120 }), strip = h("div", { class: "strip", "aria-label": "Slides" }), stage2 = h("div", { class: "sstage" }), form = h("div", { class: "stack" });
-    const save = autosave(async () => {
+    const save2 = autosave(async () => {
       await api("PUT", "/items/" + it.id, { title: title2.value || "Untitled presentation", data: d });
       refreshMe();
     });
-    title2.oninput = save.mark;
+    title2.oninput = save2.mark;
     const cur = () => d.slides[n], show2 = () => {
       stage2.replaceChildren(face(cur(), d.theme));
       strip.children[n]?.replaceChildren(h("span", { class: "num" }, String(n + 1)), face(cur(), d.theme));
@@ -11017,20 +11271,20 @@ ${after}` : ""));
         e.oninput = () => {
           s[k] = e.value;
           show2();
-          save.mark();
+          save2.mark();
         };
         return field(label, e);
       }, L = s.layout;
       form.replaceChildren(field("Layout", select(LAYOUTS, L, (v) => {
         s.layout = v;
         all();
-        save.mark();
+        save2.mark();
       })), txt2("title", L === "quote" ? "Quote" : "Title", L === "quote" ? 3 : 0), txt2("body", L === "title" ? "Subtitle" : L === "quote" ? "Who said it" : L === "two" ? "Left points, one per line" : "Points, one per line", L === "title" || L === "quote" ? 2 : 6), ...L === "two" ? [txt2("body2", "Right points, one per line", 6)] : [], ...L === "image" ? [btn(s.image ? "Change picture" : "Choose picture", "image", busy2(async () => {
         const [f] = await pickAndUpload("image/png,image/jpeg,image/gif", false);
         if (f) {
           s.image = f.id;
           all();
-          save.mark();
+          save2.mark();
         }
       }))] : [], txt2("notes", "Speaker notes", 3));
     }
@@ -11042,7 +11296,7 @@ ${after}` : ""));
       fn();
       n = Math.max(0, Math.min(n, d.slides.length - 1));
       all();
-      save.mark();
+      save2.mark();
     };
     const add = edit(() => {
       d.slides.splice(++n, 0, { layout: "bullets", title: "New slide", body: "", body2: "", notes: "" });
@@ -11113,20 +11367,20 @@ Return the whole presentation with this change: ${t}` : t));
       if (/^Untitled/.test(title2.value) && out.title) title2.value = S(out.title).slice(0, 120);
       n = 0;
       all();
-      save.mark();
+      save2.mark();
       toast("Slides ready", "ok", ["Undo", () => {
         d = old;
         n = 0;
         all();
-        save.mark();
+        save2.mark();
       }]);
     };
     all();
     return { title: "Presentations", el: h(
       "div",
       { class: "wrap widew" },
-      h("div", { class: "row" }, h("a", { class: "btn small", href: "#/presentations" }, "All presentations"), h("div", { class: "grow" }, title2), save.el, btn("Present", "play", present), btn("PowerPoint", "download", busy2(async () => {
-        await save.flush();
+      h("div", { class: "row" }, h("a", { class: "btn small", href: "#/presentations" }, "All presentations"), h("div", { class: "grow" }, title2), save2.el, btn("Present", "play", present), btn("PowerPoint", "download", busy2(async () => {
+        await save2.flush();
         await download(`/items/${it.id}/export?format=pptx`);
       }), "go")),
       needsAI(),
@@ -11134,19 +11388,19 @@ Return the whole presentation with this change: ${t}` : t));
       h("div", { class: "deck" }, h("div", { class: "stack" }, strip, btn("Add slide", "plus", add, "small")), h("div", { class: "stack" }, stage2, h("div", { class: "row" }, seg(THEMES2, d.theme, (v) => {
         d.theme = v;
         all();
-        save.mark();
+        save2.mark();
       }, "Theme"), h("span", { class: "grow" }), iconBtn("Move slide earlier", "left", swap(-1)), iconBtn("Move slide later", "right", swap(1)), iconBtn("Copy slide", "copy", edit(() => {
         d.slides.splice(n + 1, 0, { ...cur() });
         n++;
       })), iconBtn("Delete slide", "trash", del2))), h("section", { class: "panel" }, form))
     ), async destroy() {
       stopPresent?.();
-      await save.stop();
+      await save2.stop();
     } };
   }
   var THEMES2, LAYOUTS, blank, pts;
   var init_presentations = __esm({
-    "claddy-online/js/pages/presentations.js"() {
+    "../claddy-online/js/pages/presentations.js"() {
       init_api();
       init_ui();
       init_library();
@@ -11157,7 +11411,7 @@ Return the whole presentation with this change: ${t}` : t));
     }
   });
 
-  // claddy-online/js/pages/pro.js
+  // ../claddy-online/js/pages/pro.js
   var pro_exports = {};
   __export(pro_exports, {
     default: () => pro_default
@@ -11177,13 +11431,13 @@ Return the whole presentation with this change: ${t}` : t));
     ) };
   }
   var init_pro = __esm({
-    "claddy-online/js/pages/pro.js"() {
+    "../claddy-online/js/pages/pro.js"() {
       init_api();
       init_ui();
     }
   });
 
-  // claddy-online/js/pages/projects.js
+  // ../claddy-online/js/pages/projects.js
   var projects_exports = {};
   __export(projects_exports, {
     default: () => projects_default
@@ -11232,14 +11486,14 @@ Return the whole presentation with this change: ${t}` : t));
     return { title: "Projects", el: h("div", { class: "wrap" }, h("div", { class: "row" }, h("p", { class: "soft grow" }, "Everything is saved as you work, so you can close the browser and come back."), btn("New project", "plus", create, "go")), grid) };
   }
   var init_projects = __esm({
-    "claddy-online/js/pages/projects.js"() {
+    "../claddy-online/js/pages/projects.js"() {
       init_api();
       init_ui();
       init_deliver();
     }
   });
 
-  // claddy-online/js/pages/prompts.js
+  // ../claddy-online/js/pages/prompts.js
   var prompts_exports = {};
   __export(prompts_exports, {
     default: () => prompts_default
@@ -11296,14 +11550,14 @@ Return the whole presentation with this change: ${t}` : t));
   }
   var STARTERS;
   var init_prompts2 = __esm({
-    "claddy-online/js/pages/prompts.js"() {
+    "../claddy-online/js/pages/prompts.js"() {
       init_api();
       init_ui();
       STARTERS = [["Polite follow-up email", "Write a short, polite follow-up email to [name] about [topic]. I last heard from them on [date]. Keep it friendly and end with one clear question."], ["Explain simply", "Explain [topic] in plain language, using one everyday example. Then list the three things people most often get wrong about it."], ["Social media post", "Write three versions of a social media post announcing [news]. Audience: [who]. Tone: warm and confident. Under 60 words each."], ["Compare options", "Compare [option A] and [option B] for someone who cares most about [priority]. Use a table, then give your recommendation and what would change it."], ["Meeting notes to actions", "Turn these meeting notes into a list of decisions and a list of actions with an owner and due date for each. Notes: [paste notes]"]];
     }
   });
 
-  // claddy-online/js/pages/search.js
+  // ../claddy-online/js/pages/search.js
   var search_exports = {};
   __export(search_exports, {
     default: () => search_default
@@ -11349,14 +11603,14 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     } }, q, h("button", { class: "btn go" }, icon("search"), "Search")), store.me.embedded && h("div", { class: "notice" }, icon("info"), "Searching is blocked inside this preview page. It works once Claddy AI is on your own web address."), h("p", { class: "soft small" }, "Searches Wikipedia, which is free and needs no account."), needsAI(), ans, out), ready: () => q.focus(), destroy: () => ctl?.abort() };
   }
   var init_search = __esm({
-    "claddy-online/js/pages/search.js"() {
+    "../claddy-online/js/pages/search.js"() {
       init_api();
       init_ui();
       init_chatpanel();
     }
   });
 
-  // claddy-online/js/pages/settings.js
+  // ../claddy-online/js/pages/settings.js
   var settings_exports = {};
   __export(settings_exports, {
     default: () => settings_default
@@ -11364,7 +11618,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
   async function settings_default() {
     const me3 = store.me, s = me3.user.settings, sv = me3.server, chk = (k, t, d) => h("label", { class: "check" }, h("input", { type: "checkbox", checked: s[k] ?? d, onchange: (e) => busy2(() => saveSettings({ [k]: e.target.checked }))() }), t), ins = h("textarea", { rows: 4, value: s.instructions || "", maxlength: 2e3, placeholder: "For example: I run a small bakery in Leeds. Use British spelling and keep answers short." });
     const base = h("input", { type: "url", value: sv?.base || "", placeholder: "http://localhost:11434/v1" }), model2 = h("input", { value: sv?.model || "", placeholder: "qwen3:8b" }), state = h("p", { class: "soft small" }, sv ? "Using your server." : "Using Claddy's AI on this device.");
-    const save = busy2(async () => {
+    const save2 = busy2(async () => {
       const b = base.value.trim(), m = model2.value.trim();
       if (!/^https?:\/\/.+/.test(b) || !m) return toast("Enter the address and the model name.", "info");
       const r = await fetch(b.replace(/\/+$/, "") + "/models").catch(() => null);
@@ -11379,7 +11633,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 31 December 2026, update 16"),
+      h("p", { class: "muted" }, "Claddy version: 31 December 2026, update 17"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy2(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -11390,7 +11644,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         h("h2", {}, "Claddy's AI"),
         h("p", { class: "soft" }, "Claddy runs its own AI on your device. It does not use any AI company."),
         h("div", {}, h("a", { class: "btn", href: "#/models" }, "Choose or download a model")),
-        !me3.embedded && (sv?.owner ? h("p", { class: "soft" }, "This site uses its owner's own AI server.") : h("details", {}, h("summary", {}, "Use my own AI server instead"), h("div", { class: "stack", style: { marginTop: "12px" } }, h("p", { class: "soft small" }, "For larger models. Works with Ollama, llama.cpp, vLLM and similar."), field("Server address", base), field("Model name", model2), state, h("div", { class: "row" }, btn("Connect", "check", save, "go"), btn("Go back to this device", "undo", busy2(async () => {
+        !me3.embedded && (sv?.owner ? h("p", { class: "soft" }, "This site uses its owner's own AI server.") : h("details", {}, h("summary", {}, "Use my own AI server instead"), h("div", { class: "stack", style: { marginTop: "12px" } }, h("p", { class: "soft small" }, "For larger models. Works with Ollama, llama.cpp, vLLM and similar."), field("Server address", base), field("Model name", model2), state, h("div", { class: "row" }, btn("Connect", "check", save2, "go"), btn("Go back to this device", "undo", busy2(async () => {
           setServer(null);
           await saved();
           refreshMe();
@@ -11415,7 +11669,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     ) };
   }
   var init_settings = __esm({
-    "claddy-online/js/pages/settings.js"() {
+    "../claddy-online/js/pages/settings.js"() {
       init_api();
       init_app();
       init_ui();
@@ -11425,7 +11679,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     }
   });
 
-  // claddy-online/js/pages/spreadsheets.js
+  // ../claddy-online/js/pages/spreadsheets.js
   var spreadsheets_exports = {};
   __export(spreadsheets_exports, {
     default: () => spreadsheets_default
@@ -11455,11 +11709,11 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       limit += 500;
       draw2();
     }, "small");
-    const save = autosave(async () => {
+    const save2 = autosave(async () => {
       await api("PUT", "/items/" + it.id, { title: title2.value || "Untitled spreadsheet", data: { rows: trim(rows) } });
       refreshMe();
     });
-    title2.oninput = save.mark;
+    title2.oninput = save2.mark;
     const at = (r, c) => rows[r]?.[c] ?? "", remember2 = () => {
       undo.push(JSON.stringify(rows));
       if (undo.length > 60) undo.shift();
@@ -11540,7 +11794,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         if (keep2 && inp.value !== at(r, c)) {
           remember2();
           put3(r, c, inp.value);
-          save.mark();
+          save2.mark();
         }
         draw2();
         if (dr || dc) move(r + dr, c + dc);
@@ -11562,13 +11816,13 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       remember2();
       const [a, b, x2, y] = box();
       for (let r = a; r <= Math.min(x2, rows.length - 1); r++) for (let c = b; c <= y; c++) if (at(r, c)) put3(r, c, "");
-      save.mark();
+      save2.mark();
       draw2();
     };
     const back = () => {
       if (!undo.length) return toast("Nothing to undo.", "info");
       rows = JSON.parse(undo.pop());
-      save.mark();
+      save2.mark();
       draw2();
     };
     table.addEventListener("keydown", (e) => {
@@ -11645,7 +11899,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       const p = e.clipboardData.getData("text/plain").replace(/\r/g, "").replace(/\n$/, "").split("\n").map((l) => l.split("	"));
       remember2();
       p.forEach((l, i2) => l.forEach((v, j) => put3(cur[0] + i2, cur[1] + j, v)));
-      save.mark();
+      save2.mark();
       draw2();
     });
     bar.onfocus = () => {
@@ -11667,7 +11921,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       if (bar.value !== at(r, c)) {
         remember2();
         put3(r, c, bar.value);
-        save.mark();
+        save2.mark();
         draw2();
       }
     };
@@ -11685,7 +11939,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         } else r.splice(i2, 1);
       }
       rows = rows.map((r) => r.map((v) => v[0] === "=" ? adjustRefs(v, axis, i2, n) : v));
-      save.mark();
+      save2.mark();
       draw2();
     };
     const quick = (fn) => {
@@ -11693,7 +11947,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       if (many) {
         remember2();
         for (let c = b; c <= y; c++) put3(tr, c, `=${fn}(${colName(c)}${a + 1}:${colName(c)}${x2 + 1})`);
-        save.mark();
+        save2.mark();
         draw2();
         move(tr, tc);
       } else {
@@ -11702,26 +11956,26 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
         if (u === tr - 1) return toast("Select the numbers first, then choose a calculation.", "info");
         remember2();
         put3(tr, tc, `=${fn}(${colName(tc)}${u + 2}:${colName(tc)}${tr})`);
-        save.mark();
+        save2.mark();
         draw2();
       }
     };
     const calc = btn("Calculate", "plus", () => menu2(calc, [["Sum", "SUM"], ["Average", "AVERAGE"], ["Lowest", "MIN"], ["Highest", "MAX"], ["Count", "COUNT"]].map(([t, f]) => [t, "sheet", () => quick(f)])), "small"), rc = btn("Rows & columns", "table", () => menu2(rc, [["Insert row above", "plus", () => shift("row", 1)], ["Insert column left", "plus", () => shift("col", 1)], ["Delete this row", "trash", () => shift("row", -1), true], ["Delete this column", "trash", () => shift("col", -1), true]]), "small");
     const exp = btn("Download", "download", () => menu2(exp, [["Excel (.xlsx)", "sheet", "xlsx"], ["CSV (.csv)", "filetext", "csv"]].map(([t, ic, f]) => [t, ic, busy2(async () => {
       bar.blur();
-      await save.flush();
+      await save2.flush();
       await download(`/items/${it.id}/export?format=${f}`);
     })])), "go");
     const load2 = (r) => {
       remember2();
       rows = r;
       cur = end = [0, 0];
-      save.mark();
+      save2.mark();
       draw2();
     };
     const ask4 = async (t) => {
-      const has = trim(rows), out = parseJson(await assist2("spreadsheet", has.length ? `Current sheet:
-${JSON.stringify(has).slice(0, 2e5)}
+      const has2 = trim(rows), out = parseJson(await assist2("spreadsheet", has2.length ? `Current sheet:
+${JSON.stringify(has2).slice(0, 2e5)}
 
 Request: ${t}` : t));
       if (!Array.isArray(out.rows)) throw Object.assign(new Error("The AI did not return a table. Please try again."), { code: "format" });
@@ -11730,17 +11984,17 @@ Request: ${t}` : t));
       toast("Sheet ready", "ok", ["Undo", back]);
     };
     draw2();
-    return { title: "Spreadsheets", el: h("div", { class: "wrap widew" }, h("div", { class: "row" }, h("a", { class: "btn small", href: "#/spreadsheets" }, "All spreadsheets"), h("div", { class: "grow" }, title2), save.el, exp), needsAI(), askBox("Ask Claddy to build or change this sheet, for example: a monthly budget with totals", "Build it", ask4), h("div", { class: "panel sheetp" }, h("div", { class: "toolbar" }, calc, rc, btn("Open file", "upload", busy2(async () => {
+    return { title: "Spreadsheets", el: h("div", { class: "wrap widew" }, h("div", { class: "row" }, h("a", { class: "btn small", href: "#/spreadsheets" }, "All spreadsheets"), h("div", { class: "grow" }, title2), save2.el, exp), needsAI(), askBox("Ask Claddy to build or change this sheet, for example: a monthly budget with totals", "Build it", ask4), h("div", { class: "panel sheetp" }, h("div", { class: "toolbar" }, calc, rc, btn("Open file", "upload", busy2(async () => {
       const r = await importFile();
       if (r) {
         load2(r.rows);
         if (/^Untitled/.test(title2.value)) title2.value = r.title;
       }
-    }), "small"), iconBtn("Undo", "undo", back), h("span", { class: "grow" }), info), h("div", { class: "row tight fx" }, ref, bar), h("div", { class: "gridwrap" }, table), more)), destroy: save.stop };
+    }), "small"), iconBtn("Undo", "undo", back), h("span", { class: "grow" }), info), h("div", { class: "row tight fx" }, ref, bar), h("div", { class: "gridwrap" }, table), more)), destroy: save2.stop };
   }
   var str, trim;
   var init_spreadsheets = __esm({
-    "claddy-online/js/pages/spreadsheets.js"() {
+    "../claddy-online/js/pages/spreadsheets.js"() {
       init_api();
       init_ui();
       init_formula();
@@ -11759,7 +12013,7 @@ Request: ${t}` : t));
     }
   });
 
-  // claddy-online/js/pages/tools.js
+  // ../claddy-online/js/pages/tools.js
   var tools_exports = {};
   __export(tools_exports, {
     default: () => tools_default
@@ -11845,7 +12099,7 @@ Request: ${t}` : t));
   }
   var EX2, names;
   var init_tools = __esm({
-    "claddy-online/js/pages/tools.js"() {
+    "../claddy-online/js/pages/tools.js"() {
       init_api();
       init_ui();
       init_chatpanel();
@@ -11854,7 +12108,7 @@ Request: ${t}` : t));
     }
   });
 
-  // claddy-online/js/pages/writing.js
+  // ../claddy-online/js/pages/writing.js
   var writing_exports = {};
   __export(writing_exports, {
     default: () => writing_default
@@ -11919,7 +12173,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
   }
   var DO3;
   var init_writing = __esm({
-    "claddy-online/js/pages/writing.js"() {
+    "../claddy-online/js/pages/writing.js"() {
       init_api();
       init_ui();
       init_markdown();
@@ -11927,10 +12181,10 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
     }
   });
 
-  // import("./pages/**/*.js") in claddy-online/js/app.js
+  // import("./pages/**/*.js") in ../claddy-online/js/app.js
   var globImport_pages_js;
   var init_ = __esm({
-    'import("./pages/**/*.js") in claddy-online/js/app.js'() {
+    'import("./pages/**/*.js") in ../claddy-online/js/app.js'() {
       globImport_pages_js = __glob({
         "./pages/account.js": () => Promise.resolve().then(() => (init_account(), account_exports)),
         "./pages/agents.js": () => Promise.resolve().then(() => (init_agents(), agents_exports)),
@@ -11961,7 +12215,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
     }
   });
 
-  // claddy-online/js/app.js
+  // ../claddy-online/js/app.js
   function navLink([r, label, ic, group]) {
     const a = h("a", { href: "#/" + r, "data-r": r }, icon(ic), label);
     if (r === "chat") a.addEventListener("click", (e) => {
@@ -11998,7 +12252,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
       oops(e);
     }
   }
-  function setTheme(t, save = true) {
+  function setTheme(t, save2 = true) {
     document.documentElement.dataset.theme = t;
     try {
       localStorage.setItem("claddy-look", t);
@@ -12007,7 +12261,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
     document.querySelector("meta[name=theme-color]").content = t === "light" ? "#ffffff" : "#0a0420";
     els.sun?.setAttribute("aria-pressed", t === "light");
     els.moon?.setAttribute("aria-pressed", t === "dark");
-    if (save) saveSettings({ look: t }).catch(oops);
+    if (save2) saveSettings({ look: t }).catch(oops);
   }
   function build() {
     const round2 = (label, ic, fn, cls) => h("button", { type: "button", class: "round " + cls, title: label, "aria-label": label, onclick: fn }, icon(ic));
@@ -12151,7 +12405,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
   }
   var P, ROUTES, NAV, MORE, app, els, page, seq, fullscreen;
   var init_app = __esm({
-    "claddy-online/js/app.js"() {
+    "../claddy-online/js/app.js"() {
       init_nav();
       init_api();
       init_ui();
