@@ -190,6 +190,7 @@ progress { width: 100%; height: 8px; appearance: none; border: 0; border-radius:
 .steps.plan strong { display: block; margin-bottom: 8px; } .steps.plan li.now { font-weight: 600; }
 .picopts { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); } @media (min-width: 1000px) { .result:has(> .picdone + .picdone) { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; } .result:has(> .picdone + .picdone) > :not(.picdone) { grid-column: 1 / -1; } } .picdone .bigpic { max-width: 100%; }
 .picdone { padding-bottom: 14px; border-bottom: 1px solid var(--line); } .result > .two figure img { width: 100%; height: auto; display: block; aspect-ratio: auto; }
+.seethrough { background: repeating-conic-gradient(#cfcbdc 0 25%, #fff 0 50%) 0 0 / 28px 28px; } .pics figcaption.picbar { display: flex; flex-wrap: wrap; height: auto; max-height: none; gap: 2px; padding: 6px; white-space: normal; overflow: visible; } .picbar .trunc { flex: 1 0 100%; min-width: 0; padding: 2px 6px; }
 .printer { position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; border: 0; opacity: 0; }
 .pics { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); } .pics:empty { display: none; } .pics > .empty { grid-column: 1 / -1; } figure { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--panel); } figure img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; } figcaption { padding: 4px 4px 4px 12px; } .studiogrid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } .cvwrap { display: grid; place-items: center; position: sticky; top: 0; } .studio { max-width: 100%; max-height: 66vh; border-radius: 10px; box-shadow: 0 8px 34px #0006; } .wave { width: 100%; height: 130px; background: var(--field); border: 1px solid var(--line); border-radius: 12px; } .clock { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; } audio { height: 42px; max-width: 100%; } .li video { height: 74px; border-radius: 8px; } .li audio { width: 270px; }
 .agsteps { margin: 0; padding-left: 24px; color: var(--soft); } .agsteps .doing { color: var(--goldtext); font-weight: 600; } .agsteps .done { color: var(--green); } .mcard.cur, .plan.gold { border: 2px solid var(--gold); } .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .ticks li { display: flex; gap: 10px; } .ticks .i { color: var(--green); } .price { font-size: 26px; font-weight: 700; } .prohead { display: flex; align-items: center; gap: 18px; } .prohead > .i { width: 60px; height: 60px; color: var(--gold); fill: var(--gold); flex: none; } .prohead h2 { font-size: 30px; } .gate { height: 100%; overflow: auto; display: grid; place-items: center; padding: 20px; } .gate .panel { width: min(440px, 100%); } .gate img { justify-self: center; } .gate h1 { text-align: center; }
@@ -257,6 +258,12 @@ body, .main, .hero, [data-theme=light] .main { background: var(--bg); } .side, .
 @media (max-width: 720px) { .bannerbox { padding: 8px; } .hello { padding-bottom: 14px; } }
 
 .brain { display: grid; gap: 8px; justify-items: start; margin-top: 8px; min-width: 0; } .brain progress { width: min(420px, 100%); } .err { overflow-wrap: anywhere; }
+
+/* ---------- music ---------- */
+.picks .chip[aria-pressed=true] { background: linear-gradient(135deg, var(--violet, #7a2bf0), #4b1a9e); color: #fff; border-color: var(--gold); } .lyrics { font-size: 17px; line-height: 1.6; min-height: 260px; }
+.player { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--raise); } .player .time { font-variant-numeric: tabular-nums; min-width: 38px; text-align: center; font-size: 14.5px; } .player .grow { min-width: 80px; } .player .vol { width: 90px; } .player .playb { width: 46px; height: 46px; border-radius: 50%; background: var(--violet, #7a2bf0); color: #fff; flex: none; }
+.songcard { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); } .songcard h3 { margin: 0; overflow-wrap: anywhere; } .songcard .words { white-space: pre-wrap; font: inherit; margin: 8px 0 0; } .songcard .wraprow { flex-wrap: wrap; } .changer { padding: 14px; border: 1px dashed var(--line); border-radius: 12px; }
+@media (max-width: 600px) { .player { flex-wrap: wrap; } .player .grow { flex: 1 1 100%; order: 5; } .player .vol { flex: 1; } }
 
   </style>
   <script>
@@ -341,6 +348,8 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
 <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1" /><rect x="14" y="4" width="5" height="16" rx="1" /></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol>
 <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /></symbol>
@@ -1290,7 +1299,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
                 byteOffset /= 2;
               }
             }
-            function read3(buf, i22) {
+            function read4(buf, i22) {
               if (indexSize === 1) {
                 return buf[i22];
               } else {
@@ -1301,7 +1310,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
             if (dir) {
               let foundIndex = -1;
               for (i2 = byteOffset; i2 < arrLength; i2++) {
-                if (read3(arr, i2) === read3(val, foundIndex === -1 ? 0 : i2 - foundIndex)) {
+                if (read4(arr, i2) === read4(val, foundIndex === -1 ? 0 : i2 - foundIndex)) {
                   if (foundIndex === -1) foundIndex = i2;
                   if (i2 - foundIndex + 1 === valLength) return foundIndex * indexSize;
                 } else {
@@ -1314,7 +1323,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
               for (i2 = byteOffset; i2 >= 0; i2--) {
                 let found = true;
                 for (let j = 0; j < valLength; j++) {
-                  if (read3(arr, i2 + j) !== read3(val, j)) {
+                  if (read4(arr, i2 + j) !== read4(val, j)) {
                     found = false;
                     break;
                   }
@@ -2571,8 +2580,8 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       if (t[0] === '"') return t;
       const [a, b] = t.split(":").map(one2);
       if (n > 0) {
-        const up2 = (x2) => text2(x2, x2.p >= i2 ? x2.p + 1 : x2.p);
-        return b ? `${up2(a)}:${up2(b)}` : up2(a);
+        const up3 = (x2) => text2(x2, x2.p >= i2 ? x2.p + 1 : x2.p);
+        return b ? `${up3(a)}:${up3(b)}` : up3(a);
       }
       if (!b) return a.p === i2 ? "#REF!" : text2(a, a.p > i2 ? a.p - 1 : a.p);
       if (a.p === i2 && b.p === i2) return "#REF!";
@@ -3842,6 +3851,7 @@ ${css}
     if (make && !/\bweb ?(?:site|page|app)\b/i.test(t)) return make;
     if (wantsBuild(t)) return "website";
     if (/```/.test(t) || CODE.test(t) && !/\b(discount|voucher|promo|post|zip|dress|qr|bar) ?code\b/i.test(t)) return "code";
+    if (wantsSong(t)) return "song";
     if (near(DOCS).test(t) && !/\b(e-?mail|text message|tweet)\b/i.test(t)) return "document";
     if (near(WORDS).test(t) || REWORK.test(t)) return "writing";
     if (wantsPicture(t)) return "picture";
@@ -3862,7 +3872,7 @@ ${css}
     if (jobs.length > 1 && jobs.length > 6) jobs.length = 6;
     return jobs;
   }
-  var DO, near, SHEET, SLIDES, DOCS, WORDS, LANG, CODE, REWORK, FILEY, BETTER, PHOTO, ASKING, isPic, START, besidePage, changesLast, LABEL, wantsBetter;
+  var DO, near, SHEET, SLIDES, DOCS, WORDS, LANG, CODE, REWORK, FILEY, BETTER, PHOTO, ASKING, isPic, wantsSong, START, besidePage, changesLast, LABEL, wantsBetter;
   var init_frontdesk = __esm({
     "claddy-online/js/online/frontdesk.js"() {
       init_intent();
@@ -3880,10 +3890,11 @@ ${css}
       PHOTO = /\b(black (?:and|&) white|gr[ae]yscale|outlines?|colou?ring|line ?art|bright(?:er|en)?|dark(?:er|en)?|lighter)\b/i;
       ASKING = /^\W*(?:how (?:do|does|can|would|should|to|much|many|long)|why|what (?:is|are|does|makes)|who|when|where|which|should i|is it|are there|do you|have you|tell me about|explain (?:what|how|why))\b/i;
       isPic = (f) => /^image\/(png|jpe?g|webp|gif|bmp)/.test(f.mime);
+      wantsSong = (t) => t.length < 600 && /\b(?:make|create|creat|generate|compose|produce|sing|record|do|write|give|want|need)\b[^.?!\n]{0,50}?\b(?:songs?|tunes?|jingles?|music(?! (?:shop|store|lesson|teacher|video|player|quiz|room|festival))|lullab(?:y|ies)|ballads?)\b/i.test(t) && !/\b(lyrics|words|playlist|list of|review|essay|story|poem|poster|flyer|logo|cover|picture|image|names?|ideas?|titles?)\b/i.test(t);
       START = String.raw`(?:please |also |finally |lastly |next )*(?:can you |could you |i (?:also )?(?:need|want)(?: you to)? |i'?d (?:also )?like )?(?:an? |the |some )?(?:write|make|create|build|draft|prepare|generate|design|produce|draw|paint|sketch|compose|translate|summari[sz]e|analy[sz]e|rewrite|fix|debug|proof ?read|spread ?sheet|letter|e-?mail|picture|document|presentation|slide ?show|web ?site|python|invoice|report|excel|budget|price list|tracker|rota|cv|poem|story)\b`;
       besidePage = (jobs) => jobs.every((j) => j.kind === "spreadsheet" && /spread ?sheet|excel/i.test(j.text) || j.kind === "slides" && /presentation|power ?point/i.test(j.text) || j.kind === "document" && /\b(word|document|letter|report|cv|contract|invoice)\b/i.test(j.text) && !/\b(section|page|site|website|header|footer|button)\b/i.test(j.text));
       changesLast = (t, kind) => t.length < 400 && !ASKING.test(t) && /\b(make|change|add|remove|delete|shorten|lengthen|rewrite|reword|update|fix|correct|translate|replace|put|include|swap|turn|rename)\b/i.test(t) && (/\b(it|that|this)\b/i.test(t) || { document: /\b(document|letter|report|cv|title|paragraph|heading|sentence|section|ending|beginning|sign[- ]?off)\b/i, spreadsheet: /\b(spread ?sheet|sheet|table|rows?|columns?|cells?|totals?|budget|list)\b/i, slides: /\b(slides?|presentation|title|points?)\b/i }[kind]?.test(t));
-      LABEL = { website: "Build the website", picture: "Paint the picture", photo: "Change the picture", spreadsheet: "Make the spreadsheet", slides: "Make the slides", code: "Write the code", document: "Write the document", writing: "Do the writing", file: "Read the file", nofile: "Read the file", chat: "Answer your question" };
+      LABEL = { website: "Build the website", picture: "Paint the picture", photo: "Change the picture", spreadsheet: "Make the spreadsheet", slides: "Make the slides", code: "Write the code", song: "Make the song", document: "Write the document", writing: "Do the writing", file: "Read the file", nofile: "Read the file", chat: "Answer your question" };
       wantsBetter = (t) => (BETTER.test(t) || PHOTO.test(t)) && !ASKING.test(t) && (/\b(it|that|this|picture|image|photo|drawing)\b/i.test(t) || t.split(" ").length < 5) && !/\bof an?\b/i.test(t);
     }
   });
@@ -4112,9 +4123,9 @@ From earlier in the chat: ${x2.background}` : "";
       results.push(r);
       return r;
     };
-    const draft = async (kind, text2, read3, extra = "") => {
+    const draft = async (kind, text2, read4, extra = "") => {
       for (const more of ["", "\nReply with only what was asked for, in the form described."]) {
-        const a = await x2.ask(kind, BRIEF[kind], `${text2}${extra}${whole}${bg}${more}`, 3500), v = read3(a);
+        const a = await x2.ask(kind, BRIEF[kind], `${text2}${extra}${whole}${bg}${more}`, 3500), v = read4(a);
         if (v) return v;
       }
       return null;
@@ -4189,6 +4200,7 @@ ${f.text.slice(0, x2.room)}`, 1200);
       },
       picture: (j) => x2.paint(j.text),
       photo: (j) => x2.photo(j.text),
+      song: async () => ({ problem: "I make songs in Music Creator, in the menu on the left. Open it and tell me what the song is about, and I can help with the words too." }),
       async website(j) {
         const r = await x2.website(j.text + whole);
         if (r.problem) return r;
@@ -4234,10 +4246,10 @@ ${f.text.slice(0, x2.room)}`, 1200);
     if (last2 && planned === 1) out.push("Would you like me to change anything?");
     return out.join("\n\n");
   }
-  async function changeItem(kind, data, wish, ask3) {
+  async function changeItem(kind, data, wish, ask4) {
     const shorter = /\b(short\w*|remove|delete|cut|less|fewer|half|smaller|simpl\w*|brief\w*)\b/i.test(wish), tell4 = "Make this change and write the whole thing again, keeping everything else the same";
     if (kind === "document") {
-      const old = data.html, a = readDoc(await ask3("document", BRIEF.document, `The document is now:
+      const old = data.html, a = readDoc(await ask4("document", BRIEF.document, `The document is now:
 ${data.text}
 
 ${tell4}: ${wish}`, 3500));
@@ -4247,7 +4259,7 @@ ${tell4}: ${wish}`, 3500));
       const base = data.rows.filter((r2) => !(r2[0] === "Total" && r2.some((c) => String(c).startsWith("=SUM")))), s = makeSheet(data.rows), csv = base.map((r2, i2) => r2.map((c, k) => {
         const v = String(c)[0] === "=" ? String(s.value(i2, k)) : String(c);
         return /[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
-      }).join(",")).join("\n"), r = readSheet(await ask3("spreadsheet", BRIEF.spreadsheet, `The table is now:
+      }).join(",")).join("\n"), r = readSheet(await ask4("spreadsheet", BRIEF.spreadsheet, `The table is now:
 \`\`\`csv
 ${csv}
 \`\`\`
@@ -4259,7 +4271,7 @@ ${tell4}: ${wish}`, 3e3));
       return JSON.stringify(rows) !== JSON.stringify(data.rows) && (shorter || rows.length >= data.rows.length * 0.7) ? { rows } : null;
     }
     const now2 = data.slides.map((s) => `## ${s.title}
-${String(s.body || "").split("\n").filter(Boolean).map((b) => `- ${b}`).join("\n")}`).join("\n\n"), sl = readSlides(await ask3("slides", BRIEF.slides, `The slides are now:
+${String(s.body || "").split("\n").filter(Boolean).map((b) => `- ${b}`).join("\n")}`).join("\n\n"), sl = readSlides(await ask4("slides", BRIEF.slides, `The slides are now:
 ${now2}
 
 ${tell4}: ${wish}`, 3e3), data.slides[0]?.title || "Slides");
@@ -4299,7 +4311,7 @@ ${tell4}: ${wish}`, 3e3), data.slides[0]?.title || "Slides");
         const s = makeSheet(rows);
         return rows.every((r, i2) => r.every((c, j) => c[0] !== "=" || typeof s.value(i2, j) === "number"));
       };
-      NAME = { document: "document", spreadsheet: "spreadsheet", slides: "presentation", website: "website", picture: "picture", photo: "picture", code: "code", writing: "writing", file: "file", nofile: "file", chat: "answer" };
+      NAME = { document: "document", spreadsheet: "spreadsheet", slides: "presentation", website: "website", picture: "picture", photo: "picture", song: "song", code: "code", writing: "writing", file: "file", nofile: "file", chat: "answer" };
     }
   });
 
@@ -4311,15 +4323,15 @@ ${tell4}: ${wish}`, 3e3), data.slides[0]?.title || "Slides");
   async function job(msg, on2, signal) {
     if (!await recheck()) throw onDeviceError(deviceProblem(), true);
     if (!worker2) worker2 = await new Promise((ok2, no) => {
-      const url = URL.createObjectURL(new Blob([CODE2], { type: "text/javascript" })), w2 = new Worker(url, { type: "module" }), t = setTimeout(() => fail3(), 6e4);
-      const fail3 = () => {
+      const url = URL.createObjectURL(new Blob([CODE2], { type: "text/javascript" })), w2 = new Worker(url, { type: "module" }), t = setTimeout(() => fail4(), 6e4);
+      const fail4 = () => {
         clearTimeout(t);
         w2.terminate();
         no(onDeviceError("The picture brain could not be reached. Check your internet connection and try again."));
       };
       w2.onerror = (e) => {
         console.error("[pictures]", e.message || e);
-        fail3();
+        fail4();
       };
       w2.onmessage = ({ data }) => {
         if (data.type === "up") {
@@ -4541,13 +4553,13 @@ postMessage({ type: 'up' });
     return { blob: await toPng(c), rebuilt, why: why2 };
   }
   async function improve(blob, on2, signal) {
-    const b = await createImageBitmap(blob, { imageOrientation: "from-image" }), k0 = Math.min(1, 2048 / Math.max(b.width, b.height)), full = draw(b, b.width * k0, b.height * k0), big = Math.max(full.width, full.height), real2 = trueSize(full);
-    if (real2 > 720) {
+    const b = await createImageBitmap(blob, { imageOrientation: "from-image" }), k0 = Math.min(1, 2048 / Math.max(b.width, b.height)), full = draw(b, b.width * k0, b.height * k0), big = Math.max(full.width, full.height), real3 = trueSize(full);
+    if (real3 > 720) {
       const c2 = pop(full);
-      return { blob: await toPng(c2), rebuilt: false, from: real2, to: big };
+      return { blob: await toPng(c2), rebuilt: false, from: real3, to: big };
     }
-    const k = real2 / big, c = await rebuild(draw(full, full.width * k, full.height * k), on2, signal), goal = Math.min(real2 * 4, Math.max(1536, big)) / Math.max(c.width, c.height);
-    return { blob: await toPng(pop(draw(c, c.width * goal, c.height * goal))), rebuilt: true, from: real2, to: Math.round(Math.max(c.width, c.height) * goal) };
+    const k = real3 / big, c = await rebuild(draw(full, full.width * k, full.height * k), on2, signal), goal = Math.min(real3 * 4, Math.max(1536, big)) / Math.max(c.width, c.height);
+    return { blob: await toPng(pop(draw(c, c.width * goal, c.height * goal))), rebuilt: true, from: real3, to: Math.round(Math.max(c.width, c.height) * goal) };
   }
   var ORT, PAD, TILE, CODE3, canvas, draw, pixels, toPng, model, getModel, SHAPES;
   var init_enhancer = __esm({
@@ -4709,7 +4721,10 @@ self.onmessage = async ({ data: d }) => { try {
   }
   async function fluxChange(blob, words, on2, signal) {
     const b = await createImageBitmap(blob), k = Math.min(1, Math.sqrt(1536 * 1024 / (b.width * b.height))), n = (v) => Math.max(256, Math.round(v * k / 16) * 16), w = n(b.width), h2 = n(b.height), c = Object.assign(document.createElement("canvas"), { width: w, height: h2 });
-    c.getContext("2d").drawImage(b, 0, 0, w, h2);
+    const x2 = c.getContext("2d");
+    x2.fillStyle = "#fff";
+    x2.fillRect(0, 0, w, h2);
+    x2.drawImage(b, 0, 0, w, h2);
     const from = await new Promise((r) => c.toBlob(r, "image/png"));
     return alone(() => job2({ prompt: `${words.trim().replace(/[.\s]+$/, "")}. Keep everything else in the picture exactly the same.`, w, h: h2, from }, on2, signal));
   }
@@ -5524,7 +5539,7 @@ self.onmessage = async ({ data: d }) => { try {
   // claddy-online/js/online/zip.js
   function makeZip(entries, date = /* @__PURE__ */ new Date()) {
     const time = date.getHours() << 11 | date.getMinutes() << 5 | date.getSeconds() >> 1;
-    const day = Math.max(1980, date.getFullYear()) - 1980 << 9 | date.getMonth() + 1 << 5 | date.getDate();
+    const day2 = Math.max(1980, date.getFullYear()) - 1980 << 9 | date.getMonth() + 1 << 5 | date.getDate();
     const local = [], central = [];
     let offset = 0;
     for (const e of entries) {
@@ -5540,7 +5555,7 @@ self.onmessage = async ({ data: d }) => { try {
       h2.writeUInt16LE(2048, 6);
       h2.writeUInt16LE(method, 8);
       h2.writeUInt16LE(time, 10);
-      h2.writeUInt16LE(day, 12);
+      h2.writeUInt16LE(day2, 12);
       h2.writeUInt32LE(crc, 14);
       h2.writeUInt32LE(body.length, 18);
       h2.writeUInt32LE(data.length, 22);
@@ -5605,13 +5620,13 @@ self.onmessage = async ({ data: d }) => { try {
 
   // claddy-online/js/online/extract.js
   function xlsxRows(buf) {
-    const z = readZip(buf), read3 = (n) => z.get(n)?.().toString("utf8") || "";
-    const shared = [...read3("xl/sharedStrings.xml").matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map((m) => [...(m[1] || "").replace(/<rPh[\s\S]*?<\/rPh>/g, "").matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((t) => un(t[1])).join(""));
+    const z = readZip(buf), read4 = (n) => z.get(n)?.().toString("utf8") || "";
+    const shared = [...read4("xl/sharedStrings.xml").matchAll(/<si\b[^>]*?(?:\/>|>([\s\S]*?)<\/si>)/g)].map((m) => [...(m[1] || "").replace(/<rPh[\s\S]*?<\/rPh>/g, "").matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((t) => un(t[1])).join(""));
     const sheets = [...z.keys()].filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n)).sort((a, b) => a.match(/\d+/)[0] - b.match(/\d+/)[0]);
-    const names2 = [...read3("xl/workbook.xml").matchAll(/<sheet\b[^>]*?name="([^"]*)"/g)].map((m) => un(m[1]));
+    const names2 = [...read4("xl/workbook.xml").matchAll(/<sheet\b[^>]*?name="([^"]*)"/g)].map((m) => un(m[1]));
     return sheets.map((n, i2) => {
       const rows = [];
-      for (const c of read3(n).matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      for (const c of read4(n).matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
         const ref = c[1].match(/\br="([A-Z]+)(\d+)"/);
         if (!ref || !c[2]) continue;
         const type = c[1].match(/\bt="(\w+)"/)?.[1], v = c[2].match(/<v>([\s\S]*?)<\/v>/)?.[1], f = c[2].match(/<f>([\s\S]*?)<\/f>/)?.[1];
@@ -5693,7 +5708,7 @@ ${page2.trim()}`);
   });
 
   // claddy-online/js/online/inline.js
-  function singleHtml(read3, listAll, page2 = "index.html") {
+  function singleHtml(read4, listAll, page2 = "index.html") {
     const warnings = [], used2 = /* @__PURE__ */ new Set([page2]);
     const load2 = (from, ref) => {
       if (!ref || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(ref)) return null;
@@ -5703,7 +5718,7 @@ ${page2.trim()}`);
       } catch {
         return null;
       }
-      const d = read3(p);
+      const d = read4(p);
       if (!d) {
         warnings.push(`Missing file: ${ref}`);
         return null;
@@ -5723,7 +5738,7 @@ ${page2.trim()}`);
       const m = tag.match(new RegExp(`\\s${n}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, "i"));
       return m && (m[1] ?? m[2] ?? m[3]);
     };
-    const home = read3(page2);
+    const home = read4(page2);
     if (!home) return null;
     const late = [];
     let html = home.toString("utf8").replace(/<link\b[^>]*>/gi, (t) => {
@@ -6090,8 +6105,8 @@ ${js}
   });
 
   // claddy-online/js/online/preview.js
-  function pageHtml(read3, list2, page2 = "index.html") {
-    const r = singleHtml(read3, list2, page2);
+  function pageHtml(read4, list2, page2 = "index.html") {
+    const r = singleHtml(read4, list2, page2);
     if (!r) return `<!doctype html><meta charset="utf-8"><body style="font:18px system-ui;display:grid;place-items:center;min-height:90vh;color:#4b3f70;text-align:center">${page2 === "index.html" ? "This project does not have an index.html page yet." : "This project has no page with that name."}`;
     const at = r.html.match(/<head\b[^>]*>/i) || r.html.match(/<html\b[^>]*>/i) || r.html.match(/^\s*<!doctype[^>]*>/i), i2 = at ? at.index + at[0].length : 0;
     return r.html.slice(0, i2) + HELPER + r.html.slice(i2);
@@ -6672,18 +6687,18 @@ Use only these selectors: ${at.only.join(", ")}` : ""}`, 500), at.only);
   async function changeMade(made, { v, model: model2, question, s, signal }) {
     const i2 = T.items.get(made.id), notes = /* @__PURE__ */ new Set();
     s.send("status", { text: "Making the change" });
-    let data = null, stopped2 = false;
+    let data = null, stopped3 = false;
     try {
       data = await changeItem(made.kind, { ...i2.data, text: made.kind === "document" ? htmlToMd(i2.data.html || "") : "" }, question, asker(model2, s, signal, notes));
     } catch (e) {
       if (e.name !== "AbortError") throw e;
-      stopped2 = true;
+      stopped3 = true;
     }
     if (data) put("items", i2.id, { ...i2, data, before: i2.data, updated: now() });
     const word = ITEM[made.kind];
-    const text2 = stopped2 ? "" : data ? `Done! I changed your ${word} "${i2.title}". Have a look, and press Undo if you liked it better before.` : `Sorry, I could not make that change, so your ${word} is exactly as it was. Try asking for one small change.`;
+    const text2 = stopped3 ? "" : data ? `Done! I changed your ${word} "${i2.title}". Have a look, and press Undo if you liked it better before.` : `Sorry, I could not make that change, so your ${word} is exactly as it was. Try asking for one small change.`;
     if (text2) s.send("text", { text: text2 });
-    await finishDesk(v, model2, text2, data ? [{ ...made, undo: true }] : [], stopped2 ? "Stopped." : [...notes].join(" "), s);
+    await finishDesk(v, model2, text2, data ? [{ ...made, undo: true }] : [], stopped3 ? "Stopped." : [...notes].join(" "), s);
   }
   async function frontDesk(jobs, { b, v, model: model2, question, files, s, signal }) {
     let out = "";
@@ -6915,10 +6930,10 @@ ${h2}
     } catch {
       fail(400, "That is not a Claddy AI backup file.");
     }
-    const ids = /* @__PURE__ */ new Map(), ref = (o) => ({ ...o, blob: ids.get(o.blob) }), up2 = new Map(j.rows.uploads.map(([, u]) => [u.blob, u.mime]));
+    const ids = /* @__PURE__ */ new Map(), ref = (o) => ({ ...o, blob: ids.get(o.blob) }), up3 = new Map(j.rows.uploads.map(([, u]) => [u.blob, u.mime]));
     for (const [n, get] of z) if (n.startsWith("blobs/")) {
       const k = n.slice(6), d = new Uint8Array(get());
-      ids.set(k, putBlob(up2.has(k) ? new Blob([d], { type: up2.get(k) }) : d));
+      ids.set(k, putBlob(up3.has(k) ? new Blob([d], { type: up3.get(k) }) : d));
     }
     for (const [t, rows] of Object.entries(j.rows)) if (T[t]) {
       for (const [id, r] of rows) if (t !== "meta" || !T.meta.has(id)) put(t, id, t === "files" || t === "uploads" ? ref(r) : t === "versions" ? { ...r, manifest: r.manifest.map(ref) } : r);
@@ -7944,9 +7959,9 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       stuck = true;
       down(true);
       if (abort) {
-        const wait2 = h("p", { class: "soft small waiting", role: "status" }, "Claddy will answer this as soon as he is free.");
-        (mine.querySelector(".bub") || mine).append(wait2);
-        queue2.push({ text: text2, files, mine, wait: wait2 });
+        const wait3 = h("p", { class: "soft small waiting", role: "status" }, "Claddy will answer this as soon as he is free.");
+        (mine.querySelector(".bub") || mine).append(wait3);
+        queue2.push({ text: text2, files, mine, wait: wait3 });
         button();
         return;
       }
@@ -7963,28 +7978,41 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       const jobs = !o.live && !web ? planJobs(text2, files) : [], only = jobs.length === 1 ? jobs[0].kind : "";
       if (o.onBuild && only === "website") {
         const send = () => {
-          ask3.remove();
+          ask4.remove();
           return run({ text: text2, attachments: files.map((f) => f.id), plain: true }, mine);
         };
-        const ask3 = bubble("bot offer", h("strong", { class: "who" }, "Claddy AI"), h("p", {}, "Yes, let's build it! I make websites in Live Preview, so you can watch it appear."), h("div", { class: "row tight" }, btn("Build it now", "eye", () => {
+        const ask4 = bubble("bot offer", h("strong", { class: "who" }, "Claddy AI"), h("p", {}, "Yes, let's build it! I make websites in Live Preview, so you can watch it appear."), h("div", { class: "row tight" }, btn("Build it now", "eye", () => {
           if (!abort) o.onBuild(text2, files);
         }, "go small"), btn("Just answer here", "chat", () => {
           if (!abort) send();
         }, "small")));
-        mine.after(ask3);
+        mine.after(ask4);
+        down(true);
+        return next();
+      }
+      if (o.onSong && !files.length && only === "song") {
+        const ask4 = bubble("bot offer", h("strong", { class: "who" }, "Claddy AI"), h("p", {}, "Ooh, yes! I make songs in Music Creator, where you can choose the style and the voice."), h("div", { class: "row tight" }, btn("Make a song", "music", () => {
+          if (!abort) o.onSong(text2);
+        }, "go small"), btn("Just answer here", "chat", () => {
+          if (!abort) {
+            ask4.remove();
+            run({ text: text2, plain: true }, mine);
+          }
+        }, "small")));
+        mine.after(ask4);
         down(true);
         return next();
       }
       if (o.onPicture && !files.length && only === "picture") {
-        const ask3 = bubble("bot offer", h("strong", { class: "who" }, "Claddy AI"), h("p", {}, "I'd love to! I paint with my picture brain, over in Image Maker."), h("div", { class: "row tight" }, btn("Paint it now", "image", () => {
+        const ask4 = bubble("bot offer", h("strong", { class: "who" }, "Claddy AI"), h("p", {}, "I'd love to! I paint with my picture brain, over in Image Maker."), h("div", { class: "row tight" }, btn("Paint it now", "image", () => {
           if (!abort) o.onPicture(text2);
         }, "go small"), btn("Just answer here", "chat", () => {
           if (!abort) {
-            ask3.remove();
+            ask4.remove();
             run({ text: text2, plain: true }, mine);
           }
         }, "small")));
-        mine.after(ask3);
+        mine.after(ask4);
         down(true);
         return next();
       }
@@ -8395,6 +8423,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
         ["writing", "Writing Assistant", "pencil", "#ff5fc4", "Improve, shorten, translate or draft"],
         ["code", "Code Assistant", "code", "#4fc3ff", "Explain, fix, test and run code"],
         ["images", "Image Maker", "image", "#4aa8ff", "Create pictures, posters and banners"],
+        ["music", "Music Creator", "music", "#ff7ad9", "Write lyrics and make songs that are really sung"],
         ["analysis", "File Analysis", "filetext", "#a78bfa", "Get answers from PDFs, Word and Excel files"],
         ["documents", "Documents", "doc", "#4a86ff", "Write and export to Word"],
         ["spreadsheets", "Spreadsheets", "sheet", "#27d865", "Tables with formulas, export to Excel"],
@@ -8432,7 +8461,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
   async function analysis_default({ id }) {
     let file = null, ctl = null;
     const list2 = h("div", { class: "list" }), main = h("section", { class: "panel stack" }), all = await api("GET", "/files");
-    const up2 = busy2(async () => {
+    const up3 = busy2(async () => {
       const f = await pickAndUpload(".pdf,.docx,.xlsx,.pptx,.csv,.tsv,.txt,.md,.json,.html,.xml,.log,.rtf,image/*", true);
       if (f.length) {
         all.unshift(...f.reverse());
@@ -8455,7 +8484,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
         const s = t.text.split("\n\nSheet: ")[0].split("\n").slice(1).map((l) => l.split("	"));
         facts2 = tableFacts2(s);
       }
-      const ask3 = async (text2) => {
+      const ask4 = async (text2) => {
         ctl?.abort();
         ctl = new AbortController();
         out.replaceChildren(h("p", { class: "soft typing" }, "Claddy is reading your file"));
@@ -8476,10 +8505,10 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
         facts2,
         t.text && h("details", {}, h("summary", {}, "Show the text in this file"), h("pre", { class: "plain" }, t.text.slice(0, 6e4), t.length > 6e4 ? "\n…" : "")),
         needsAI(),
-        h("div", { class: "row" }, QS.map((x2) => btn(x2, null, busy2(() => ask3(x2)), "small"))),
+        h("div", { class: "row" }, QS.map((x2) => btn(x2, null, busy2(() => ask4(x2)), "small"))),
         h("form", { class: "askbox", onsubmit: (e) => {
           e.preventDefault();
-          if (q.value.trim()) busy2(() => ask3(q.value.trim()))();
+          if (q.value.trim()) busy2(() => ask4(q.value.trim()))();
           else q.focus();
         } }, q, h("button", { class: "btn go" }, icon("sparkle"), "Ask")),
         out
@@ -8489,8 +8518,8 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     const first = id && all.find((f) => f.id === id);
     if (id && !first) toast("That file was not found.", "bad");
     if (first) await open3(first);
-    else main.replaceChildren(empty("Choose a file to analyse. Claddy reads PDF, Word, Excel, PowerPoint, CSV and text files, and can look at pictures.", btn("Upload a file", "upload", up2, "go")));
-    return { title: "File Analysis", el: h("div", { class: "wrap widew" }, h("div", { class: "sidebyside" }, h("div", { class: "stack" }, btn("Upload files", "upload", up2, "go"), list2), main)), destroy: () => ctl?.abort() };
+    else main.replaceChildren(empty("Choose a file to analyse. Claddy reads PDF, Word, Excel, PowerPoint, CSV and text files, and can look at pictures.", btn("Upload a file", "upload", up3, "go")));
+    return { title: "File Analysis", el: h("div", { class: "wrap widew" }, h("div", { class: "sidebyside" }, h("div", { class: "stack" }, btn("Upload files", "upload", up3, "go"), list2), main)), destroy: () => ctl?.abort() };
   }
   var QS;
   var init_analysis = __esm({
@@ -8517,6 +8546,9 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
     const p = chatPanel({ conversationId: conv?.id, onBuild: (text2, files) => {
       store.pending = { text: text2, files, send: true };
       go("#/live");
+    }, onSong: (text2) => {
+      store.pending = { song: text2 };
+      go("#/music");
     }, onPicture: (text2) => {
       store.pending = { picture: text2 };
       go("#/images");
@@ -8630,7 +8662,7 @@ ${(m.querySelector(".md") || m.querySelector(".pre"))?.innerText || ""}`).join("
       } catch {
       }
     }, { "aria-label": "Language", style: { width: "auto" } }), runnable = () => ["JavaScript", "HTML"].includes(lang);
-    const ask3 = async (instruction) => {
+    const ask4 = async (instruction) => {
       if (!area.value.trim() && !q.value.trim()) return toast("Paste some code or type a request first.", "info");
       ctl?.abort();
       ctl = new AbortController();
@@ -8689,10 +8721,10 @@ ${safe}
         go("#/live/" + p.id);
       }))),
       area,
-      h("div", { class: "row" }, DO2.map(([t, i2]) => btn(t, null, busy2(() => ask3(i2)), "small"))),
+      h("div", { class: "row" }, DO2.map(([t, i2]) => btn(t, null, busy2(() => ask4(i2)), "small"))),
       h("div", { class: "askbox" }, q, btn("Ask Claddy", "sparkle", busy2(async () => {
         if (!q.value.trim()) return q.focus();
-        await ask3(q.value.trim());
+        await ask4(q.value.trim());
       }), "go"))
     ), h("section", { class: "panel", "aria-label": "Answer", "aria-live": "polite" }, out))), destroy: () => ctl?.abort() };
   }
@@ -8757,11 +8789,11 @@ ${safe}
       style2.value = b ? b.nodeName.toLowerCase() : "p";
     };
     document.addEventListener("selectionchange", sel);
-    const write3 = async (ask3) => {
+    const write3 = async (ask4) => {
       const before = page2.innerHTML, has = page2.innerText.trim(), out = await assist2("document", has ? `Here is the current document:
 ${cleanHtml(before)}
 
-Change it as follows and return the whole updated document: ${ask3}` : ask3, { onText: (t) => {
+Change it as follows and return the whole updated document: ${ask4}` : ask4, { onText: (t) => {
         page2.innerHTML = cleanHtml(t.replace(/^\s*```(?:html)?/, "").replace(/```\s*$/, ""));
       } }).catch((e) => {
         page2.innerHTML = before;
@@ -8993,6 +9025,113 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
     }
   });
 
+  // claddy-online/js/online/cutout.js
+  async function removeBackground(blob, { strength = 3, gaps = true } = {}) {
+    const { c, x: x2, w, h: h2, img } = await read3(blob), d = img.data, n = w * h2;
+    for (let i2 = 3; i2 < n * 4; i2 += 4 * 97) if (d[i2] < 250) return { problem: "This picture already has a see-through background." };
+    const edge = [];
+    for (let i2 = 0; i2 < w; i2++) edge.push(i2, (h2 - 1) * w + i2);
+    for (let j = 1; j < h2 - 1; j++) edge.push(j * w, j * w + w - 1);
+    const mid = (k) => {
+      const v = edge.map((p) => d[p * 4 + k]).sort((a2, b) => a2 - b);
+      return v[v.length >> 1];
+    }, B2 = [mid(0), mid(1), mid(2)], far = (p) => Math.hypot(d[p * 4] - B2[0], d[p * 4 + 1] - B2[1], d[p * 4 + 2] - B2[2]);
+    const near2 = 14 + strength * 8, plain3 = edge.filter((p) => far(p) < 30).length / edge.length;
+    if (plain3 < 0.88) return { problem: "This background is too busy to remove. It works on plain backgrounds, like white or one colour. Ask Claddy to paint it on a plain white background first." };
+    const tint = (p) => {
+      const r = d[p * 4] - B2[0], g = d[p * 4 + 1] - B2[1], b = d[p * 4 + 2] - B2[2], m = (r + g + b) / 3;
+      return Math.abs(r - m) + Math.abs(g - m) + Math.abs(b - m);
+    }, step = (p, q) => Math.abs(d[p * 4] - d[q * 4]) + Math.abs(d[p * 4 + 1] - d[q * 4 + 1]) + Math.abs(d[p * 4 + 2] - d[q * 4 + 2]);
+    const out = new Uint8Array(n), stack = new Int32Array(n);
+    let top = 0;
+    const add = (p) => {
+      if (!out[p]) {
+        out[p] = 1;
+        stack[top++] = p;
+      }
+    };
+    const soft = 10 + strength * 2, deep = 90 + strength * 60, joins = (p, q) => {
+      const f = far(q);
+      return f < near2 || f < deep && step(p, q) < soft && tint(q) < 10 + strength * 2;
+    }, open3 = (p) => far(p) < near2 * 0.8 || far(p) < deep * 0.6 && tint(p) < 9 && d[p * 4] <= B2[0] + 4 && (p % w === 0 || step(p, p - 1) < soft);
+    const run = () => {
+      while (top) {
+        const p = stack[--top], i2 = p % w;
+        if (i2 && !out[p - 1] && joins(p, p - 1)) add(p - 1);
+        if (i2 < w - 1 && !out[p + 1] && joins(p, p + 1)) add(p + 1);
+        if (p >= w && !out[p - w] && joins(p, p - w)) add(p - w);
+        if (p < n - w && !out[p + w] && joins(p, p + w)) add(p + w);
+      }
+    };
+    for (const p of edge) if (far(p) < near2 + 22) add(p);
+    run();
+    if (gaps) {
+      const seen2 = new Uint8Array(n), big = n * 4e-3;
+      for (let s = 0; s < n; s++) {
+        if (out[s] || seen2[s] || !open3(s)) continue;
+        const part = [s];
+        seen2[s] = 1;
+        for (let k = 0; k < part.length; k++) {
+          const p = part[k], i2 = p % w;
+          for (const q of [i2 ? p - 1 : -1, i2 < w - 1 ? p + 1 : -1, p - w, p + w]) if (q >= 0 && q < n && !out[q] && !seen2[q] && open3(q)) {
+            seen2[q] = 1;
+            part.push(q);
+          }
+        }
+        if (part.length > big) {
+          for (const p of part) add(p);
+          run();
+        }
+      }
+    }
+    const seen = new Uint8Array(n), specks = Math.max(30, n * 2e-4);
+    for (let s = 0; s < n; s++) {
+      if (out[s] || seen[s]) continue;
+      const part = [s];
+      seen[s] = 1;
+      for (let k = 0; k < part.length; k++) {
+        const p = part[k], i2 = p % w;
+        for (const q of [i2 ? p - 1 : -1, i2 < w - 1 ? p + 1 : -1, p - w, p + w]) if (q >= 0 && q < n && !out[q] && !seen[q]) {
+          seen[q] = 1;
+          part.push(q);
+        }
+      }
+      if (part.length < specks) for (const p of part) out[p] = 1;
+    }
+    let gone = 0;
+    for (let p = 0; p < n; p++) gone += out[p];
+    const share = gone / n;
+    if (share < 0.03) return { problem: "I could not find a plain background to remove in this picture." };
+    if (share > 0.985) return { problem: "The picture is too close in colour to its background, so nothing would be left. Try the slider lower down." };
+    const a = new Float32Array(n), t = new Float32Array(n);
+    for (let p = 0; p < n; p++) a[p] = out[p] ? 0 : 1;
+    for (let j = 0; j < h2; j++) for (let i2 = 0; i2 < w; i2++) {
+      const p = j * w + i2;
+      t[p] = (a[i2 ? p - 1 : p] + 2 * a[p] + a[i2 < w - 1 ? p + 1 : p]) / 4;
+    }
+    for (let j = 0; j < h2; j++) for (let i2 = 0; i2 < w; i2++) {
+      const p = j * w + i2;
+      a[p] = (t[j ? p - w : p] + 2 * t[p] + t[j < h2 - 1 ? p + w : p]) / 4;
+    }
+    for (let p = 0; p < n; p++) {
+      const v = Math.max(0, Math.min(1, (a[p] - 0.45) / 0.5));
+      if (v > 0 && v < 1) for (let k = 0; k < 3; k++) d[p * 4 + k] = Math.max(0, Math.min(255, (d[p * 4 + k] - (1 - v) * B2[k]) / Math.max(0.35, v)));
+      d[p * 4 + 3] = Math.round(v * 255);
+    }
+    x2.putImageData(img, 0, 0);
+    return { blob: await new Promise((ok2) => c.toBlob(ok2, "image/png")), share };
+  }
+  var read3;
+  var init_cutout = __esm({
+    "claddy-online/js/online/cutout.js"() {
+      read3 = async (blob) => {
+        const b = await createImageBitmap(blob), k = Math.min(1, 2400 / Math.max(b.width, b.height)), c = Object.assign(document.createElement("canvas"), { width: Math.round(b.width * k), height: Math.round(b.height * k) }), x2 = c.getContext("2d", { willReadFrequently: true });
+        x2.drawImage(b, 0, 0, c.width, c.height);
+        return { c, x: x2, w: c.width, h: c.height, img: x2.getImageData(0, 0, c.width, c.height) };
+      };
+    }
+  });
+
   // claddy-online/js/pages/images.js
   var images_exports = {};
   __export(images_exports, {
@@ -9002,7 +9141,7 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
     const gallery = h("div", { class: "pics" });
     async function loadPics() {
       const f = (await api("GET", "/files")).filter((x3) => /^image\/(png|jpeg|webp|gif)/.test(x3.mime));
-      gallery.replaceChildren(...f.length ? f.map((p) => h("figure", {}, h("a", { href: "#/analysis/" + p.id }, h("img", { src: p.url, alt: p.name, loading: "lazy" })), h("figcaption", { class: "row tight" }, h("span", { class: "grow trunc small", title: p.name }, p.name), iconBtn("Improve this picture", "sparkle", () => better(p.id, p.url, p.name)), iconBtn("Make a colouring sheet", "pencil", () => sheetFrom(p.url, p.name)), iconBtn("Edit in the studio", "edit", () => {
+      gallery.replaceChildren(...f.length ? f.map((p) => h("figure", {}, h("a", { href: "#/analysis/" + p.id }, h("img", { src: p.url, alt: p.name, loading: "lazy" })), h("figcaption", { class: "row tight picbar" }, h("span", { class: "trunc small", title: p.name }, p.name), p.source === "ai" && canAi && hasFlux() && iconBtn("Change something", "edit", busy2(() => changeOld(p))), iconBtn("Remove background", "scissors", () => cutFrom(p.url, p.name, p.source)), iconBtn("Improve this picture", "sparkle", () => better(p.id, p.url, p.name, p.source)), iconBtn("Make a colouring sheet", "pencil", () => sheetFrom(p.url, p.name)), iconBtn("Edit in the studio", "image", () => {
         useImage(p.url);
         tabs.set("studio");
         view("studio");
@@ -9116,10 +9255,29 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
         prompt.value = `${text2.replace(/[.\s]+$/, "")}, ${change.value.trim()}`;
         make();
       } }, change, h("button", { class: "btn go" }, icon("sparkle"), "Paint it"));
-      return h("div", { class: "stack tightg picdone" }, h("img", { class: "bigpic", src: p.url, alt: text2 }), words && h("p", { class: "soft small" }, words), h("div", { class: "row tight" }, btn("Download", "download", () => download(`/files/${p.id}/content`).catch(oops), "small"), btn("Print", "filetext", () => print3(p.url), "small"), btn("Improve", "sparkle", () => better(p.id, p.url, p.name), "small", { title: "Rebuild the edges and detail, and lift the colours" }), btn("Change something", "edit", () => {
+      return h("div", { class: "stack tightg picdone" }, h("img", { class: "bigpic", src: p.url, alt: text2 }), words && h("p", { class: "soft small" }, words), h("div", { class: "row tight" }, btn("Download", "download", () => download(`/files/${p.id}/content`).catch(oops), "small"), btn("Print", "filetext", () => print3(p.url), "small"), btn("Improve", "sparkle", () => better(p.id, p.url, p.name, p.source), "small", { title: "Rebuild the edges and detail, and lift the colours" }), btn("Change something", "edit", () => {
         form.hidden = !form.hidden;
         change.focus();
-      }, "small"), btn("Colouring sheet", "pencil", () => sheetFrom(p.url, p.name), "small")), form);
+      }, "small"), btn("Remove background", "scissors", () => cutFrom(p.url, p.name, p.source), "small"), btn("Colouring sheet", "pencil", () => sheetFrom(p.url, p.name), "small")), form);
+    }
+    async function changeOld(p) {
+      if (stop) return toast("Please wait for this picture to finish first.", "info");
+      if (!await checkFlux()) {
+        showBrains();
+        show2();
+        return toast('Changing a picture needs FLUX. Open "Start FLUX" on your computer, wait until it says ready, then try again.', "bad");
+      }
+      showBrains();
+      show2();
+      tabs.set("ai");
+      view("ai");
+      note2.hidden = true;
+      const c = card(p, p.name.replace(/\.\w+$/, ""), "Type what should be different, then press Paint it. Your old picture is kept.", true);
+      result.replaceChildren(c);
+      c.querySelector("form").hidden = false;
+      ai.scrollIntoView({ block: "start" });
+      c.querySelector("form").scrollIntoView({ block: "center" });
+      c.querySelector("form input").focus({ preventScroll: true });
     }
     async function edit(p, text2, words) {
       if (notAllowed(words)) return trouble(new Error("Claddy keeps pictures friendly for everyone, so he cannot paint that. Try something else."));
@@ -9170,7 +9328,7 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
         result.append(h("div", { class: "row tight" }, btn("Regenerate", "retry", make, "go small", { title: "Paint the same thing again" })), h("p", { class: "soft small" }, `${parts.length > 1 ? `Check it shows everything you asked for: ${parts.join(", ")}. ` : ""}Every painting comes out different, so press Regenerate if something is missing or a shape looks wrong.`));
       }
     }
-    async function better(id, url, name) {
+    async function better(id, url, name, source = "image") {
       if (stop) return toast("Please wait for this picture to finish first.", "info");
       if (canAi) {
         tabs.set("ai");
@@ -9179,8 +9337,8 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
       result.replaceChildren();
       ai.scrollIntoView({ block: "start", behavior: "smooth" });
       await during(async (sig) => {
-        const r = await improve(await (await fetch(url)).blob(), on2, sig), p = await upload(new File([r.blob], `${name.replace(/\.\w+$/, "").replace(/ improved$/, "")} improved.png`, { type: "image/png" }), "ai");
-        result.replaceChildren(h("div", { class: "two" }, h("figure", {}, h("img", { src: url, alt: "Before" }), h("figcaption", {}, "Before")), h("figure", {}, h("img", { src: p.url, alt: "After" }), h("figcaption", {}, "After"))), card(p, prompt.value.trim() || name.replace(/\.\w+$/, ""), r.rebuilt ? `The picture really held ${r.from} dots across. Its edges and detail have been rebuilt to ${r.to}, and the colours lifted. This cannot fix wrong shapes, so for those, paint it again.` : "This picture was already sharp, so only its colours were lifted a little."));
+        const r = await improve(await (await fetch(url)).blob(), on2, sig), p = await upload(new File([r.blob], `${name.replace(/\.\w+$/, "").replace(/ improved$/, "")} improved.png`, { type: "image/png" }), source === "ai" ? "ai" : "image");
+        result.replaceChildren(h("div", { class: "two" }, h("figure", {}, h("img", { src: url, alt: "Before" }), h("figcaption", {}, "Before")), h("figure", {}, h("img", { src: p.url, alt: "After" }), h("figcaption", {}, "After"))), card(p, prompt.value.trim() || name.replace(/\.\w+$/, ""), r.rebuilt ? `The picture really held ${r.from} dots across. Its edges and detail have been rebuilt to ${r.to}, and the colours lifted. This cannot fix wrong shapes, so for those, paint it again.` : "This picture was already sharp, so only its colours were lifted a little.", source === "ai"));
         await loadPics();
       });
     }
@@ -9247,6 +9405,55 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
       const [f] = await pickFiles("image/*");
       if (f) sheetFrom(URL.createObjectURL(f), f.name);
     }), "go")), sheetSay, sheetPic, sheetTools);
+    let cutSrc = null, cutName = "Picture", cutKind = "image", cutBlob = null, cutTurn = 0;
+    const cutPic = h("img", { class: "bigpic seethrough", alt: "Picture with no background", hidden: true }), CUTSAY = "Choose a picture with a plain background, like white or one colour. The background is cut away, ready for a hoodie, a mug or a website.", cutSay = h("p", { class: "soft", role: "status" }, CUTSAY), cutMuch = h("input", { type: "range", min: 1, max: 5, value: 3, onchange: () => cut() }), cutGaps = h("input", { type: "checkbox", checked: true, onchange: () => cut() });
+    async function cut() {
+      if (!cutSrc) return;
+      const t = ++cutTurn;
+      cutSay.textContent = "Cutting out the background…";
+      cutTools.hidden = true;
+      cutOpts.hidden = false;
+      await new Promise((r) => setTimeout(r, 30));
+      try {
+        const r = await removeBackground(await (await fetch(cutSrc)).blob(), { strength: +cutMuch.value, gaps: cutGaps.checked });
+        if (t !== cutTurn) return;
+        if (r.problem) {
+          cutBlob = null;
+          cutPic.hidden = true;
+          cutSay.textContent = r.problem;
+          return;
+        }
+        cutBlob = r.blob;
+        if (cutPic.src) URL.revokeObjectURL(cutPic.src);
+        cutPic.src = URL.createObjectURL(r.blob);
+        cutPic.hidden = cutTools.hidden = false;
+        cutSay.textContent = "Done. The checks show where it is see-through. If bits of background are left, move the slider up. If your picture has holes in it, move it down.";
+      } catch {
+        if (t !== cutTurn) return;
+        cutPic.hidden = true;
+        cutSay.textContent = "That picture could not be opened. Try a PNG or JPG.";
+      }
+    }
+    function cutFrom(src, name, source = "image") {
+      cutSrc = src;
+      cutKind = source === "ai" ? "ai" : "image";
+      cutName = name.replace(/\.\w+$/, "").replace(/ no background$/, "");
+      cutMuch.value = 3;
+      cutGaps.checked = true;
+      tabs.set("cut");
+      view("cut");
+      cut();
+      cutout.scrollIntoView({ block: "start", behavior: "smooth" });
+    }
+    const cutFile = () => new File([cutBlob], `${cutName} no background.png`, { type: "image/png" }), cutTools = h("div", { class: "row", hidden: true }, btn("Save", "save", busy2(async () => {
+      await upload(cutFile(), cutKind);
+      await loadPics();
+      toast("Saved to your pictures");
+    }), "go small"), btn("Download PNG", "download", () => saveBlob(cutBlob, cutFile().name), "small")), cutOpts = h("div", { class: "row", hidden: true }, field("How much to remove", cutMuch), h("label", { class: "row tight" }, cutGaps, h("span", {}, "Clear the gaps inside too")));
+    const cutout = h("section", { class: "panel stack", hidden: true }, h("div", { class: "row" }, btn("Choose a picture", "image", busy2(async () => {
+      const [f] = await pickFiles("image/*");
+      if (f) cutFrom(URL.createObjectURL(f), f.name);
+    }), "go")), cutSay, cutPic, cutOpts, cutTools);
     const cv = h("canvas", { class: "studio", "aria-label": "Design preview" }), x2 = cv.getContext("2d");
     let img = null;
     const s = { size: "Square 1080 x 1080", a: "#5b1ce0", b: "#ff4fd8", angle: 45, head: "Your headline", sub: "Add a second line here", colour: "#ffffff", scale: 9, y: 50, align: "center", bright: 100, contrast: 100, sat: 100, hue: 0, blur: 0, shade: 25 };
@@ -9355,9 +9562,10 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
     const view = (v) => {
       ai.hidden = v !== "ai";
       sheet.hidden = v !== "sheet";
+      cutout.hidden = v !== "cut";
       studio.hidden = v !== "studio";
       if (v === "studio") document.fonts.load("700 40px Hind").then(draw2, draw2);
-    }, canAi = !store.me.embedded, first = canAi && (pending?.picture || ready2() || hasFlux()) ? "ai" : "studio", tabs = seg([...canAi ? [["ai", "Create with AI", "sparkle"]] : [], ["sheet", "Colouring sheets", "pencil"], ["studio", "Design studio", "image"]], first, view, "Image tools");
+    }, canAi = !store.me.embedded, first = canAi && (pending?.picture || ready2() || hasFlux()) ? "ai" : "studio", tabs = seg([...canAi ? [["ai", "Create with AI", "sparkle"]] : [], ["sheet", "Colouring sheets", "pencil"], ["cut", "Remove background", "scissors"], ["studio", "Design studio", "image"]], first, view, "Image tools");
     tabs.classList.add("tabs");
     view(first);
     if (pending?.picture) {
@@ -9369,7 +9577,7 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
       stop?.abort();
     }, ready() {
       if (pending?.picture && ready2()) make();
-    }, el: h("div", { class: "wrap widew" }, h("div", {}, tabs), ai, sheet, studio, h("section", { class: "stack" }, h("h2", {}, "Your pictures"), gallery)) };
+    }, el: h("div", { class: "wrap widew" }, h("div", {}, tabs), ai, sheet, cutout, studio, h("section", { class: "stack" }, h("h2", {}, "Your pictures"), gallery)) };
   }
   var SIZES;
   var init_images = __esm({
@@ -9378,6 +9586,7 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
       init_painter();
       init_enhancer();
       init_flux();
+      init_cutout();
       init_outline();
       init_store();
       init_ai();
@@ -9502,9 +9711,9 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
       refreshMe();
       await sync(true);
     }
-    const frame = h("iframe", { title: "Live preview of your project", sandbox: SANDBOX }), shell = h("div", { class: "device" }, frame), stage = h("div", { class: "stage" }, shell);
+    const frame = h("iframe", { title: "Live preview of your project", sandbox: SANDBOX }), shell = h("div", { class: "device" }, frame), stage2 = h("div", { class: "stage" }, shell);
     const fit2 = () => {
-      const [w, ht] = SIZES2[device], W = stage.clientWidth, H = stage.clientHeight;
+      const [w, ht] = SIZES2[device], W = stage2.clientWidth, H = stage2.clientHeight;
       if (!W || !H) return;
       const b = device === "desktop" ? 8 : 20;
       const vw = device === "desktop" ? Math.max(w, W - b) : w, k = device === "desktop" ? (W - b) / vw : Math.min(1, (W - b) / vw, (H - b) / ht), vh = device === "desktop" ? (H - b) / k : ht;
@@ -9513,7 +9722,7 @@ Change it as follows and return the whole updated document: ${ask3}` : ask3, { o
       shell.className = "device " + device;
     };
     const ro = new ResizeObserver(fit2);
-    ro.observe(stage);
+    ro.observe(stage2);
     const reload = (ms = 0) => {
       clearTimeout(reloadT);
       reloadT = setTimeout(() => {
@@ -9719,7 +9928,7 @@ ${problems.join("\n")}`);
         w.location = new URL("view.html#t." + proj.id, location.href).href;
       }
     } }, icon("external"), h("span", {}, "Open in New Tab"))));
-    const right = h("section", { class: "panel lp", "aria-label": "Live Preview" }, h("div", { class: "phead" }, icon("eye", "pic"), h("h2", { class: "grow" }, h("span", { class: "lpt" }, "Live Preview"), pill), mode, iconBtn("Full-screen preview", "full", () => fullscreen(right), "boxed")), tools, probs, h("div", { class: "lpbody" }, stage, code, starter), bar);
+    const right = h("section", { class: "panel lp", "aria-label": "Live Preview" }, h("div", { class: "phead" }, icon("eye", "pic"), h("h2", { class: "grow" }, h("span", { class: "lpt" }, "Live Preview"), pill), mode, iconBtn("Full-screen preview", "full", () => fullscreen(right), "boxed")), tools, probs, h("div", { class: "lpbody" }, stage2, code, starter), bar);
     const left = h("section", { class: "panel lc", "aria-label": "Chat" }, h("div", { class: "phead" }, icon("chat", "pic"), h("h2", { class: "grow trunc" }, "Chat with Claddy AI"), iconBtn("Copy conversation", "copy", () => chat2.copyAll()), iconBtn("Make chat wider", "expand", () => grid.classList.toggle("widechat")), iconBtn("Close Live Preview and return to chat", "x", () => close())), chat2.el);
     const close = () => {
       if (chat2.busy()) return toast("Claddy is still building. Press Stop first, or wait a moment.", "info");
@@ -9736,7 +9945,7 @@ ${problems.join("\n")}`);
     function draw2() {
       const has = !!proj;
       starter.hidden = has;
-      stage.hidden = !has || tab !== "preview";
+      stage2.hidden = !has || tab !== "preview";
       code.hidden = !has || tab !== "code";
       bar.hidden = tools.hidden = !has;
       pill.hidden = !has;
@@ -9830,7 +10039,7 @@ ${problems.join("\n")}`);
   async function media_default() {
     const clean2 = [], files = h("div", { class: "list" }), body = h("section", { class: "panel stack" });
     const loadFiles = async () => {
-      const f = (await api("GET", "/files")).filter((x2) => /^(audio|video)\//.test(x2.mime));
+      const f = (await api("GET", "/files")).filter((x2) => !x2.song && /^(audio|video)\//.test(x2.mime));
       files.replaceChildren(...f.length ? f.map((r) => h("div", { class: "li wrapli" }, icon(/^video/.test(r.mime) ? "video" : "volume"), h("span", { class: "grow trunc" }, r.name), h(/^video/.test(r.mime) ? "video" : "audio", { controls: true, src: r.url, preload: "metadata" }), h("span", { class: "soft small" }, bytes2(r.size)), iconBtn("Download", "download", () => download(`/files/${r.id}/content`).catch(oops)), iconBtn("Delete", "trash", async () => {
         if (await confirmBox("Delete this recording?", `"${r.name}" will be removed for good.`)) {
           try {
@@ -10185,6 +10394,590 @@ ${problems.join("\n")}`);
     }
   });
 
+  // claddy-online/js/online/singer.js
+  async function allowed2() {
+    for (const name of ["loopback-network", "local-network-access"]) {
+      try {
+        return (await navigator.permissions.query({ name })).state;
+      } catch {
+      }
+    }
+    return "";
+  }
+  async function reach(path, opts, signal) {
+    try {
+      return await fetch(MUSIC_AT + path, { ...opts, signal });
+    } catch {
+      if (signal?.aborted) throw stopped2();
+      throw await allowed2() === "denied" ? fail3("Your browser is blocking Claddy from reaching the music program. Click the icon to the left of the web address, allow local network access for this site, then try again.", "music_blocked") : fail3('The music program is not running. Open "Start Music" on your computer, wait until it says Music is ready, then try again. If it already says that, run the music setup again, as it may be set up for a different web address.', "music_off");
+    }
+  }
+  async function call3(path, body, signal) {
+    const form = body instanceof FormData, r = await reach(path, body === void 0 ? {} : { method: "POST", body: form ? body : JSON.stringify(body), ...!form && { headers: { "Content-Type": "application/json" } } }, signal), d = await r.json().catch(() => null);
+    if (!r.ok || !d || d.error) throw fail3("The music program could not do that.", "music", String(d?.error || d?.detail || `status ${r.status}`).slice(0, 200));
+    return d.data ?? d;
+  }
+  async function ask3() {
+    let d;
+    const c = new AbortController(), t = setTimeout(() => c.abort(), await allowed2() === "prompt" ? 6e4 : 6e3);
+    try {
+      d = await call3("/claddy", void 0, c.signal);
+    } catch (e) {
+      throw e.name === "AbortError" ? fail3("The music program did not answer. It may still be starting, so give it a minute and try again.", "music_off") : e;
+    } finally {
+      clearTimeout(t);
+    }
+    if (d.app !== "claddy-music") throw fail3('Something else is using that place on your computer. Close it and open "Start Music".', "music_off");
+    if (!d.ready) throw fail3('The singing brain did not load. Close the music window, close other big programs, then open "Start Music" again.', "music_off", d.problem || "");
+    return d;
+  }
+  async function checkMusic() {
+    if (!hasMusic()) return up2 = false;
+    try {
+      await ask3();
+      up2 = true;
+    } catch {
+      up2 = false;
+    }
+    return up2;
+  }
+  function forgetMusic() {
+    up2 = false;
+    put("meta", "music", null);
+  }
+  function tidy2(t) {
+    let s = t.replace(/\r/g, "").replace(/^[ \t]*[([]?[ \t]*(intro|verse(?:[ \t]*\d+)?|pre-?[ \t]?chorus|chorus|final chorus|bridge|outro|hook|instrumental|solo)[ \t]*[)\]]?[ \t]*:?[ \t]*$/gim, (_, n) => `[${n.replace(/\s+/g, " ").replace(/pre-?\s?chorus/i, "Pre-Chorus").replace(/\b[a-z]/g, (c) => c.toUpperCase())}]`).replace(/\n{3,}/g, "\n\n").trim();
+    if (s && !s.split("\n").some((l) => TAG.test(l))) s = `[Verse 1]
+${s}`;
+    return s;
+  }
+  function lengthOf(s) {
+    return s.length === "fit" ? s.voice === "none" ? 90 : fits(s.lyrics) : +s.length;
+  }
+  function lyricWarning(s) {
+    if (s.voice === "none") return "";
+    const w = sung(s.lyrics).length, sec = lengthOf(s);
+    if (w / sec > 3.2) return `That is a lot of words for ${clock2(sec)}. The singing may rush or miss some. Choose a longer song, or "Fit my lyrics".`;
+    if (s.length !== "fit" && w / sec < 0.5) return `There are only a few words for ${clock2(sec)}, so some parts may have no singing.`;
+    return "";
+  }
+  function problemWith(s) {
+    if (COPY.test(s.extra || "")) return "Claddy uses his own made-up voices, never copies of real singers. Describe the sound instead, for example: raspy, breathy, big and bright.";
+    if (NO2.test(`${s.title} ${s.lyrics} ${s.extra || ""}`)) return "Claddy keeps songs friendly for everyone, so he cannot sing that. Try something else.";
+    if (!s.genres.length) return "Choose a music style first.";
+    if (s.voice !== "none" && sung(s.lyrics).length < 4) return 'Write some lyrics first, or press "Write lyrics for me".';
+    if (s.lyrics.length > 4e3) return "Those lyrics are too long for one song. Keep them under 4,000 letters.";
+    return "";
+  }
+  function describe(s) {
+    const g = s.genres.map((x2) => ({ Christmas: "festive Christmas", Ballad: "slow ballad" })[x2] || x2.toLowerCase()), v = VOCALS[s.voice]?.[s.vocal], out = [`${/^[AEIOU]/.test(s.mood) ? "An" : "A"} ${s.mood.toLowerCase()} ${g.join(" and ")} ${s.voice === "none" ? "instrumental" : "song"} with ${(ENERGY[s.energy] || ENERGY.medium)[1]}`];
+    out.push(s.voice === "none" ? "Instrumental, no vocals" : `${v ? v[1][0].toUpperCase() + v[1].slice(1) : "Clear"} ${s.voice} lead vocal, clear pronunciation, vocals up front`);
+    if (s.instruments.length) out.push(`Featuring ${s.instruments.join(", ").toLowerCase()}`);
+    if (s.extra?.trim()) out.push(s.extra.trim().replace(/[.\s]+$/, ""));
+    out.push("Polished studio production, balanced mix");
+    return `${out.join(". ")}.`;
+  }
+  async function real2(blob, want) {
+    let b;
+    const ac = new OfflineAudioContext(1, 1, 22050);
+    try {
+      b = await ac.decodeAudioData(await blob.arrayBuffer());
+    } catch {
+      throw fail3("The music program sent back something that is not music.");
+    }
+    const d = b.getChannelData(0);
+    let sum = 0, n = 0;
+    for (let i2 = 0; i2 < d.length; i2 += 23) {
+      sum += d[i2] * d[i2];
+      n++;
+    }
+    if (Math.sqrt(sum / Math.max(1, n)) < 4e-3) throw fail3("The song came back silent. Close other big programs, then try again.");
+    if (b.duration < Math.min(8, want * 0.4)) throw fail3("The song came back much too short. Please try again.");
+    return Math.round(b.duration);
+  }
+  async function proveMusic(on2, signal) {
+    await ask3();
+    const r = await makeSong(TEST, {}, on2, signal);
+    up2 = true;
+    put("meta", "music", { proved: Date.now(), took: r.took });
+    await saved();
+    return { ...r, settings: TEST };
+  }
+  async function keepSong(id, song) {
+    const row = T.uploads.get(id);
+    put("uploads", id, { ...row, song });
+    await saved();
+  }
+  var MUSIC_AT, GENRES, MOODS, VOICES, VOCALS, INSTRUMENTS, LENGTHS, TEMPOS, ENERGY, SECTIONS, wait2, stopped2, fail3, up2, hasMusic, musicUp, TAG, sung, fits, clock2, COPY, NO2, STAGE, stage, makeSong, TEST, songs, soundOf;
+  var init_singer = __esm({
+    "claddy-online/js/online/singer.js"() {
+      init_common();
+      init_env();
+      init_painter();
+      init_store();
+      MUSIC_AT = "http://127.0.0.1:8369";
+      GENRES = ["Pop", "Rock", "Country", "Dance", "Electronic", "EDM", "House", "Trance", "Hip-hop", "Rap", "R&B", "Soul", "Jazz", "Blues", "Classical", "Orchestral", "Acoustic", "Folk", "Indie", "Reggae", "Gospel", "Metal", "Punk", "Disco", "Synthwave", "Ambient", "Cinematic", "Ballad", "Christmas"];
+      MOODS = ["Happy", "Romantic", "Sad", "Emotional", "Hopeful", "Powerful", "Relaxed", "Dreamy", "Dark", "Epic", "Party", "Playful"];
+      VOICES = { female: "Female voice", male: "Male voice", none: "No singing, music only" };
+      VOCALS = {
+        female: { soft: ["Soft", "soft, gentle"], powerful: ["Powerful", "powerful, belting"], warm: ["Warm", "warm, rich"], clear: ["Clear", "clear, bright"], emotional: ["Emotional", "emotional, heartfelt"], energetic: ["Energetic", "energetic, lively"] },
+        male: { deep: ["Deep", "deep, low baritone"], warm: ["Warm", "warm, rich"], smooth: ["Smooth", "smooth, silky"], powerful: ["Powerful", "powerful, strong"], soft: ["Soft and emotional", "soft, emotional, tender"], energetic: ["Energetic", "energetic, lively"] }
+      };
+      INSTRUMENTS = ["Piano", "Acoustic guitar", "Electric guitar", "Bass", "Drums", "Synth", "Strings", "Violin", "Brass", "Saxophone", "Organ", "Harmonica", "Banjo", "Choir"];
+      LENGTHS = { fit: "Fit my lyrics", 30: "30 seconds", 60: "1 minute", 90: "1 minute 30", 120: "2 minutes", 180: "3 minutes", 240: "4 minutes" };
+      TEMPOS = { auto: ["Let the style decide", null], slow: ["Slow", 72], medium: ["Medium", 100], upbeat: ["Upbeat", 120], fast: ["Fast", 140] };
+      ENERGY = { calm: ["Calm", "calm, gentle energy"], medium: ["Medium", "steady energy"], high: ["High", "high energy, driving"] };
+      SECTIONS = ["Intro", "Verse 1", "Pre-Chorus", "Chorus", "Verse 2", "Bridge", "Final Chorus", "Outro"];
+      wait2 = (ms) => new Promise((r) => setTimeout(r, ms));
+      stopped2 = () => new DOMException("Stopped", "AbortError");
+      fail3 = (m, code = "music", detail = "") => Object.assign(new AppError(502, m, code), { detail });
+      up2 = false;
+      hasMusic = () => !!T.meta.get("music")?.proved && !embedded;
+      musicUp = () => up2 && hasMusic();
+      TAG = /^\s*\[[^\]\n]{1,40}\]\s*$/;
+      sung = (t) => t.split("\n").filter((l) => !TAG.test(l)).join(" ").replace(/[^\p{L}\p{N}' ]/gu, " ").split(/\s+/).filter(Boolean);
+      fits = (t) => {
+        const w = sung(t).length, parts = (t.match(/^\s*\[[^\]\n]+\]\s*$/gm) || []).length;
+        return Math.min(240, Math.max(30, Math.round((w / 1.9 + parts * 3 + 8) / 5) * 5));
+      };
+      clock2 = (s) => `${Math.floor((s || 0) / 60)}:${String(Math.floor((s || 0) % 60)).padStart(2, "0")}`;
+      COPY = /\b(?:sounds? like|in the (?:style|voice) of|style of|voice of|clone|imitat\w*|impression of|as sung by|impersonat\w*)\b/i;
+      NO2 = /\b(porn\w*|child sex\w*|rape\w*|nazi|kill (?:all|the) \w+s)\b/i;
+      STAGE = [[/queue/i, "Waiting for its turn"], [/load|init/i, "Waking up the singing brain"], [/lm|llm|plan|think|code|cot|metadata/i, "Planning the song"], [/decod|vae|sav|audio|encod/i, "Mixing the sound"], [/dit|diffus|generat|step|infer|sampl|music/i, "Singing and playing"]];
+      stage = (t) => STAGE.find(([r]) => r.test(t || ""))?.[1] || "Making your song";
+      makeSong = (s, { seed = Math.floor(Math.random() * 2 ** 31), steps: steps2 = 8, from = null, keep: keep2 = 0.6 } = {}, on2, signal) => alone(async () => {
+        const seconds = from ? null : lengthOf(s), prompt = describe(s), bpm = TEMPOS[s.tempo]?.[1], began = Date.now();
+        const req = { prompt, lyrics: s.voice === "none" ? "[Instrumental]" : tidy2(s.lyrics), thinking: !from, use_format: false, use_cot_caption: false, use_cot_language: false, vocal_language: "en", audio_format: "mp3", batch_size: 1, inference_steps: steps2, use_random_seed: false, seed, ...seconds && { audio_duration: seconds }, ...bpm && !from && { bpm }, ...from && { task_type: "cover", audio_cover_strength: keep2 } };
+        let body = req;
+        if (from) {
+          body = new FormData();
+          for (const [k, v] of Object.entries(req)) body.append(k, String(v));
+          body.append("src_audio", new File([from], "song.mp3", { type: "audio/mpeg" }));
+        }
+        const { task_id: id } = await call3("/release_task", body, signal);
+        if (!id) throw fail3("The music program did not start the song.");
+        let lost = 0;
+        for (; ; ) {
+          if (signal?.aborted) throw stopped2();
+          let q;
+          try {
+            [q] = await call3("/query_result", { task_id_list: [id] }, signal);
+            lost = 0;
+          } catch (e) {
+            if (e.name === "AbortError") throw e;
+            if (++lost < 6) {
+              await wait2(1500);
+              continue;
+            }
+            up2 = false;
+            throw fail3('The music program stopped before the song was finished. The graphics card may have run out of memory. Close the FLUX window and other big programs, open "Start Music" again, and try a shorter song.', "music_off");
+          }
+          let r = {};
+          try {
+            [r = {}] = JSON.parse(q?.result || "[]");
+          } catch {
+          }
+          if (q?.status === 1 && r.file) {
+            const f = await reach(r.file, {}, signal);
+            if (!f.ok) throw fail3("The song was made, but it could not be collected. Please try again.");
+            const blob = new Blob([await f.arrayBuffer()], { type: "audio/mpeg" });
+            return { blob, seconds: await real2(blob, seconds || 30), took: Math.max(1, Math.round((Date.now() - began) / 1e3)), seed, prompt };
+          }
+          if (q?.status === 2 || q?.status === 1 && !r.file) {
+            const why2 = String(r.error || (await call3(`/claddy/why?id=${encodeURIComponent(id)}`, void 0, signal).catch(() => null))?.why || "no song came back");
+            console.error("[music]", why2);
+            up2 = !/connection/i.test(why2);
+            throw fail3(/memory|alloc|cuda/i.test(why2) ? "The graphics card ran out of memory. Close the FLUX window and other big programs, then try a shorter song." : "The music program could not finish that song. Please try again.", "music", why2.slice(0, 200));
+          }
+          on2?.({ text: stage(r.stage), share: Math.min(0.98, Math.max(0.03, r.progress || 0)) });
+          await wait2(1e3);
+        }
+      });
+      TEST = { title: "Morning Light", lyrics: "[Verse 1]\nThe kettle sings, the curtains part\nA little sunshine starts my heart\n\n[Chorus]\nGood morning light, come dance with me\nWe are as bright as we can be", genres: ["Pop"], mood: "Happy", voice: "female", vocal: "clear", instruments: ["Piano", "Drums"], length: 30, tempo: "upbeat", energy: "medium", extra: "" };
+      songs = () => [...T.uploads.values()].filter((u) => u.song).sort((a, b) => b.created - a.created);
+      soundOf = (id) => {
+        const d = blobs.get(T.uploads.get(id)?.blob);
+        return d instanceof Blob ? d : new Blob([d], { type: "audio/mpeg" });
+      };
+    }
+  });
+
+  // claddy-online/js/pages/music.js
+  var music_exports = {};
+  __export(music_exports, {
+    default: () => music_default,
+    player: () => player
+  });
+  function player(src, title2) {
+    const a = new Audio();
+    a.preload = "metadata";
+    a.src = src;
+    const at = h("span", { class: "time" }, "0:00"), all = h("span", { class: "time" }, "0:00"), bar = h("input", { type: "range", min: 0, max: 1e3, value: 0, class: "grow", "aria-label": `Place in ${title2}` }), vol = h("input", { type: "range", min: 0, max: 100, value: 90, class: "vol", "aria-label": "Volume" });
+    a.volume = 0.9;
+    const go2 = iconBtn("Play", "play", () => {
+      if (a.paused) {
+        if (playing && playing !== a) playing.pause();
+        playing = a;
+        a.play().catch(() => toast("Your browser would not play that. Press Play again.", "bad"));
+      } else a.pause();
+    }, "playb"), face2 = () => {
+      const on2 = !a.paused;
+      go2.replaceChildren(icon(on2 ? "pause" : "play"));
+      go2.title = on2 ? "Pause" : "Play";
+      go2.setAttribute("aria-label", go2.title);
+    };
+    a.onplay = a.onpause = a.onended = face2;
+    a.onloadedmetadata = () => {
+      all.textContent = clock2(a.duration);
+    };
+    a.ontimeupdate = () => {
+      at.textContent = clock2(a.currentTime);
+      if (a.duration) bar.value = a.currentTime / a.duration * 1e3;
+    };
+    bar.oninput = () => {
+      if (a.duration) a.currentTime = bar.value / 1e3 * a.duration;
+    };
+    vol.oninput = () => {
+      a.volume = vol.value / 100;
+    };
+    const el = h("div", { class: "player" }, go2, iconBtn("Start again", "undo", () => {
+      a.currentTime = 0;
+    }), at, bar, all, icon("volume"), vol);
+    el.stop = () => a.pause();
+    el.audio = a;
+    return el;
+  }
+  async function music_default() {
+    let s;
+    try {
+      s = { ...FRESH, ...JSON.parse(localStorage.getItem(DRAFT) || "{}") };
+    } catch {
+      s = { ...FRESH };
+    }
+    if (!VOCALS[s.voice]?.[s.vocal]) s.vocal = Object.keys(VOCALS[s.voice] || VOCALS.female)[0];
+    const pending = store.pending;
+    store.pending = null;
+    const keepDraft = () => {
+      try {
+        localStorage.setItem(DRAFT, JSON.stringify(s));
+      } catch {
+      }
+    };
+    if (hasMusic()) await checkMusic();
+    let stop = null, writing2 = null;
+    const players = /* @__PURE__ */ new Set(), track = (src, t) => {
+      const p = player(src, t);
+      players.add(p);
+      return p;
+    };
+    const setup2 = h("div"), sbar = h("progress", { max: 1, value: 0 }), smsg = h("p", { class: "small", role: "status" });
+    let testing = null, serr = "", shown = null;
+    const test = async () => {
+      if (testing || stop) return;
+      testing = new AbortController();
+      serr = "";
+      sbar.value = 0;
+      smsg.textContent = "Looking for the music program. If your browser asks to reach apps on this device, press Allow.";
+      drawSetup();
+      try {
+        const r = await proveMusic(({ text: text2, share }) => {
+          sbar.value = share;
+          smsg.textContent = `${text2}. The first song is the slowest.`;
+        }, testing.signal);
+        if (shown) URL.revokeObjectURL(shown.src);
+        shown = { src: URL.createObjectURL(r.blob), took: r.took };
+        refreshMe();
+        toast("A real test song was made. Have a listen!");
+      } catch (e) {
+        if (e.name !== "AbortError") serr = `${e.message}${e.detail ? ` (Details: ${e.detail})` : ""}`;
+      }
+      testing = null;
+      drawSetup();
+      drawGo();
+    };
+    function drawSetup() {
+      const up3 = musicUp();
+      if (up3 && !shown && !testing && !serr) return setup2.replaceChildren();
+      setup2.replaceChildren(h(
+        "section",
+        { class: "panel stack", id: "musicsetup" },
+        h("div", { class: "row" }, icon("music", "pic"), h("h2", { class: "grow" }, "Claddy Singing Brain"), h("span", { class: `badge ${up3 ? "ok" : "no"}` }, up3 ? "Ready" : hasMusic() ? "Not running" : "Not set up")),
+        ...up3 ? [] : hasMusic() ? [h("p", {}, 'Open "Start Music" on your computer. It takes a minute or two to wake up. When it says Music is ready, press Look again.')] : [h("p", {}, "Claddy needs his singing brain to make songs. It is a free program that runs on your own computer, and it really sings your lyrics."), h("p", { class: "soft small" }, "Free, with no account and no fees. Needs: Windows 10 or 11, an NVIDIA graphics card with 8 GB of its own memory, 16 GB of memory, and 30 GB of free space. Download: about 12 GB, once. Model: ACE-Step 1.5 by ACE Studio and StepFun."), h("ol", { class: "small" }, h("li", {}, "Download the setup and unzip it."), h("li", {}, 'Open "1 Set up Music". It checks your computer first, and asks before the big download.'), h("li", {}, "When it says Music is ready, come back here and press Test Music."))],
+        serr && h("p", { class: "small err", role: "alert" }, serr),
+        testing && h("div", { class: "stack tightg" }, sbar, smsg),
+        shown && h("div", { class: "stack tightg" }, h("p", {}, `This song was made on your computer in ${shown.took} seconds. Listen for a woman singing "Good morning light". If you can hear the words, it is working.`), track(shown.src, "the test song")),
+        h("div", { class: "row" }, h("span", { class: "grow" }), ...(testing ? [btn("Stop", "stop", () => testing?.abort())] : [!hasMusic() && h("a", { class: "btn", href: "./claddy-music-setup.zip", download: "claddy-music-setup.zip" }, icon("download"), h("span", {}, "Download the setup")), hasMusic() && !up3 && btn("Look again", "retry", busy2(async () => {
+          if (!await checkMusic()) toast("Music is still not answering.", "info");
+          drawSetup();
+          drawGo();
+        }), "go"), btn("Test Music", "check", test, hasMusic() ? "" : "go"), hasMusic() && btn("Stop using Music", "trash", async () => {
+          if (await confirmBox("Stop using the singing brain?", 'Your saved songs stay in My Music. To free up the space too, delete the "Claddy Music" folder on your computer.', "Stop using it")) {
+            forgetMusic();
+            shown = null;
+            await saved();
+            drawSetup();
+            drawGo();
+          }
+        })]).filter(Boolean))
+      ));
+    }
+    const title2 = h("input", { value: s.title, maxlength: 80, placeholder: "For example: Dragon in the Sky", oninput: () => {
+      s.title = title2.value;
+      keepDraft();
+    } });
+    const lyrics = h("textarea", { rows: 14, class: "lyrics", value: s.lyrics, placeholder: "[Verse 1]\nWrite your own words here, one line at a time\n\n[Chorus]\nThis is the part everyone sings", "aria-label": "Lyrics", oninput: () => {
+      s.lyrics = lyrics.value;
+      info();
+    } }), count = h("p", { class: "soft small", role: "status" }), warn = h("p", { class: "small err", hidden: true });
+    function info() {
+      const n = sung(s.lyrics).length, w = lyricWarning(s);
+      count.textContent = s.voice === "none" ? `Music only, about ${clock2(lengthOf(s))} long. Your lyrics will not be sung.` : `${n} word${n === 1 ? "" : "s"} to sing. The song will be about ${clock2(lengthOf(s))} long.`;
+      warn.hidden = !w || !n;
+      warn.textContent = w;
+      clear.hidden = !s.lyrics;
+      keepDraft();
+    }
+    const setWords = (t) => {
+      lyrics.value = s.lyrics = t;
+      info();
+    };
+    const addPart = (p) => {
+      const a = lyrics.selectionStart ?? lyrics.value.length, before = lyrics.value.slice(0, a).replace(/\s+$/, ""), after = lyrics.value.slice(a).replace(/^\s+/, ""), head2 = `${before ? `${before}
+
+` : ""}[${p}]
+`;
+      setWords(head2 + (after ? `
+${after}` : ""));
+      lyrics.focus();
+      lyrics.setSelectionRange(head2.length, head2.length);
+    };
+    const clear = btn("Clear the words", "trash", () => {
+      const old = s.lyrics;
+      setWords("");
+      lyrics.focus();
+      toast("The lyrics box is empty. Your songs are safe.", "ok", ["Undo", () => setWords(old)]);
+    }, "small");
+    const idea = h("input", { placeholder: "What is it about? For example: a purple dragon who wants to fly", "aria-label": "What the song is about" }), helpB = h("button", { class: "btn" }, icon("sparkle"), h("span", {}, "Write lyrics for me"));
+    const help = async () => {
+      if (writing2) return writing2.abort();
+      const about2 = idea.value.trim() || s.title.trim();
+      if (!about2) {
+        idea.focus();
+        return toast("Tell Claddy what the song is about first.", "info");
+      }
+      const old = s.lyrics;
+      writing2 = new AbortController();
+      helpB.lastChild.textContent = "Stop writing";
+      const clean2 = (t) => tidy2(t.replace(/```\w*|\*\*|^#+\s*/gm, "").replace(/^\s*(?:here (?:are|is)|sure|title:).*$/gim, "").trim());
+      try {
+        const out = await assist2("writing", `Write original song lyrics about: ${about2}. Style: ${s.genres.join(" and ")}, ${s.mood.toLowerCase()}. Use exactly these headings, each on its own line in square brackets: [Verse 1], [Chorus], [Verse 2], [Chorus], [Bridge], [Final Chorus]. Under each heading write 4 short lines of 6 to 9 words that rhyme. Do not copy any real song. Write only the headings and the lyrics.`, { signal: writing2.signal, onText: (t) => {
+          lyrics.value = t;
+          lyrics.scrollTop = lyrics.scrollHeight;
+        } });
+        setWords(clean2(out));
+        toast("Lyrics written. Change anything you like.", "ok", ["Undo", () => setWords(old)]);
+      } catch (e) {
+        setWords(old);
+        if (e.name !== "AbortError") throw e;
+      } finally {
+        writing2 = null;
+        helpB.lastChild.textContent = "Write lyrics for me";
+      }
+    };
+    const chips = (list2, key, max2, label) => h("div", { class: "chips picks", role: "group", "aria-label": label }, list2.map((x2) => h("button", { type: "button", class: "chip", "aria-pressed": String(s[key].includes(x2)), onclick: (e) => {
+      const on2 = s[key].includes(x2);
+      if (!on2 && s[key].length >= max2) return toast(`Choose up to ${max2}. Press one again to take it off.`, "info");
+      s[key] = on2 ? s[key].filter((y) => y !== x2) : [...s[key], x2];
+      e.currentTarget.setAttribute("aria-pressed", String(!on2));
+      info();
+    } }, x2)));
+    const vocal = h("div"), drawVocal = () => vocal.replaceChildren(...s.voice === "none" ? [] : [field("Vocal style", select(Object.entries(VOCALS[s.voice]).map(([k, v]) => [k, `${v[0]} ${s.voice} voice`]), s.vocal, (v) => {
+      s.vocal = v;
+      keepDraft();
+    }))]);
+    const voice = select(Object.entries(VOICES), s.voice, (v) => {
+      s.voice = v;
+      if (v !== "none" && !VOCALS[v][s.vocal]) s.vocal = Object.keys(VOCALS[v])[0];
+      drawVocal();
+      info();
+    });
+    const extra = h("input", { value: s.extra, maxlength: 200, placeholder: "For example: big singalong ending, claps, 80s sound", oninput: () => {
+      s.extra = extra.value;
+      keepDraft();
+    } });
+    const bar = h("progress", { max: 1, value: 0 }), say = h("p", { class: "small", role: "status" }), work = h("div", { class: "stack tightg", hidden: true }, bar, say), note2 = h("p", { class: "small err", role: "alert", hidden: true }), goRow = h("div", { class: "row" }), result = h("div", { class: "stack" });
+    const drawGo = () => goRow.replaceChildren(h("span", { class: "grow" }), stop ? btn("Stop", "stop", () => stop?.abort()) : btn("Generate music", "music", () => make({ ...s, genres: [...s.genres], instruments: [...s.instruments] }), "go big", { disabled: !musicUp(), title: musicUp() ? "" : "Set up the singing brain first" }));
+    async function make(set, { how = "new", of = null, seed, steps: steps2, from, keep: keep2 } = {}) {
+      const bad = problemWith(set);
+      note2.hidden = true;
+      if (bad) {
+        note2.hidden = false;
+        note2.textContent = bad;
+        note2.scrollIntoView({ block: "center", behavior: "smooth" });
+        return;
+      }
+      if (stop) return toast("Please wait for this song to finish first.", "info");
+      stop = new AbortController();
+      work.hidden = false;
+      bar.removeAttribute("value");
+      say.textContent = "Getting ready…";
+      drawGo();
+      work.scrollIntoView({ block: "center", behavior: "smooth" });
+      const t0 = Date.now();
+      try {
+        const r = await makeSong(set, { ...seed !== void 0 && { seed }, ...steps2 && { steps: steps2 }, ...from && { from, keep: keep2 } }, ({ text: text2, share }) => {
+          bar.value = share;
+          say.textContent = `${text2}. ${clock2((Date.now() - t0) / 1e3)} so far. Please keep this page open.`;
+        }, stop.signal);
+        const name = set.title.trim() || sung(set.lyrics).slice(0, 5).join(" ") || `${set.genres[0]} music`, root = of?.song.root || of?.id || null, version2 = root ? Math.max(1, ...songs().filter((x2) => x2.song.root === root || x2.id === root).map((x2) => x2.song.version || 1)) + 1 : 1;
+        const u = await upload(new File([r.blob], `${name}${version2 > 1 ? ` (version ${version2})` : ""}.mp3`, { type: "audio/mpeg" }), "music"), song = { title: name, version: version2, root, how, settings: set, seconds: r.seconds, took: r.took, seed: r.seed, prompt: r.prompt };
+        await keepSong(u.id, song);
+        result.replaceChildren(card({ ...u, song }));
+        drawLibrary();
+        result.scrollIntoView({ block: "center", behavior: "smooth" });
+        toast("Your song is ready. Press Play!");
+      } catch (e) {
+        if (e.name === "AbortError") toast("Stopped. The music program may still be finishing that one, so the next song might wait a moment.", "info");
+        else {
+          note2.hidden = false;
+          note2.textContent = `${e.message}${e.detail ? ` (Details: ${e.detail})` : ""}`;
+          drawSetup();
+        }
+      } finally {
+        stop = null;
+        work.hidden = true;
+        refreshMe();
+        drawGo();
+      }
+    }
+    const HOW = { new: "", again: "Another version", change: "New style or voice", care: "Made with more care" };
+    function card(u, open3 = true) {
+      const g = u.song, st = g.settings, ready2 = () => {
+        if (musicUp()) return true;
+        toast('Open "Start Music" on your computer first, then press Look again.', "bad");
+        return false;
+      };
+      const ng = select(GENRES, st.genres[0]), nv = select(Object.entries(VOICES).slice(0, 2), st.voice === "none" ? "female" : st.voice, () => drawNs()), nsBox = h("div");
+      let ns;
+      const drawNs = () => {
+        ns = select(Object.entries(VOCALS[nv.value]).map(([k, v]) => [k, v[0]]), VOCALS[nv.value][st.vocal] ? st.vocal : Object.keys(VOCALS[nv.value])[0]);
+        nsBox.replaceChildren(field("Vocal style", ns));
+      };
+      drawNs();
+      const tune = h("input", { type: "checkbox", checked: true }), form = h("div", { class: "stack tightg changer", hidden: true }, h("div", { class: "picopts" }, field("Music style", ng), st.voice !== "none" && field("Voice", nv), st.voice !== "none" && nsBox), h("label", { class: "row tight" }, tune, h("span", {}, "Try to keep the same tune")), h("div", { class: "row" }, btn("Make this version", "music", () => {
+        if (!ready2()) return;
+        make({ ...st, genres: [ng.value], ...st.voice !== "none" && { voice: nv.value, vocal: ns.value } }, { how: "change", of: u, ...tune.checked && { from: soundOf(u.id) } });
+      }, "go small"), h("span", { class: "soft small" }, "Your first version is kept.")));
+      const words = h("details", {}, h("summary", {}, "Lyrics"), h("pre", { class: "words" }, st.lyrics)), src = track(u.url, g.title);
+      return h(
+        "article",
+        { class: "songcard stack tightg", "data-id": u.id },
+        h("div", { class: "row" }, icon("music", "pic"), h("div", { class: "grow" }, h("h3", {}, g.title, g.version > 1 && h("span", { class: "soft" }, ` (version ${g.version})`)), h("p", { class: "soft small" }, [st.genres.join(" + "), voiceName(st), day(u.created), clock2(g.seconds), HOW[g.how]].filter(Boolean).join(" · ")))),
+        src,
+        open3 && h("p", { class: "soft small" }, `Made on this computer in ${g.took} seconds. AI singing can get a word wrong, so listen all the way through before you share it.`),
+        h("div", { class: "row tight wraprow" }, btn("Download", "download", () => download(`/files/${u.id}/content`).catch(oops), "small"), btn("Another version", "retry", () => ready2() && make(st, { how: "again", of: u }), "small", { title: "The same words and choices, with a new tune" }), btn("Change style or voice", "edit", () => {
+          form.hidden = !form.hidden;
+        }, "small"), btn("Improve", "sparkle", () => ready2() && make(st, { how: "care", of: u, seed: g.seed, steps: 20 }), "small", { title: "Makes it again more slowly and carefully. It may come out a little different." }), btn("Use these words", "pencil", () => {
+          Object.assign(s, structuredClone(st));
+          keepDraft();
+          title2.value = s.title;
+          extra.value = s.extra;
+          rebuild2();
+          setWords(s.lyrics);
+          title2.scrollIntoView({ block: "center", behavior: "smooth" });
+        }, "small"), iconBtn("Delete", "trash", async () => {
+          if (await confirmBox("Delete this song?", `"${g.title}"${g.version > 1 ? ` (version ${g.version})` : ""} will be removed for good.`)) {
+            try {
+              src.stop();
+              await api("DELETE", `/files/${u.id}`);
+              refreshMe();
+              if (result.querySelector(`[data-id="${u.id}"]`)) result.replaceChildren();
+              drawLibrary();
+            } catch (e) {
+              oops(e);
+            }
+          }
+        })),
+        form,
+        st.lyrics && st.voice !== "none" && words
+      );
+    }
+    const library2 = h("div", { class: "stack" });
+    async function drawLibrary() {
+      const all = (await api("GET", "/files")).filter((f) => f.song);
+      library2.replaceChildren(...all.length ? all.map((u) => card(u, false)) : [empty("Songs you make are kept here.")]);
+    }
+    const styleBox = h("div"), instBox = h("div"), opts = h("div", { class: "picopts" }), rebuild2 = () => {
+      styleBox.replaceChildren(chips(GENRES, "genres", 3, "Music style"));
+      instBox.replaceChildren(chips(INSTRUMENTS, "instruments", 5, "Instruments"));
+      voice.value = s.voice;
+      drawVocal();
+      opts.replaceChildren(field("Singing voice", voice), vocal, field("Mood", select(MOODS, s.mood, (v) => {
+        s.mood = v;
+        keepDraft();
+      })), field("Speed", select(Object.entries(TEMPOS).map(([k, v]) => [k, v[0]]), s.tempo, (v) => {
+        s.tempo = v;
+        keepDraft();
+      })), field("Energy", select(Object.entries(ENERGY).map(([k, v]) => [k, v[0]]), s.energy, (v) => {
+        s.energy = v;
+        keepDraft();
+      })), field("Length", select(Object.entries(LENGTHS).sort(([a], [b]) => a === "fit" ? -1 : b === "fit" ? 1 : a - b), String(s.length), (v) => {
+        s.length = v;
+        info();
+      })));
+    };
+    rebuild2();
+    if (pending?.song) idea.value = pending.song.replace(/^\W*(?:hi |hello |hey )?(?:claddy[,!. ]*)?(?:can|could|would)?(?: you)?\s*(?:please\s+)?(?:make|write|create|sing|compose|generate|do|give)\s+(?:me\s+)?(?:an?\s+|some\s+)?(?:\w+\s+){0,3}?(?:song|music|tune)s?\s*(?:about|for|of|on)?\s*/i, "").slice(0, 160);
+    const studio = h(
+      "section",
+      { class: "panel stack" },
+      h("h2", {}, "Make a song"),
+      field("Song title", title2),
+      h("div", { class: "stack tightg" }, h("h3", {}, "Lyrics"), h("div", { class: "chips", role: "group", "aria-label": "Add a part of the song" }, SECTIONS.map((p) => h("button", { type: "button", class: "chip", onclick: () => addPart(p) }, icon("plus"), p))), lyrics, count, warn, h("div", {}, clear), needsAI(), h("form", { class: "askbox", onsubmit: (e) => {
+        e.preventDefault();
+        busy2(help)();
+      } }, idea, helpB)),
+      h("div", { class: "stack tightg" }, h("h3", {}, "Music style"), h("p", { class: "soft small" }, "Choose up to 3 to mix, like Pop + Dance."), styleBox),
+      opts,
+      h("div", { class: "stack tightg" }, h("h3", {}, "Instruments"), h("p", { class: "soft small" }, "Leave these empty and Claddy will choose."), instBox),
+      field("Anything else about the sound", extra),
+      goRow,
+      work,
+      note2,
+      result,
+      h("p", { class: "soft small" }, "Only use words you wrote, or have permission to use. The voices are made up by AI and are not copies of real singers.")
+    );
+    drawSetup();
+    drawGo();
+    info();
+    await drawLibrary();
+    return { title: "Music Creator", destroy() {
+      stop?.abort();
+      testing?.abort();
+      writing2?.abort();
+      for (const p of players) {
+        p.stop();
+        p.audio.src = "";
+      }
+      if (shown) URL.revokeObjectURL(shown.src);
+    }, el: h("div", { class: "wrap widew" }, setup2, studio, h("section", { class: "stack" }, h("h2", {}, "My Music"), library2)) };
+  }
+  var DRAFT, FRESH, voiceName, day, playing;
+  var init_music = __esm({
+    "claddy-online/js/pages/music.js"() {
+      init_api();
+      init_api();
+      init_singer();
+      init_store();
+      init_ui();
+      DRAFT = "claddy-song";
+      FRESH = { title: "", lyrics: "", genres: ["Pop"], mood: "Happy", voice: "female", vocal: "clear", instruments: [], length: "fit", tempo: "auto", energy: "medium", extra: "" };
+      voiceName = (s) => s.voice === "none" ? "Music only" : `${VOCALS[s.voice]?.[s.vocal]?.[0] || ""} ${s.voice}`.trim().replace(/^./, (c) => c.toUpperCase());
+      day = (t) => new Date(t).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
+      playing = null;
+    }
+  });
+
   // claddy-online/js/pages/presentations.js
   var presentations_exports = {};
   __export(presentations_exports, {
@@ -10201,14 +10994,14 @@ ${problems.join("\n")}`);
     const it = id === "new" ? await createNew("presentation", "presentations", blank()) : await api("GET", "/items/" + id);
     let d = { ...blank(), ...it.data }, n = 0;
     if (!d.slides.length) d.slides = blank().slides;
-    const title2 = h("input", { class: "titlein", value: it.title, "aria-label": "Presentation name", maxlength: 120 }), strip = h("div", { class: "strip", "aria-label": "Slides" }), stage = h("div", { class: "sstage" }), form = h("div", { class: "stack" });
+    const title2 = h("input", { class: "titlein", value: it.title, "aria-label": "Presentation name", maxlength: 120 }), strip = h("div", { class: "strip", "aria-label": "Slides" }), stage2 = h("div", { class: "sstage" }), form = h("div", { class: "stack" });
     const save = autosave(async () => {
       await api("PUT", "/items/" + it.id, { title: title2.value || "Untitled presentation", data: d });
       refreshMe();
     });
     title2.oninput = save.mark;
     const cur = () => d.slides[n], show2 = () => {
-      stage.replaceChildren(face(cur(), d.theme));
+      stage2.replaceChildren(face(cur(), d.theme));
       strip.children[n]?.replaceChildren(h("span", { class: "num" }, String(n + 1)), face(cur(), d.theme));
     };
     function drawStrip() {
@@ -10308,7 +11101,7 @@ ${problems.join("\n")}`);
       stopPresent = end;
     }
     let stopPresent = null;
-    const ask3 = async (t) => {
+    const ask4 = async (t) => {
       const old = structuredClone(d), used2 = d.slides.length > 1 || d.slides[0].title !== "Your title here";
       const out = parseJson(await assist2("presentation", used2 ? `Current presentation:
 ${JSON.stringify({ title: title2.value, slides: d.slides.map(({ image, ...s }) => s) })}
@@ -10337,8 +11130,8 @@ Return the whole presentation with this change: ${t}` : t));
         await download(`/items/${it.id}/export?format=pptx`);
       }), "go")),
       needsAI(),
-      askBox("Ask Claddy to make or change these slides, for example: 6 slides introducing our dog-walking service", "Make slides", ask3),
-      h("div", { class: "deck" }, h("div", { class: "stack" }, strip, btn("Add slide", "plus", add, "small")), h("div", { class: "stack" }, stage, h("div", { class: "row" }, seg(THEMES2, d.theme, (v) => {
+      askBox("Ask Claddy to make or change these slides, for example: 6 slides introducing our dog-walking service", "Make slides", ask4),
+      h("div", { class: "deck" }, h("div", { class: "stack" }, strip, btn("Add slide", "plus", add, "small")), h("div", { class: "stack" }, stage2, h("div", { class: "row" }, seg(THEMES2, d.theme, (v) => {
         d.theme = v;
         all();
         save.mark();
@@ -10586,7 +11379,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 30 December 2026, update 14.1"),
+      h("p", { class: "muted" }, "Claddy version: 31 December 2026, update 16"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy2(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -10641,7 +11434,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
     const [f] = await pickFiles(".csv,.tsv,.txt,.xlsx");
     if (!f) return null;
     if (/\.xlsx$/i.test(f.name)) {
-      const up2 = await upload(f), r = await api("GET", `/files/${up2.id}/rows`);
+      const up3 = await upload(f), r = await api("GET", `/files/${up3.id}/rows`);
       if (r.sheets.length > 1) toast(`Opened the first of ${r.sheets.length} sheets in this file.`, "info");
       return { title: f.name.replace(/\.\w+$/, ""), rows: (r.sheets[0]?.rows || []).map((x2) => x2.map(str)) };
     }
@@ -10926,7 +11719,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       save.mark();
       draw2();
     };
-    const ask3 = async (t) => {
+    const ask4 = async (t) => {
       const has = trim(rows), out = parseJson(await assist2("spreadsheet", has.length ? `Current sheet:
 ${JSON.stringify(has).slice(0, 2e5)}
 
@@ -10937,7 +11730,7 @@ Request: ${t}` : t));
       toast("Sheet ready", "ok", ["Undo", back]);
     };
     draw2();
-    return { title: "Spreadsheets", el: h("div", { class: "wrap widew" }, h("div", { class: "row" }, h("a", { class: "btn small", href: "#/spreadsheets" }, "All spreadsheets"), h("div", { class: "grow" }, title2), save.el, exp), needsAI(), askBox("Ask Claddy to build or change this sheet, for example: a monthly budget with totals", "Build it", ask3), h("div", { class: "panel sheetp" }, h("div", { class: "toolbar" }, calc, rc, btn("Open file", "upload", busy2(async () => {
+    return { title: "Spreadsheets", el: h("div", { class: "wrap widew" }, h("div", { class: "row" }, h("a", { class: "btn small", href: "#/spreadsheets" }, "All spreadsheets"), h("div", { class: "grow" }, title2), save.el, exp), needsAI(), askBox("Ask Claddy to build or change this sheet, for example: a monthly budget with totals", "Build it", ask4), h("div", { class: "panel sheetp" }, h("div", { class: "toolbar" }, calc, rc, btn("Open file", "upload", busy2(async () => {
       const r = await importFile();
       if (r) {
         load2(r.rows);
@@ -11096,7 +11889,7 @@ Request: ${t}` : t));
       refreshMe();
       go("#/documents/" + i2.id);
     })));
-    const ask3 = async (ins, own2) => {
+    const ask4 = async (ins, own2) => {
       if (!own2 && !area.value.trim()) return toast("Add some text first.", "info");
       ctl?.abort();
       ctl = new AbortController();
@@ -11118,9 +11911,9 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
       }
     };
     const lang = select(["French", "Spanish", "German", "Italian", "Portuguese", "Polish", "Welsh", "Arabic", "Hindi", "Urdu", "Chinese (Simplified)", "Japanese", "English"], "French", null, { "aria-label": "Language", style: { width: "auto" } });
-    return { title: "Writing Assistant", el: h("div", { class: "wrap widew" }, needsAI(), h("div", { class: "two" }, h("section", { class: "panel stack" }, h("h2", {}, "Your text"), area, stats, h("div", { class: "row" }, DO3.map(([t, i2]) => btn(t, null, busy2(() => ask3(i2)), "small"))), h("div", { class: "row" }, btn("Translate to", "globe", busy2(() => ask3(`Translate this text into ${lang.value}. Keep the tone and formatting.`)), "small"), lang), h("form", { class: "askbox", onsubmit: (e) => {
+    return { title: "Writing Assistant", el: h("div", { class: "wrap widew" }, needsAI(), h("div", { class: "two" }, h("section", { class: "panel stack" }, h("h2", {}, "Your text"), area, stats, h("div", { class: "row" }, DO3.map(([t, i2]) => btn(t, null, busy2(() => ask4(i2)), "small"))), h("div", { class: "row" }, btn("Translate to", "globe", busy2(() => ask4(`Translate this text into ${lang.value}. Keep the tone and formatting.`)), "small"), lang), h("form", { class: "askbox", onsubmit: (e) => {
       e.preventDefault();
-      if (q.value.trim()) busy2(() => ask3(q.value.trim(), true))();
+      if (q.value.trim()) busy2(() => ask4(q.value.trim(), true))();
       else q.focus();
     } }, q, h("button", { class: "btn go" }, icon("sparkle"), "Write"))), h("section", { class: "panel stack", "aria-label": "Result" }, h("h2", {}, "Result"), out, acts))), destroy: () => ctl?.abort() };
   }
@@ -11154,6 +11947,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
         "./pages/live.js": () => Promise.resolve().then(() => (init_live(), live_exports)),
         "./pages/media.js": () => Promise.resolve().then(() => (init_media(), media_exports)),
         "./pages/models.js": () => Promise.resolve().then(() => (init_models(), models_exports)),
+        "./pages/music.js": () => Promise.resolve().then(() => (init_music(), music_exports)),
         "./pages/presentations.js": () => Promise.resolve().then(() => (init_presentations(), presentations_exports)),
         "./pages/pro.js": () => Promise.resolve().then(() => (init_pro(), pro_exports)),
         "./pages/projects.js": () => Promise.resolve().then(() => (init_projects(), projects_exports)),
@@ -11370,6 +12164,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
         models: P("models"),
         code: P("code"),
         images: P("images"),
+        music: P("music"),
         writing: P("writing"),
         analysis: P("analysis"),
         search: P("search"),
@@ -11396,6 +12191,7 @@ ${area.value}` : ins, { signal: ctl.signal, onText: (t) => {
         ["prompts", "Saved Prompts", "star4"],
         ["code", "Code Assistant", "code"],
         ["images", "Image Maker", "image"],
+        ["music", "Music Creator", "music"],
         ["analysis", "File Analysis", "filetext"],
         ["writing", "Writing Assistant", "pencil"],
         ["aitools", "AI Tools", "star4", "more"],

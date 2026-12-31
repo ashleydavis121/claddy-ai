@@ -1,26 +1,16 @@
-CLADDY AI - UPDATE 14.1
+CLADDY AI - UPDATE 16: MUSIC CREATOR
 
-Unzip this folder first. Then upload these 8 files to GitHub (repository claddy-ai).
-Keep the names exactly as they are. You can also upload README.txt; it does no harm.
+Unzip this folder first. Then upload these 2 files to GitHub (repository claddy-ai):
 
-  index.html              Claddy himself
-  engine-worker.js        runs the chat brain
-  webllm.js               runs the chat brain
-  pdf-reader.js           reads PDF files
-  view.html               shows shared projects
-  picture-sharpener.onnx  sharpens Janus-Pro pictures
-  claddy-flux-setup.zip   NEW: the FLUX setup for Windows. Leave it zipped when you upload it.
-  LICENSES.txt            licences
+  index.html               Claddy himself
+  claddy-music-setup.zip   NEW: the music setup for Windows. Leave it zipped when you upload it.
 
-After uploading, wait 2 minutes, open Claddy and press Ctrl + F5.
-Settings should say: update 14.1.
+Everything else in here is the same as before. You only need it if you are starting again from nothing:
+engine-worker.js, webllm.js, pdf-reader.js, view.html, picture-sharpener.onnx, claddy-flux-setup.zip, LICENSES.txt
 
-THE FIVE TEST PICTURES (use Claddy Image Brain - FLUX, size Square)
-1. A cute purple baby dragon with big sparkling blue eyes and golden horns, smiling and waving on a fluffy cloud in a bright sunny sky.
-2. A beautiful fantasy castle surrounded by mountains, waterfalls and colorful flowers.
-3. A friendly 3D cartoon dragon standing in a magical forest.
-4. A delicious colorful food illustration with realistic textures and professional lighting.
-5. A detailed purple dragon hoodie design with dramatic lighting.
+After uploading, wait 2 minutes, open Claddy and press Ctrl + F5. Settings should say: update 16.
+
+"Test songs.txt" has five songs with original words to try. Do not upload it.
 
 IF ANYTHING IS WRONG
-Unzip the update 13 file you already have and upload those files again.
+Unzip the update 15 file you already have and upload its index.html again.
