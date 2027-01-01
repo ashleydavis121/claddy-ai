@@ -272,7 +272,7 @@ body, .main, .hero, [data-theme=light] .main { background: var(--bg); } .side, .
 @media (max-width: 520px) { .looks { grid-template-columns: 1fr 1fr; } .kinds { grid-template-columns: 1fr; } }
 /* Storyboard */
 .scenes { display: grid; gap: 14px; } .scene { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 18px; align-items: start; } .scenepic { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--raise); border: 1px solid var(--line); display: grid; place-items: center; } .scenepic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.boardshow { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; padding: 18px 26px; background: #0b0320; color: #fff; } .boardshow[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 14px; } .boardshow .stagepic { display: grid; place-items: center; min-height: 0; } .boardshow .stagepic img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 14px; } .boardshow .words { text-align: center; max-width: 1100px; margin: 0 auto; } .boardshow .what { font-size: clamp(18px, 2.2vw, 30px); margin: 0; } .boardshow .says { font-size: clamp(16px, 1.8vw, 25px); color: #ffd66b; font-weight: 600; margin: 6px 0 0; white-space: pre-line; }
+.boardshow { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; padding: 18px 26px; background: #0b0320; color: #fff; } .boardshow[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 14px; } .boardshow .words { max-height: 34vh; overflow: auto; } .boardshow .stagepic img { height: 100%; width: auto; } .boardshow .stagepic { display: grid; place-items: center; min-height: 0; } .boardshow .stagepic img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 14px; } .boardshow .words { text-align: center; max-width: 1100px; margin: 0 auto; } .boardshow .what { font-size: clamp(18px, 2.2vw, 30px); margin: 0; } .boardshow .says { font-size: clamp(16px, 1.8vw, 25px); color: #ffd66b; font-weight: 600; margin: 6px 0 0; white-space: pre-line; }
 .boardshow [hidden], .scene [hidden] { display: none !important; } @media (max-width: 760px) { .scene { grid-template-columns: 1fr; } .boardshow { padding: 12px; } }
 .facts { display: grid; gap: 6px; max-height: 340px; overflow: auto; } .fact { padding: 6px 8px 6px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--raise); flex-wrap: nowrap; } .fact .grow { overflow-wrap: anywhere; min-width: 0; }
 .exam { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 12px; } .exam li { display: flex; gap: 10px; align-items: flex-start; } .exam li p { margin: 2px 0 0; overflow-wrap: anywhere; }
@@ -22021,7 +22021,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 1 January 2027, update 28"),
+      h("p", { class: "muted" }, "Claddy version: 1 January 2027, update 29"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy2(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -22415,6 +22415,10 @@ Request: ${t9}` : t9));
     }
     return parts.map((p2) => p2.slice(0, 600));
   }
+  function splitScene(s) {
+    const p2 = paras(s.text), l = (p2.length > 2 ? p2 : sentences(s.text)).map((t9) => t9.replace(/^(?:scene\s*)?\d+\s*[.):-]\s*/i, "").slice(0, 600)).filter(Boolean), flat3 = (t9) => t9.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(), all = flat3(s.text), twice = sentences(s.said).some((t9) => all.includes(flat3(t9)) && t9.length > 15);
+    return l.map((t9, i2) => newScene(t9, i2 === 0 && !twice ? s.said : ""));
+  }
   function fit3(x2, text2, w, h2, size, weight, least = 12) {
     for (let s = size; ; s -= 1) {
       x2.font = `${weight} ${s}px ${FONT2}`;
@@ -22559,7 +22563,7 @@ ${start3}
 `);
     return new Blob(out, { type: "application/pdf" });
   }
-  var MOST2, LOOKS2, id, newScene, newBoard, loadBoards, saveBoards, EXAMPLE, askScenes, readScenes, scenePrompt, W3, H2, FONT2, write3;
+  var MOST2, LOOKS2, id, newScene, newBoard, loadBoards, saveBoards, EXAMPLE, sentences, paras, isStory, titleIsLook, askScenes, readScenes, scenePrompt, W3, H2, FONT2, write3;
   var init_storyboard = __esm({
     "../claddy-online/js/online/storyboard.js"() {
       init_store();
@@ -22575,6 +22579,10 @@ ${start3}
         return saved();
       };
       EXAMPLE = { title: "The Dragon and the Lost Star", look: "A small friendly purple dragon with gold horns and big blue eyes. A girl with red hair and a yellow coat.", scenes: [["Night time. A bright star falls out of the sky and lands behind a dark forest.", ""], ["The little dragon and the girl find the star glowing under an old tree.", "Girl: It wants to go home!"], ["The dragon flies up over the mountains with the girl on his back, holding the star.", "Dragon: Hold on tight!"], ["They put the star back in the sky, and the whole village cheers below.", ""]] };
+      sentences = (t9) => (t9.match(/[^.!?\n]+(?:[.!?]+["'”’)]*|$|(?=\n))/g) || []).map((s) => s.replace(/\s+/g, " ").trim()).filter((s) => s.length > 2);
+      paras = (t9) => t9.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+      isStory = (s) => !s.whole && (sentences(s.text).length > 3 || paras(s.text).length > 2);
+      titleIsLook = (b) => !b.look.trim() && b.title.trim().length > 40 && (/,/.test(b.title) || /\b(?:with|in|wearing)\b.*\b(?:horns?|armou?r|hair|eyes|wings|coat|dress|scales|hat)\b/i.test(b.title));
       askScenes = (idea) => `Turn this film idea into a storyboard of 6 short scenes, in order, with a beginning, a middle and an end. Write exactly 6 numbered lines, 1. to 6. Each line is one or two plain sentences saying what we see happen. No headings, no notes, nothing else.
 
 Film idea: ${idea}`;
@@ -22628,9 +22636,19 @@ Film idea: ${idea}`;
         const o = pick3?.selectedOptions[0];
         if (o) o.textContent = nameOf2(board);
       }
+      if (key !== "by") checkTitle();
       changed();
     }, ...props });
     let pick3 = null;
+    const mix = h("div"), checkTitle = () => {
+      mix.replaceChildren(...titleIsLook(board) ? [h("div", { class: "notice" }, icon("info"), h("div", { class: "stack tightg" }, h("p", {}, "This sounds like how everybody looks, not a title. Shall I move it to the right box?"), h("div", {}, btn("Move it", "check", () => {
+        board.look = board.title.trim();
+        board.title = "";
+        changed();
+        drawTop();
+        top.querySelector("input").focus();
+      }, "small go"))))] : []);
+    };
     const open3 = (b) => {
       if (stop) return toast("Please wait for the painting to finish, or press Stop.", "info"), drawTop();
       board = b;
@@ -22641,10 +22659,12 @@ Film idea: ${idea}`;
     };
     function drawTop() {
       pick3 = all.list.length > 1 ? select(all.list.map((b) => [b.id, nameOf2(b)]), board.id, (v) => open3(all.list.find((b) => b.id === v))) : null;
+      checkTitle();
       top.replaceChildren(
         h("div", { class: "row" }, h("h2", { class: "grow" }, "1. Your film or story"), note3),
         ...pick3 ? [field("Storyboard", pick3)] : [],
         field("Title", text2("Title", "title", { maxlength: 90, placeholder: "For example: The Dragon and the Lost Star" })),
+        mix,
         field("Story by", text2("Story by", "by", { maxlength: 60, placeholder: "Your name. It goes on the front page." })),
         field("How does everybody look?", text2("How does everybody look?", "look", { rows: 2, maxlength: 500, placeholder: "For example: a huge red dragon with gold horns, and knights in silver armour" }, true), "Claddy adds this to every picture, so your characters stay as close as he can keep them."),
         field("Style of the pictures", select(LOOKS2.map((k2) => [k2, STYLES[k2][0]]), board.style, (v) => {
@@ -22739,8 +22759,37 @@ Film idea: ${idea}`;
           cards.children[i2 + d]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
         }, box2 = (label, key, props) => h("textarea", { value: s[key], "aria-label": `Scene ${i2 + 1}: ${label}`, oninput: (e) => {
           s[key] = e.target.value;
+          if (key === "text") {
+            s.whole = false;
+            warn();
+          }
           changed();
-        }, ...props });
+        }, ...props }), big = h("div"), warn = () => {
+          big.replaceChildren(...isStory(s) ? [h("div", { class: "notice" }, icon("info"), h("div", { class: "stack tightg" }, h("p", {}, "This looks like a whole story in one scene. Claddy paints best when each scene has one main thing in it."), h("div", { class: "row tight" }, btn("Split it into scenes", "scissors", () => {
+            if (stop) return toast("Please wait for the painting to finish, or press Stop.", "info");
+            const l = board.scenes, k2 = l.indexOf(s), b = board, parts = splitScene(s);
+            if (full(parts.length - 1)) return;
+            l.splice(k2, 1, ...parts);
+            changed();
+            drawScenes();
+            toast(`Split into ${parts.length} scenes.`, "ok", ["Undo", () => {
+              const at2 = l.indexOf(parts[0]);
+              if (at2 < 0) return;
+              for (const p2 of parts) {
+                const n = l.indexOf(p2);
+                if (n >= 0) l.splice(n, 1);
+              }
+              l.splice(at2, 0, s);
+              changed();
+              if (b === board) drawScenes();
+            }]);
+          }, "small go"), btn("Keep it as one", null, () => {
+            s.whole = true;
+            changed();
+            warn();
+          }, "small"))))] : []);
+        };
+        warn();
         return h(
           "article",
           { class: "scene panel" },
@@ -22762,6 +22811,7 @@ Film idea: ${idea}`;
               }]);
             })),
             field("What happens?", box2("what happens", "text", { rows: 3, maxlength: 600, placeholder: "For example: the dragon lands on the castle wall and roars" })),
+            big,
             field("What do they say?", box2("what they say", "said", { rows: 2, maxlength: 240, placeholder: "You can leave this empty" })),
             h("div", { class: "row tight" }, btn(src ? "Paint it again" : "Paint this scene", "sparkle", () => run([s]), "small go", { disabled: !!stop }), btn("Use my own picture", "upload", busy2(async () => {
               const [f] = await pickFiles("image/png,image/jpeg,image/webp");
@@ -22802,6 +22852,12 @@ Film idea: ${idea}`;
       }
       if (!list2.length) return toast("Write what happens in a scene first.", "info");
       if (list2.length === 1 && !list2[0].text.trim()) return toast("Write what happens in this scene first.", "info");
+      const story = list2.find(isStory);
+      if (story) {
+        const c = cards.children[board.scenes.indexOf(story)];
+        c?.querySelector(".notice")?.scrollIntoView({ block: "center", behavior: "smooth" });
+        return toast(`Scene ${board.scenes.indexOf(story) + 1} looks like a whole story. Choose whether to split it first.`, "info");
+      }
       stop = new AbortController();
       const sig = stop.signal, b = board;
       work.hidden = false;
