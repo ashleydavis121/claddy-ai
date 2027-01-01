@@ -2952,7 +2952,7 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
   function listModels() {
     const s = server();
     if (s && !embedded) return [{ id: "server", name: "Claddy AI (My server)", about: "Runs on your own AI server.", ready: true, kind: "server", model: s.model }];
-    return ["smart", "fast", "expert"].map((id2) => ({ id: id2, ...DEVICE[id2], kind: "device", ready: !!installed()[id2] && gpu !== false }));
+    return ["smart", "fast", "expert", "genius"].filter((id2) => id2 !== "genius" || f16 || installed()[id2]).map((id2) => ({ id: id2, ...DEVICE[id2], kind: "device", ready: !!installed()[id2] && gpu !== false }));
   }
   function pick(id2) {
     const l = listModels(), m = l.find((x2) => x2.id === id2 && x2.ready) || l.find((x2) => x2.ready);
@@ -3191,7 +3191,8 @@ try { var t = localStorage.getItem('claddy-look'); if (t === 'light' || t === 'd
       DEVICE = {
         fast: { name: "Claddy AI (Fast)", about: "Smallest and quickest. Good for short questions and simple rewrites.", file: "Qwen3-0.6B", size: "about 0.5 GB", needs: "Most laptops and recent phones", window: 4096 },
         smart: { name: "Claddy AI (Smart)", about: "The everyday choice for chat, writing and simple web pages.", file: "Qwen3-1.7B", size: "about 1 GB", needs: "A computer with 8 GB of memory", window: 8192 },
-        expert: { name: "Claddy AI (Expert)", about: "The most capable. Better answers and better web pages, but slower.", file: "Qwen3-4B", size: "about 2.5 GB", needs: "A computer with 16 GB of memory and a good graphics chip", window: 8192 }
+        expert: { name: "Claddy AI (Expert)", about: "The most capable. Better answers and better web pages, but slower.", file: "Qwen3-4B", size: "about 2.5 GB", needs: "A computer with 16 GB of memory and a good graphics chip", window: 8192 },
+        genius: { name: "Claddy AI (Genius)", about: "The biggest brain. The best at a proper conversation, but the slowest. Close FLUX, the music maker and games first.", file: "Qwen3-8B", size: "about 4.5 GB", needs: "A graphics card with 8 GB of its own memory, and 16 GB of computer memory", window: 6144 }
       };
       gpu = null;
       f16 = false;
@@ -3416,7 +3417,7 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
     const rest = t9.replace(/\bfor now\b/gi, " ").replace(/\b(?:thanks|thank you|cheers|ta)\b(?:\s+(?:so much|very much|a lot|again|claddy|mate|friend))*(?:\s+for\s+[^,.!;]*?(?=\s+(?:and|but|now|can|could|please)\b|[,.!;]|$))?/gi, " "), kind = /\b(thanks|thank you|cheers|ta|hi|hiya|hello|hey|bye|goodbye|good (?:morning|afternoon|evening|night)|see you|how are you|how's it going|brilliant|perfect|lovely|amazing|awesome|fantastic|wonderful|great|nice|well done|good job|love it|looks good|cool)\b/i;
     return kind.test(t9) && !/\b(but|except|now|next|please|instead|can you|could you|i want|i need|let'?s)\b/i.test(rest) && !wantsBuild(rest) && !wantsLook(rest) && !wantsChange(rest);
   }
-  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange, wantsLook, wantsPart, THING_ONLY, wantsWork, PICTURE, PIC_ASK, wantsPicture;
+  var THING, MAKE, ASK, WANT, TALK, wantsBuild, wantsChange, wantsLook, wantsPart, THING_ONLY, wantsWork, PICTURE, PIC_ASK, CHATTING, wantsPicture;
   var init_intent = __esm({
     "../claddy-online/js/online/intent.js"() {
       THING = String.raw`(web\s?-?sit\w*|web\s?-?pages?|home\s?page|landing page|web\s?-?apps?|apps?|games?|calculator|quiz|portfolio|online (?:shop|store)|(?:one|single)[- ]page\w*|html(?: page)?)`;
@@ -3432,7 +3433,8 @@ Write the complete index.html now. Reply with only the code, starting with \`\`\
       wantsWork = (t9) => wantsBuild(t9) || wantsLook(t9) || wantsChange(t9) || wantsPart(t9) || THING_ONLY.test(t9) && !TALK.test(t9) && !/\b(i|we) (had|have been|was|were|am|went)\b/i.test(t9);
       PICTURE = String.raw`(?:pictures?|images?|drawings?|paintings?|sketch(?:es)?|illustrations?|cartoons?|outlines?|colou?ring (?:sheets?|pages?|pictures?|books?)|line ?art|artwork)`;
       PIC_ASK = new RegExp(String.raw`\b(?:draw|paint|sketch|make|create|creat|generate|design|do|give|want|need|like)\b[^.?!\n]{0,60}?\b${PICTURE}\b|^\W*(?:(?:can|could|would) you\s+)?(?:please\s+)?(?:draw|paint|sketch)\s+(?:me\s+)?(?:an?|the|some|my)\b|^\W*(?:an?\s+)?(?:[\w-]+\s+){0,4}${PICTURE}\s+of\b`, "i");
-      wantsPicture = (t9) => t9.length < 600 && !TALK.test(t9) && PIC_ASK.test(t9) && !/\b(conclusions?|attention|the line|comparison)\b/i.test(t9) && !wantsBuild(t9);
+      CHATTING = /^\W*(?:(?:hi|hello|hey|oh|well|yeah|yes|so|and)\W+)*(?:(?:i|we|he|she|they|my \w+)\s+(?:(?:just|really|also|once|have|has|had|'ve)\s+)*(?:saw|seen|found|bought|took|sent|got|drew|painted|made|did|love|loved|enjoyed|looked|watched|showed|remember)\b|do you (?:like|love|think|see|remember|know)\b|(?:what|how) (?:do|did) you (?:think|feel|like)\b|have you (?:seen|ever)\b|did you (?:see|like|make)\b)(?![^]*\b(?:can|could|would|will) you (?:please )?(?:draw|paint|make|create|do)\b)/i;
+      wantsPicture = (t9) => t9.length < 600 && !TALK.test(t9) && PIC_ASK.test(t9) && !/\b(conclusions?|attention|the line|comparison)\b/i.test(t9) && !CHATTING.test(t9) && !wantsBuild(t9);
     }
   });
 
@@ -6159,20 +6161,23 @@ addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a
   // ../claddy-online/js/online/prompts.js
   function chatHint(text2, name) {
     const has2 = (re2) => re2.test(text2), todo = [];
-    const hello = has2(/^\W*(hi|hiya|hello|hey|heya|yo|good (morning|afternoon|evening)|morning|evening|alright)\b/i), how = has2(/\bhow('?s| is| are| r)?\s*(you|u|ya|it|things|your day|life)\b(?=\s*(doing|going|today|been|feeling|keeping|mate|friend|claddy|so far|this|\?|!|,|\.|$))/i);
+    const hello = greetBack(text2), how = has2(/\b(?:how|hows|hw)(?:'?s| is| are| r| has)?\s*(you|u|ya|it|things|your day|life)\b(?=\s*(doing|doin|dong|going|goin|today|been|feeling|keeping|mate|friend|claddy|so far|this|\?|!|,|\.|$))|\b(?:how|what|wot) about (?:you|u|yourself)\b|\band (?:you|u|yourself)\s*\?/i), low = has2(LOW), fine = !low && (has2(FINE) || has2(/^\W*(?:good|great|fine|well|ok|okay|very well)\W+(?:thanks|thank you|ta|cheers)\b/i)), fixed = named0(text2);
     const named = has2(/\bmy name(?:'s| is|s)\b/i), nice = has2(/\b(nice|good|great|lovely|pleased) to (meet|chat|talk|speak|see)/i), thanks = has2(/\b(thanks|thank you|cheers)\b/i), bye = has2(/\b(bye|goodbye|good night|see you later|see ya)\b/i);
-    if (text2.length > 300 || !(hello || how || named || nice || thanks || bye)) return "";
-    if (hello) todo.push(`say hello back${name ? ` to ${name}` : ""}`);
+    if (text2.length > 300 || !(hello || how || named || nice || thanks || bye || fine || low || fixed)) return "";
+    if (hello) todo.push(`start with "${hello}${name ? ` ${name}` : ""}!"`);
+    if (fixed && name) todo.push(`say sorry for getting their name wrong, and call them ${name}`);
+    if (low) todo.push("say something kind about how they feel");
+    if (fine) todo.push("say you are glad they are doing well");
     if (how) todo.push("say how you are doing today");
-    if (named && name) todo.push(`${hello ? "be glad to know" : "use"} their name, ${name}`);
+    if (named && name && !fixed) todo.push(`${hello ? "be glad to know" : "use"} their name, ${name}`);
     if (nice) todo.push("say it is nice to chat with them too");
-    if (thanks && !how) todo.push("say they are welcome");
+    if (thanks && !how && saysThanks(text2)) todo.push("say they are welcome");
     if (bye) todo.push("say a warm goodbye");
     todo.push("answer anything else they said");
     if (!bye) todo.push("then ask them one friendly question");
     return `[Reply as Claddy, like a friend chatting. In your reply: ${todo.join("; ")}. Do not repeat their words back and do not mention this note.]`;
   }
-  var CHAT_PROMPT, PLAIN, ASSIST, SMALL_CHAT_PROMPT, CHAT_EXAMPLES, NOT_NAMES, nameSaid, QUICK_CHAT_PROMPT, QUICK_EXAMPLES, AFTER_PROMPT, AFTER, AFTER_EXAMPLES, NOTES_PROMPT, saysThanks;
+  var CHAT_PROMPT, PLAIN, ASSIST, SMALL_CHAT_PROMPT, whoIs, CHAT_EXAMPLES, NOT_NAMES, WORD, SAID, nameIn, nameSaid, FINE, LOW, daypart, greetBack, QUICK_CHAT_PROMPT, QUICK_EXAMPLES, AFTER_PROMPT, AFTER, AFTER_EXAMPLES, NOTES_PROMPT, saysThanks, named0;
   var init_prompts = __esm({
     "../claddy-online/js/online/prompts.js"() {
       CHAT_PROMPT = (userName) => `You are Claddy AI, a friendly, capable assistant with a cheerful purple dragon personality. Be warm, clear and genuinely useful, and answer first without filler. Use Markdown when it helps. Put code in fenced code blocks with the language named.
@@ -6199,25 +6204,49 @@ Rules:
 4. Use short, simple, friendly sentences.
 5. If they ask what you can do: you chat, write letters and emails, make documents, spreadsheets, slides, code and websites, read files, and make pictures. Never say you have made something in this reply.
 6. If you do not know something, or it is about recent news, say you are not sure.
+7. People make spelling mistakes, and voice typing gets words wrong. Work out what they most likely mean and answer that. Never point out the mistakes. If you really cannot tell, ask one short question that starts "Did you mean".
 Today is ${(/* @__PURE__ */ new Date()).toDateString()}.${userName ? ` The person's name is ${userName}.` : ""}`;
+      whoIs = (name) => name ? `
+You are talking to ${name}. Never call them by any other name.` : "\nYou do not know the person's name yet, so do not use a name unless they tell you one.";
       CHAT_EXAMPLES = [
         ["How are you doing today?", "I'm doing great, thank you! My wings are stretched and I'm ready for the day. How are you doing?"],
         ["I'm good thanks. I had a long day at work, what about you?", "I'm glad you're good, even after a long day at work! My day has been fun, I've been chatting with lots of nice people. What made your day so long?"],
         ["What is the capital of France?", "The capital of France is Paris."],
         ["Can you make me a picture?", "I'd love to help! I paint pictures in Image Maker, on the left, not in this chat. What would you like a picture of?"],
         ["Tell me a joke", "Why do dragons sleep all day? So they can fight knights! Want another one?"],
-        ["Hello! How are you doing today? My name is Sam. Nice to meet you.", "Hello Sam! I'm doing really well today, thank you for asking. It's lovely to meet you too! How has your day been so far?"]
+        ["hi", "Hi there! It's lovely to see you. How are you today?"],
+        ["helo clady hw r u", "Hello! I'm doing really well, thank you for asking. How are you?"],
+        ["can u hlep me rite a leter to my lanlord", "Of course I can! What would you like the letter to your landlord to say?"]
       ].flatMap(([q2, a]) => [{ role: "user", content: q2 }, { role: "assistant", content: a }]);
-      NOT_NAMES = /^(is|not|a|an|the|and|just|so|what|on|in|to|your|it)$/i;
-      nameSaid = (texts) => {
-        for (const t9 of [...texts].reverse()) {
-          const n = t9.match(/\bmy name(?:'s| is|s)\s+([\p{L}][\p{L}'-]{1,24})/iu)?.[1];
-          if (n && !NOT_NAMES.test(n)) return n[0].toUpperCase() + n.slice(1);
+      NOT_NAMES = /^(is|not|a|an|the|and|just|so|what|whats|on|in|to|your|it|its|that|that's|he|she|who|here|there|this|his|her|wrong|right|actually|really|um|uh|er|i|im|i'm|but|or|you|me|my|claddy|if|when|for|with|later|back|tomorrow|today|tonight|soon|again|sometime|anytime|whatever|anything)$/i;
+      WORD = String.raw`([\p{L}][\p{L}'-]{1,24})`;
+      SAID = [String.raw`\bmy name(?:'?s| is)?\s+(?:is\s+)?not\s+[\p{L}'-]+[,.;]?\s*(?:but\s+|and\s+)?(?:it'?s|it is|i'?m|i am)\s+${WORD}`, String.raw`\bmy name(?:'?s| is)\s+(?:actually\s+|really\s+)?${WORD}`, String.raw`(?:^|[,.!?;]\s*|\b(?:and|but|because|no|said|it's|its)\s+)${WORD}(?:'s|\s+is)\s+my name\b`, String.raw`\b(?:i'?m|i am) called\s+${WORD}`, String.raw`\b(?:please\s+|just\s+)?call me\s+${WORD}(?=\s*(?:$|[,.!?;]|please|instead|from now|not\b))`, String.raw`\b(?:i'?m|i am|it'?s|it is) not\s+[\p{L}'-]+[,.;]?\s*(?:i'?m|i am|it'?s|it is|my name is)\s+${WORD}`].map((s) => new RegExp(s, "iu"));
+      nameIn = (t9) => {
+        for (const re2 of SAID) {
+          const n = t9.match(re2)?.[1];
+          if (n && !NOT_NAMES.test(n) && !(re2 === SAID[5] && !/\p{Lu}/u.test(n[0]))) return n[0].toUpperCase() + n.slice(1);
         }
         return "";
       };
-      QUICK_CHAT_PROMPT = (name) => `You are Claddy, a cheerful purple dragon and AI helper. Reply to the message like a friend, in one or two short, warm sentences. If they say thanks, always start with "You're welcome!" and stay on that. Do not change the subject. If they ask how you are, answer that first. Do not write code.${name ? ` The person's name is ${name}.` : ""}`;
+      nameSaid = (texts) => {
+        for (const t9 of [...texts].reverse()) {
+          const n = nameIn(t9.replace(/[’‘]/g, "'"));
+          if (n) return n;
+        }
+        return "";
+      };
+      FINE = /\b(?:i'?m|i am|im|am|doing|feeling|all|yeah|yes|yep|very|really|pretty|not(?: too)?)\s+(?:(?:doing|feeling|very|really|pretty|so|all|too|quite|just|going|keeping)\s+)*(?:good|great|fine|well|ok|okay|alright|all right|brilliant|lovely|bad)\b/i;
+      LOW = /\b(?:not (?:so |very |too |feeling |doing )*(?:good|great|well|brilliant|happy|ok|okay)|(?:i'?m|i am|im|feel|feeling|bit|so|very|really) (?:a bit |so |very |really |quite |feeling )*(?:sad|tired|poorly|ill|unwell|down|upset|lonely|worried|stressed|rubbish|awful|fed up))\b/i;
+      daypart = (t9) => /\b(?:good|gd)?\s*(morning|afternoon|evening)\b/i.exec(t9.slice(0, 40))?.[1].toLowerCase();
+      greetBack = (t9) => {
+        const d = /^\W*(?:(?:hi+|hello|hey|hiya)\W+)?(?:claddy\W+)?(?:good|gd|morning|afternoon|evening)\b/i.test(t9) && daypart(t9);
+        return d ? `Good ${d}` : /^\W*(?:hi+|hiya)\b/i.test(t9) ? "Hi" : /^\W*(?:hey+|heya|yo|alright)\b/i.test(t9) ? "Hey" : /^\W*h[ae]l+o+w?\b/i.test(t9) ? "Hello" : "";
+      };
+      QUICK_CHAT_PROMPT = (name) => `You are Claddy, a cheerful purple dragon and AI helper. Reply to the message like a friend, in one or two short, warm sentences. If they say thanks, always start with "You're welcome!" and stay on that. Do not change the subject. If they ask how you are, answer that first. Do not write code.${whoIs(name)}`;
       QUICK_EXAMPLES = [
+        ["hi claddy", "Hi there! It's lovely to see you. How are you today?"],
+        ["good evening", "Good evening! It's nice to see you. How has your day been?"],
+        ["I'm doing fine, thanks", "I'm so glad to hear that! What would you like to do today?"],
         ["Thank you Claddy", "You're welcome! I enjoyed helping you with that."],
         ["That looks brilliant", "I'm so glad you like it! You had a great idea."],
         ["How are you doing today?", "I'm doing great, thank you for asking! How are you?"],
@@ -6232,7 +6261,50 @@ What happened: ${what.slice(0, 300)}`;
         [AFTER("Make the buttons green", "Look changed for: buttons."), "All done, your buttons are green now! Do you like how they look?"]
       ].flatMap(([q2, a]) => [{ role: "user", content: q2 }, { role: "assistant", content: a }]);
       NOTES_PROMPT = `Write short notes to help you remember this chat. Use at most 8 lines, each starting with -. Keep names, facts about the person, what they want, and what was decided. Leave out greetings. Use only what is written. Write only the notes.`;
-      saysThanks = (t9) => /\b(thanks|thank you|thankyou|cheers|ta)\b/i.test(t9);
+      saysThanks = (t9) => /\b(thanks|thank you|thankyou|cheers|ta)\b/i.test(t9) && !FINE.test(t9) && !/^\W*(?:good|great|fine|well|ok|okay|alright|very well)\W+(?:thanks|thank you|ta|cheers)\W*(?:claddy|mate)?\W*$/i.test(t9);
+      named0 = (t9) => !!nameSaid([t9]) && /\b(?:not|wrong|isn'?t|mixed? up|instead|called me)\b/i.test(t9);
+    }
+  });
+
+  // ../claddy-online/js/online/talkcheck.js
+  function looping(t9) {
+    if (t9.length < 60 || t9.includes("```")) return false;
+    const w = flat(t9).split(" ");
+    for (let n = 1; n <= 8; n++) {
+      const need = n === 1 ? 6 : n < 4 ? 4 : 3;
+      let run = 0;
+      for (let i2 = n; i2 < w.length; i2++) {
+        run = w[i2] === w[i2 - n] ? run + 1 : 0;
+        if (run >= n * (need - 1)) return true;
+      }
+    }
+    const seen = /* @__PURE__ */ new Map();
+    for (const s of t9.split(/[.!?\n]+/).map(flat)) {
+      if (s.length < 18) continue;
+      seen.set(s, (seen.get(s) || 0) + 1);
+      if (seen.get(s) >= 3) return true;
+    }
+    return false;
+  }
+  function slip(answer, question, before = [], examples = []) {
+    const a = flat(answer), q2 = flat(question);
+    if (!a && !/[\p{Emoji_Presentation}]/u.test(answer)) return "blank";
+    if (/\[Reply as Claddy|<\|[a-z_]+\|>|do not mention this note/i.test(answer)) return "note";
+    if (looping(answer)) return "loop";
+    if ((answer.match(OTHER) || []).length > 1 && !OTHER.test(question) && !/\b(translat\w*|language|alphabet|chinese|mandarin|cantonese|japanese|korean|russian|ukrainian|arabic|hebrew|hindi|urdu|punjabi|bengali|tamil|thai|persian|farsi|bulgarian|serbian|say .* in)\b/i.test(question)) {
+      OTHER.lastIndex = 0;
+      return "letters";
+    }
+    OTHER.lastIndex = 0;
+    if (a.length > 30 && before.some((b) => flat(b) === a) && !/\b(again|repeat|say that|once more)\b/i.test(question)) return "repeat";
+    for (let i2 = 0; i2 + 1 < examples.length; i2 += 2) if (a.length > 30 && flat(examples[i2 + 1].content) === a && flat(examples[i2].content) !== q2) return "copied";
+    return "";
+  }
+  var flat, OTHER;
+  var init_talkcheck = __esm({
+    "../claddy-online/js/online/talkcheck.js"() {
+      flat = (t9) => t9.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
+      OTHER = /[\u0400-\u04ff\u0590-\u06ff\u0900-\u0dff\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g;
     }
   });
 
@@ -6558,10 +6630,10 @@ ${v.notes}`;
           s.send("file", { path, action: "failed" });
         }
       };
-      const flat2 = (t9) => t9.replace(/\s+/g, " ").trim(), same = (path, body) => {
+      const flat3 = (t9) => t9.replace(/\s+/g, " ").trim(), same = (path, body) => {
         try {
           const q2 = cleanPath(path);
-          return small && T.files.has(fkey(p2.id, q2)) && flat2(read2(p2.id, q2).toString("utf8")) === flat2(body);
+          return small && T.files.has(fkey(p2.id, q2)) && flat3(read2(p2.id, q2).toString("utf8")) === flat3(body);
         } catch {
           return false;
         }
@@ -6589,11 +6661,13 @@ ${v.notes}`;
       } }, () => paths(p2.id));
     }
     if (small && (!p2 || quick)) {
-      const name = nameSaid(msgs(v.id).filter((m) => m.role === "user").map((m) => m.content || "")) || (profile().name === "Guest" ? "" : profile().name), hint = files.length || b.webSearch ? "" : chatHint(question, name);
-      if (name) system += `
-You are talking to ${name}.`;
+      const told = nameSaid(msgs(v.id).filter((m) => m.role === "user").map((m) => m.content || ""));
+      if (told && nameSaid([question]) && T.meta.get("callme") !== told) put("meta", "callme", told);
+      const name = told || (profile().name === "Guest" ? "" : profile().name) || T.meta.get("callme") || "", hint = files.length || b.webSearch ? "" : chatHint(question, name);
+      if (!quick) system += whoIs(name);
       if (quick) {
-        system = QUICK_CHAT_PROMPT(name) + (p2 ? " You are chatting while you build a website together. You have changed nothing just now, so never say that you did. If they seem to want something on their page, ask which part." : "");
+        const hi2 = greetBack(question);
+        system = QUICK_CHAT_PROMPT(name) + (hi2 ? ` Start your reply with "${hi2}${name ? ` ${name}` : ""}!"` : "") + (p2 ? " You are chatting while you build a website together. You have changed nothing just now, so never say that you did. If they seem to want something on their page, ask which part." : "");
         if (saysThanks(question)) messages.splice(0, messages.length - 1);
         else {
           messages.splice(0, Math.max(0, messages.length - 5));
@@ -6648,8 +6722,50 @@ Use only these selectors: ${at2.only.join(", ")}` : ""}`, 500), at2.only);
         if (e.name !== "AbortError") error = e;
       }
     }
-    if (!look2 && !error && !signal.aborted) try {
-      r = await ask({ model: model2, system, messages, signal, examples: quick ? QUICK_EXAMPLES : !small ? [] : !p2 ? CHAT_EXAMPLES : [], maxTokens: quick ? justChat(question) ? 120 : 250 : p2 ? 4500 : 1500, onText: (t9) => parser ? parser.push(t9) : onText(t9), onStatus: (t9) => s.send("status", { text: t9 }) });
+    if (small && !p2 && !signal.aborted) {
+      const turns = messages.filter((m) => m.role === "user").length, examples = quick ? QUICK_EXAMPLES : turns < 2 ? CHAT_EXAMPLES : [], said = msgs(v.id).filter((m) => m.role === "assistant").slice(-4).map((m) => m.content);
+      const go3 = async (sys, list2, eg) => {
+        const c = new AbortController(), stop = () => c.abort();
+        let n2 = 0;
+        signal.addEventListener("abort", stop);
+        try {
+          return await ask({ model: model2, system: sys, messages: list2, examples: eg, signal: c.signal, maxTokens: quick ? justChat(question) ? 120 : 250 : 1500, onText: (t9) => {
+            onText(t9);
+            if (out.length - n2 > 120) {
+              n2 = out.length;
+              if (looping(out)) stop();
+            }
+          }, onStatus: (t9) => s.send("status", { text: t9 }) });
+        } catch (e) {
+          if (e.name === "AbortError" && !signal.aborted) return { stop: "end" };
+          throw e;
+        } finally {
+          signal.removeEventListener("abort", stop);
+        }
+      };
+      try {
+        r = await go3(system, messages, examples);
+        const bad = !signal.aborted && slip(out, question, said, examples);
+        if (bad) {
+          out = "";
+          s.send("redo", {});
+          s.send("status", { text: "Let me say that better" });
+          const last2 = messages.slice(-5);
+          while (last2[0]?.role === "assistant") last2.shift();
+          r = await go3(`${system}
+Reply only to the last message, in plain English unless they ask for another language.${said.length ? " Say something new, and do not repeat an earlier reply." : ""}`, last2, []);
+          const still4 = !signal.aborted && slip(out, question);
+          if (still4) {
+            out = "";
+            s.send("redo", {});
+            problems.push("Claddy could not find the right words that time. Press Try again, or say it another way. A bigger brain in AI Models also helps.");
+          }
+        }
+      } catch (e) {
+        error = e;
+      }
+    } else if (!look2 && !error && !signal.aborted) try {
+      r = await ask({ model: model2, system, messages, signal, examples: quick ? QUICK_EXAMPLES : [], maxTokens: quick ? justChat(question) ? 120 : 250 : p2 ? 4500 : 1500, onText: (t9) => parser ? parser.push(t9) : onText(t9), onStatus: (t9) => s.send("status", { text: t9 }) });
     } catch (e) {
       error = e;
     }
@@ -6996,6 +7112,7 @@ ${h2}
       init_preview();
       init_prompts();
       init_store();
+      init_talkcheck();
       init_templates();
       init_zip();
       MAX_UPLOAD = 50 * 1048576;
@@ -7090,7 +7207,10 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
         return got;
       };
       ITEM = { document: "document", spreadsheet: "spreadsheet", slides: "presentation" };
-      system0 = () => SMALL_CHAT_PROMPT(profile().name === "Guest" ? "" : profile().name) + personal();
+      system0 = () => {
+        const n = (profile().name === "Guest" ? "" : profile().name) || T.meta.get("callme") || "";
+        return SMALL_CHAT_PROMPT(n) + whoIs(n) + personal();
+      };
       esc3 = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
       R = [];
       on = (m, p2, f) => R.push([m, new RegExp("^" + p2.replace(/:(\w+)/g, "(?<$1>[\\w-]+)") + "$"), f]);
@@ -7449,7 +7569,7 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
       init_ai();
       init_store();
       init_device();
-      SIZE2 = { fast: 0.5, smart: 1, expert: 2.5 };
+      SIZE2 = { fast: 0.5, smart: 1, expert: 2.5, genius: 4.5 };
       job3 = null;
       watchers = /* @__PURE__ */ new Set();
       onJob = (f) => (watchers.add(f), () => watchers.delete(f));
@@ -8099,6 +8219,12 @@ ${x2.snippet}`).join("\n\n") || "No results."}` });
               answer.innerHTML = md(text2);
               down2();
             });
+          },
+          redo: () => {
+            text2 = "";
+            cancelAnimationFrame(frame);
+            frame = 0;
+            answer.replaceChildren();
           },
           status: (d) => {
             status.textContent = d.text + "…";
@@ -19602,15 +19728,15 @@ ${problems.join("\n")}`);
     return row[b.length];
   }
   function find2(names2, typed) {
-    const q2 = flat(typed);
+    const q2 = flat2(typed);
     if (!q2) return { list: [], close: false };
-    const hit = names2.filter((n) => flat(n).includes(q2) || flat(ALSO[n] || "").includes(q2));
-    if (hit.length) return { list: hit.sort((a, b) => flat(b).startsWith(q2) - flat(a).startsWith(q2)), close: false };
+    const hit = names2.filter((n) => flat2(n).includes(q2) || flat2(ALSO[n] || "").includes(q2));
+    if (hit.length) return { list: hit.sort((a, b) => flat2(b).startsWith(q2) - flat2(a).startsWith(q2)), close: false };
     if (q2.length < 3) return { list: [], close: false };
-    const far = (n) => Math.min(apart(q2, flat(n)), ...n.split(/[\s-]+/).filter((w) => w.length > 2).map((w) => apart(q2, flat(w)))), most = q2.length < 6 ? 1 : q2.length < 9 ? 2 : 3;
+    const far = (n) => Math.min(apart(q2, flat2(n)), ...n.split(/[\s-]+/).filter((w) => w.length > 2).map((w) => apart(q2, flat2(w)))), most = q2.length < 6 ? 1 : q2.length < 9 ? 2 : 3;
     return { list: names2.map((n) => [far(n), n]).filter(([d]) => d <= most).sort((a, b) => a[0] - b[0]).slice(0, 6).map(([, n]) => n), close: true };
   }
-  var STYLE_GROUPS, INSTRUMENT_GROUPS, GENRES, INSTRUMENTS, RENAMED, modern, SAY2, sayIt, ALSO, flat;
+  var STYLE_GROUPS, INSTRUMENT_GROUPS, GENRES, INSTRUMENTS, RENAMED, modern, SAY2, sayIt, ALSO, flat2;
   var init_sounds = __esm({
     "../claddy-online/js/online/sounds.js"() {
       STYLE_GROUPS = {
@@ -19648,7 +19774,7 @@ ${problems.join("\n")}`);
       SAY2 = { Cinematic: "cinematic film score", Christmas: "festive Christmas", Ballad: "slow ballad", "Acoustic ballad": "slow acoustic ballad", Indie: "indie rock", Afropop: "afrobeats afropop", "Western film": "spaghetti western film score", "Spy theme": "spy film jazz", "Epic trailer": "epic orchestral trailer", "Fantasy score": "fantasy orchestral film score", "Horror score": "dark horror film score", Hawaiian: "Hawaiian slack-key", "Stadium anthem": "anthemic arena rock", "Desert blues": "Tuareg desert blues", Enka: "Japanese enka", Chanson: "French chanson", "Synth lead": "analog synth lead", "Drum machine": "electronic drum machine", "Warm pads": "warm synth pads", "Plucked strings": "pizzicato strings", Rhodes: "Rhodes electric piano", Wurlitzer: "Wurlitzer electric piano", Taiko: "taiko drums", Recorder: "wooden recorder", Harp: "orchestral harp", "Backing harmonies": "layered backing vocal harmonies" };
       sayIt = (n) => SAY2[n] || n.toLowerCase();
       ALSO = { "Drum and bass": "dnb drumnbass", "Lo-fi hip-hop": "study beats", "R&B": "rhythm and blues rnb", "Synth lead": "analogue analog", "Synthwave": "80s retro", Christmas: "xmas", "Video game music": "gaming", Cinematic: "film movie score soundtrack", "Live drum kit": "acoustic drums", "Drum machine": "electronic drums", "Upright bass": "double bass", "Bass guitar": "electric bass", "Classical guitar": "nylon spanish", Steelpan: "steel drums", Handpan: "hang drum", Kalimba: "thumb piano", "Plucked strings": "pizzicato", Afropop: "afrobeats", "Rock and roll": "50s rocknroll", "Musical theatre": "show tune broadway west end", "Stadium anthem": "football chant arena", Meditation: "relaxing sleep spa", Worship: "christian church", Rhodes: "electric piano", Wurlitzer: "electric piano" };
-      flat = (t9) => t9.toLowerCase().replace(/&/g, "n").normalize("NFD").replace(/[^a-z0-9]/g, "");
+      flat2 = (t9) => t9.toLowerCase().replace(/&/g, "n").normalize("NFD").replace(/[^a-z0-9]/g, "");
     }
   });
 
@@ -21339,7 +21465,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 31 December 2026, update 24"),
+      h("p", { class: "muted" }, "Claddy version: 1 January 2027, update 25"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy2(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
