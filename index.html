@@ -276,6 +276,7 @@ body, .main, .hero, [data-theme=light] .main { background: var(--bg); } .side, .
 .boardshow [hidden], .scene [hidden] { display: none !important; } @media (max-width: 760px) { .scene { grid-template-columns: 1fr; } .boardshow { padding: 12px; } }
 .facts { display: grid; gap: 6px; max-height: 340px; overflow: auto; } .fact { padding: 6px 8px 6px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--raise); flex-wrap: nowrap; } .fact .grow { overflow-wrap: anywhere; min-width: 0; }
 .exam { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 12px; } .exam li { display: flex; gap: 10px; align-items: flex-start; } .exam li p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.picopts > div:empty { display: none; }
 
   </style>
   <script>
@@ -4516,10 +4517,10 @@ ${tell4}: ${wish}`, 3e3), data.slides[0]?.title || "Slides");
 
   // ../claddy-online/js/online/enhancer.js
   function trueSize(c) {
-    const big = Math.max(c.width, c.height), one2 = pixels(c).data;
+    const big2 = Math.max(c.width, c.height), one2 = pixels(c).data;
     for (const n of [256, 320, 384, 448, 512, 640]) {
-      if (n >= big * 0.9) break;
-      const k2 = n / big, s = draw(draw(c, c.width * k2, c.height * k2), c.width, c.height), two = pixels(s).data;
+      if (n >= big2 * 0.9) break;
+      const k2 = n / big2, s = draw(draw(c, c.width * k2, c.height * k2), c.width, c.height), two = pixels(s).data;
       let d = 0, m = 0;
       for (let i2 = 0; i2 < one2.length; i2 += 28) {
         const j = i2 - i2 % 4;
@@ -4528,7 +4529,7 @@ ${tell4}: ${wish}`, 3e3), data.slides[0]?.title || "Slides");
       }
       if (d / m < 0.75) return n;
     }
-    return big;
+    return big2;
   }
   async function rebuild(small, on3, signal) {
     const bytes3 = await getModel(), p2 = pixels(small), url = URL.createObjectURL(new Blob([CODE3], { type: "text/javascript" })), w = new Worker(url, { type: "module" });
@@ -4601,12 +4602,12 @@ ${tell4}: ${wish}`, 3e3), data.slides[0]?.title || "Slides");
     return { blob: await toPng(c), rebuilt, why: why2 };
   }
   async function improve(blob, on3, signal) {
-    const b = await createImageBitmap(blob, { imageOrientation: "from-image" }), k0 = Math.min(1, 2048 / Math.max(b.width, b.height)), full = draw(b, b.width * k0, b.height * k0), big = Math.max(full.width, full.height), real3 = trueSize(full);
+    const b = await createImageBitmap(blob, { imageOrientation: "from-image" }), k0 = Math.min(1, 2048 / Math.max(b.width, b.height)), full = draw(b, b.width * k0, b.height * k0), big2 = Math.max(full.width, full.height), real3 = trueSize(full);
     if (real3 > 720) {
       const c2 = pop(full);
-      return { blob: await toPng(c2), rebuilt: false, from: real3, to: big };
+      return { blob: await toPng(c2), rebuilt: false, from: real3, to: big2 };
     }
-    const k2 = real3 / big, c = await rebuild(draw(full, full.width * k2, full.height * k2), on3, signal), goal = Math.min(real3 * 4, Math.max(1536, big)) / Math.max(c.width, c.height);
+    const k2 = real3 / big2, c = await rebuild(draw(full, full.width * k2, full.height * k2), on3, signal), goal = Math.min(real3 * 4, Math.max(1536, big2)) / Math.max(c.width, c.height);
     return { blob: await toPng(pop(draw(c, c.width * goal, c.height * goal))), rebuilt: true, from: real3, to: Math.round(Math.max(c.width, c.height) * goal) };
   }
   var ORT, PAD, TILE, CODE3, canvas, draw, pixels, toPng, model, getModel, SHAPES;
@@ -4883,10 +4884,10 @@ self.onmessage = async ({ data: d }) => { try {
       out.data[i2 * 4 + 3] = 255;
     }
     x2.putImageData(out, 0, 0);
-    const big = canvas2(w * 2, h2 * 2), y2 = big.getContext("2d");
+    const big2 = canvas2(w * 2, h2 * 2), y2 = big2.getContext("2d");
     y2.imageSmoothingQuality = "high";
     y2.drawImage(c, 0, 0, w * 2, h2 * 2);
-    return png(big);
+    return png(big2);
   }
   async function tone(blob, how) {
     const b = await open2(blob), c = canvas2(b.width, b.height), x2 = c.getContext("2d");
@@ -9441,9 +9442,9 @@ ${safe2}
       x2.fillRect(0, 0, W4, H3);
     } else (BACK[lookId] || BACK.stage)(x2, W4, H3, c, Fx, wide);
     if (pic && !full) picture(x2, pic, lookId === "comic" && pic.cut ? { x: Fx.x + Fx.w * 0.04, y: Fx.y + Fx.h * 0.04, w: Fx.w * 0.92, h: Fx.h * 0.94 } : Fx, { tilt: lookId === "comic" ? 0.05 : lookId === "sunny" ? -0.035 : 0, foot: wide && !K.safe, glow: lookId === "stage" ? c[2] : void 0, frame: lookId === "stage" ? c[2] : "#fff" });
-    const shout = lookId === "burst" || lookId === "comic" || lookId === "photo", big = shout ? w.big.toUpperCase() : w.big, align = wide || full ? pic || lookId === "clean" && wide ? "left" : "center" : "center", X3 = align === "left" ? Tx.x : Tx.x + Tx.w / 2, infoInside = w.info && (wide || full || !pic);
+    const shout = lookId === "burst" || lookId === "comic" || lookId === "photo", big2 = shout ? w.big.toUpperCase() : w.big, align = wide || full ? pic || lookId === "clean" && wide ? "left" : "center" : "center", X3 = align === "left" ? Tx.x : Tx.x + Tx.w / 2, infoInside = w.info && (wide || full || !pic);
     const parts = [], share2 = infoInside ? w.small ? [0.46, 0.15, 0.31] : [0.56, 0, 0.36] : w.small ? K.safe && wide ? [0.62, 0.32, 0] : [0.72, 0.22, 0] : [0.95, 0, 0], gap = Tx.h * 0.03, tw = Tx.w * (lookId === "comic" ? 0.93 : lookId === "clean" && wide && pic?.cut ? 0.84 : 0.97), most = Math.min(Tx.h * 0.42, W4 * (wide ? full ? 0.115 : 0.13 : 0.17));
-    if (big) parts.push(["big", fit2(x2, big, tw, Tx.h * share2[0], most, 700, 1.02)]);
+    if (big2) parts.push(["big", fit2(x2, big2, tw, Tx.h * share2[0], most, 700, 1.02)]);
     if (w.small) parts.push(["small", fit2(x2, w.small, tw, Tx.h * share2[1], Math.min(m * 0.075, most * 0.5), 600)]);
     if (infoInside) parts.push(["info", fit2(x2, w.info, tw, Tx.h * share2[2], Math.min(m * 0.06, most * 0.42), 500, 1.22)]);
     const tall = parts.reduce((a, [, f]) => a + f.h, 0) + gap * (parts.length - 1);
@@ -17903,9 +17904,9 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       if (f >= 2 * span) run -= env[f - 2 * span];
       if (f >= span) long[f - span] = run;
     }
-    const big = mid(long, 0.68), top = mid(long, 0.95), full = new Uint8Array(n), quiet = new Uint8Array(n);
+    const big2 = mid(long, 0.68), top = mid(long, 0.95), full = new Uint8Array(n), quiet = new Uint8Array(n);
     for (let f = 0; f < n; f++) {
-      full[f] = +(long[f] > big && top > mid(long, 0.4) * 1.12);
+      full[f] = +(long[f] > big2 && top > mid(long, 0.4) * 1.12);
       quiet[f] = +(long[f] < top * 0.22);
     }
     return { frames: n, seconds: audio.duration, open: open3, wide, beat, full, quiet };
@@ -18251,7 +18252,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
     for (const p2 of edge) if (far(p2) < near3 + 22) add(p2);
     run();
     if (gaps) {
-      const seen2 = new Uint8Array(n), big = n * 4e-3;
+      const seen2 = new Uint8Array(n), big2 = n * 4e-3;
       for (let s = 0; s < n; s++) {
         if (out[s] || seen2[s] || !open3(s)) continue;
         const part = [s];
@@ -18263,7 +18264,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
             part.push(q2);
           }
         }
-        if (part.length > big) {
+        if (part.length > big2) {
           for (const p2 of part) add(p2);
           run();
         }
@@ -18456,7 +18457,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
       };
       const d = modal("Choose a moment", h("div", { class: "stack" }, v, bar, note3, h("div", { class: "dfoot" }, btn("Cancel", null, () => d.close()), yes)), { wide: true, onclose: () => URL.revokeObjectURL(url) });
     }
-    const looks = h("div", { class: "looks", role: "group", "aria-label": "Designs" }), big = h("canvas", { class: "viewer", role: "img", "aria-label": "Your design" }), egNote = h("p", { class: "soft small" }), size = h("span", { class: "soft small" }), acts = h("div", { class: "row" });
+    const looks = h("div", { class: "looks", role: "group", "aria-label": "Designs" }), big2 = h("canvas", { class: "viewer", role: "img", "aria-label": "Your design" }), egNote = h("p", { class: "soft small" }), size = h("span", { class: "soft small" }), acts = h("div", { class: "row" });
     const paint3 = (cv, look2, most) => {
       const [w, hh] = K().size, k2 = Math.min(1, most / Math.max(w, hh));
       cv.width = Math.round(w * k2);
@@ -18468,7 +18469,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
         m.look = k2;
         remember2();
         redraw();
-        big.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        big2.scrollIntoView({ block: "nearest", behavior: "smooth" });
       } }, cv, h("span", {}, n));
       return [k2, cv, b];
     });
@@ -18480,7 +18481,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
         paint3(cv, k2, 420);
         b.setAttribute("aria-pressed", String(k2 === m.look));
       }
-      paint3(big, m.look, 1100);
+      paint3(big2, m.look, 1100);
       egNote.hidden = !isEg();
       egNote.textContent = "These are example words. Type your own above and every design changes with you.";
       const [w, hh] = K().size;
@@ -18512,7 +18513,7 @@ Mediabunny was loaded twice. This will likely cause Mediabunny not to work corre
         const [f] = await pickFiles("image/png,image/jpeg,image/webp");
         if (f) await add({ id: `file-${Date.now()}`, name: f.name, url: URL.createObjectURL(f), blob: f });
       }), "small"), btn("Use a moment from a video", "video", busy2(fromVideo), "small"), h("a", { class: "btn small", href: "#/images" }, icon("sparkle"), h("span", {}, "Paint a new one"))), say),
-      h("section", { class: "panel stack" }, h("h2", {}, "4. Pick a design"), egNote, looks, field("Colours", colour), h("div", { class: "screen" }, big), acts)
+      h("section", { class: "panel stack" }, h("h2", {}, "4. Pick a design"), egNote, looks, field("Colours", colour), h("div", { class: "screen" }, big2), acts)
     );
     drawKinds();
     drawWords();
@@ -20295,9 +20296,9 @@ ${problems.join("\n")}`);
       INSTRUMENTS = Object.values(INSTRUMENT_GROUPS).flat();
       RENAMED = { Piano: "Grand piano", Bass: "Bass guitar", Drums: "Live drum kit", Synth: "Synth lead", Strings: "String section", Brass: "Brass section", Organ: "Hammond organ" };
       modern = (names2) => [...new Set(names2.map((n) => RENAMED[n] || n))].filter((n) => INSTRUMENTS.includes(n));
-      SAY2 = { "Anthemic pop": "uplifting anthemic pop", "Cinematic pop": "cinematic pop with sweeping orchestral build", "Pop rock": "contemporary pop rock", Cinematic: "cinematic film score", Christmas: "festive Christmas", Ballad: "slow ballad", "Acoustic ballad": "slow acoustic ballad", Indie: "indie rock", Afropop: "afrobeats afropop", "Western film": "spaghetti western film score", "Spy theme": "spy film jazz", "Epic trailer": "epic orchestral trailer", "Fantasy score": "fantasy orchestral film score", "Horror score": "dark horror film score", Hawaiian: "Hawaiian slack-key", "Stadium anthem": "anthemic arena rock", "Desert blues": "Tuareg desert blues", Enka: "Japanese enka", Chanson: "French chanson", "Synth lead": "analog synth lead", "Drum machine": "electronic drum machine", "Warm pads": "warm synth pads", "Plucked strings": "pizzicato strings", Rhodes: "Rhodes electric piano", Wurlitzer: "Wurlitzer electric piano", Taiko: "taiko drums", Recorder: "wooden recorder", Harp: "orchestral harp", "Backing harmonies": "layered backing vocal harmonies" };
+      SAY2 = { "Anthemic pop": "uplifting pop anthem", "Cinematic pop": "cinematic orchestral pop", "Pop rock": "contemporary pop rock", Cinematic: "cinematic film score", Christmas: "festive Christmas", Ballad: "slow ballad", "Acoustic ballad": "slow acoustic ballad", Indie: "indie rock", Afropop: "afrobeats afropop", "Western film": "spaghetti western film score", "Spy theme": "spy film jazz", "Epic trailer": "epic orchestral trailer", "Fantasy score": "fantasy orchestral film score", "Horror score": "dark horror film score", Hawaiian: "Hawaiian slack-key", "Stadium anthem": "anthemic arena rock", "Desert blues": "Tuareg desert blues", Enka: "Japanese enka", Chanson: "French chanson", "Synth lead": "analog synth lead", "Drum machine": "electronic drum machine", "Warm pads": "warm synth pads", "Plucked strings": "pizzicato strings", Rhodes: "Rhodes electric piano", Wurlitzer: "Wurlitzer electric piano", Taiko: "taiko drums", Recorder: "wooden recorder", Harp: "orchestral harp", "Backing harmonies": "layered backing vocal harmonies" };
       sayIt = (n) => SAY2[n] || n.toLowerCase();
-      ALSO = { "Anthemic pop": "uplifting anthemic pop", "Pop rock": "contemporary pop-rock influences", Pop: "pop music", "Drum and bass": "dnb drumnbass", "Lo-fi hip-hop": "study beats", "R&B": "rhythm and blues rnb", "Synth lead": "analogue analog", "Synthwave": "80s retro", Christmas: "xmas", "Video game music": "gaming", Cinematic: "film movie score soundtrack", "Live drum kit": "acoustic drums", "Drum machine": "electronic drums", "Upright bass": "double bass", "Bass guitar": "electric bass", "Classical guitar": "nylon spanish", Steelpan: "steel drums", Handpan: "hang drum", Kalimba: "thumb piano", "Plucked strings": "pizzicato", Afropop: "afrobeats", "Rock and roll": "50s rocknroll", "Musical theatre": "show tune broadway west end", "Stadium anthem": "football chant arena", Meditation: "relaxing sleep spa", Worship: "christian church", Rhodes: "electric piano", Wurlitzer: "electric piano" };
+      ALSO = { "Anthemic pop": "uplifting anthemic pop anthem", "Pop rock": "contemporary pop-rock influences", Pop: "pop music", "Drum and bass": "dnb drumnbass", "Lo-fi hip-hop": "study beats", "R&B": "rhythm and blues rnb", "Synth lead": "analogue analog", "Synthwave": "80s retro", Christmas: "xmas", "Video game music": "gaming", Cinematic: "film movie score soundtrack", "Live drum kit": "acoustic drums", "Drum machine": "electronic drums", "Upright bass": "double bass", "Bass guitar": "electric bass", "Classical guitar": "nylon spanish", Steelpan: "steel drums", Handpan: "hang drum", Kalimba: "thumb piano", "Plucked strings": "pizzicato", Afropop: "afrobeats", "Rock and roll": "50s rocknroll", "Musical theatre": "show tune broadway west end", "Stadium anthem": "football chant arena", Meditation: "relaxing sleep spa", Worship: "christian church", Rhodes: "electric piano", Wurlitzer: "electric piano" };
       flat2 = (t9) => t9.toLowerCase().replace(/&/g, "n").normalize("NFD").replace(/[^a-z0-9]/g, "");
     }
   });
@@ -20367,7 +20368,8 @@ ${s}`;
     const w = sung(s.lyrics).length, sec = lengthOf(s);
     if (w / sec > 3.2) return `That is a lot of words for ${clock2(sec)}. The singing may rush or miss some. Choose a longer song, or "Fit my lyrics".`;
     if (s.length !== "fit" && w / sec < 0.5) return `There are only a few words for ${clock2(sec)}, so some parts may have no singing.`;
-    return "";
+    const l = longLine(s.lyrics);
+    return l ? `This line is long to sing in one breath: "${l.trim().slice(0, 45)}${l.trim().length > 45 ? "…" : ""}" Try splitting it into two shorter lines.` : "";
   }
   function problemWith(s) {
     if (COPY.test(s.extra || "")) return "Claddy uses his own made-up voices, never copies of real singers. Describe the sound instead, for example: raspy, breathy, big and bright.";
@@ -20377,13 +20379,34 @@ ${s}`;
     if (s.lyrics.length > 4e3) return "Those lyrics are too long for one song. Keep them under 4,000 letters.";
     return "";
   }
-  function describe(s) {
-    const g = s.genres.map(sayIt), v = VOCALS[s.voice]?.[s.vocal], out = [`${/^[AEIOU]/.test(s.mood) ? "An" : "A"} ${s.mood.toLowerCase()} ${g.join(" and ")} ${s.voice === "none" ? "instrumental" : "song"} with ${(ENERGY[s.energy] || ENERGY.medium)[1]}`];
-    out.push(s.voice === "none" ? "Instrumental, no vocals" : `${v ? v[1][0].toUpperCase() + v[1].slice(1) : "Clear"} ${s.voice} lead vocal, clear pronunciation, vocals up front`);
-    if (s.instruments.length) out.push(`Featuring ${s.instruments.map(sayIt).join(", ")}`);
-    if (s.extra?.trim()) out.push(s.extra.trim().replace(/[.\s]+$/, ""));
-    out.push("Polished studio production, balanced mix");
-    return `${out.join(". ")}.`;
+  function whoSings(s, v) {
+    const how = SINGERS[s.singer]?.[1], end = "clear pronunciation";
+    if (s.voice === "duet") return `Female and male duet, trading verses, harmonising in the chorus, ${how ? `${how}, ` : ""}${end}`;
+    if (s.voice === "group") return `Vocal group in close harmony, ${how ? `${how}, ` : ""}${end}`;
+    if (s.voice === "choir") return `Full choir in rich harmony, ${how ? `${how}, ` : ""}${end}`;
+    return how ? `${big(s.voice)} lead vocal, one consistent singer, ${how}, ${end}` : `${v ? big(v[1]) : "Clear"} ${s.voice} lead vocal, ${end}`;
+  }
+  function brief(s) {
+    const g = s.genres.map(sayIt), v = VOCALS[s.voice]?.[s.vocal], sings = s.voice !== "none", own2 = s.extra?.trim().replace(/[.\s]+$/, "");
+    const parts = [
+      [0, "", `${/^[AEIOU]/.test(s.mood) ? "An" : "A"} ${s.mood.toLowerCase()} ${g.join(" and ")} ${sings ? "song" : "instrumental"} with ${(ENERGY[s.energy] || ENERGY.medium)[1]}`],
+      [1, "the singer", sings ? whoSings(s, v) : "Instrumental, no vocals"],
+      [4, "the backing singers", sings && BACKING[s.backing]?.[1]],
+      [6, "the sound of the voice", sings && ROOMS[s.room]?.[1]],
+      [5, "how the song builds", BUILDS[s.build]?.[1]],
+      [3, "the instruments", s.instruments.length && `featuring ${s.instruments.map(sayIt).join(", ")}`],
+      [2, "your own words about the sound", own2, true],
+      [7, "", "polished studio production, balanced mix"]
+    ].filter((p2) => p2[2]);
+    let left = 505;
+    const keep2 = /* @__PURE__ */ new Set(), lost = [];
+    for (const p2 of [...parts].sort((a, b) => a[0] - b[0])) {
+      if (p2[2].length + 2 <= left) {
+        keep2.add(p2);
+        left -= p2[2].length + 2;
+      } else if (p2[1]) lost.push(p2[1]);
+    }
+    return { text: `${parts.filter((p2) => keep2.has(p2)).map((p2) => p2[3] ? p2[2] : big(p2[2])).join(". ")}.`, lost };
   }
   async function real2(blob, want) {
     let b;
@@ -20416,7 +20439,7 @@ ${s}`;
     put("uploads", id2, { ...row, song });
     await saved();
   }
-  var MUSIC_AT, MOODS, VOICES, VOCALS, LENGTHS, TEMPOS, ENERGY, SECTIONS, LAYOUT, wait2, stopped2, fail3, up2, hasMusic, musicUp, TAG2, sung, fits, clock2, COPY, NO2, STAGE2, stage2, makeSong, TEST, songs, soundOf;
+  var MUSIC_AT, MOODS, VOICES, VOCALS, SINGERS, BACKING, BUILDS, ROOMS, LENGTHS, TEMPOS, ENERGY, SECTIONS, LAYOUT, wait2, stopped2, fail3, up2, hasMusic, musicUp, TAG2, sung, feel, beats, longLine, fits, clock2, COPY, NO2, big, describe, STAGE2, stage2, makeSong, TEST, songs, soundOf, TRIAL;
   var init_singer = __esm({
     "../claddy-online/js/online/singer.js"() {
       init_common();
@@ -20427,11 +20450,29 @@ ${s}`;
       init_sounds();
       MUSIC_AT = "http://127.0.0.1:8369";
       MOODS = ["Happy", "Romantic", "Sad", "Emotional", "Hopeful", "Powerful", "Relaxed", "Dreamy", "Dark", "Epic", "Party", "Playful"];
-      VOICES = { female: "Female voice", male: "Male voice", none: "No singing, music only" };
+      VOICES = { female: "Female voice", male: "Male voice", duet: "Duet: a woman and a man", group: "A group of singers", choir: "A choir", none: "No singing, music only" };
       VOCALS = {
         female: { soft: ["Soft", "soft, gentle"], powerful: ["Powerful", "powerful, belting"], warm: ["Warm", "warm, rich"], clear: ["Clear", "clear, bright"], emotional: ["Emotional", "emotional, heartfelt"], energetic: ["Energetic", "energetic, lively"] },
         male: { deep: ["Deep", "deep, low baritone"], warm: ["Warm", "warm, rich"], smooth: ["Smooth", "smooth, silky"], powerful: ["Powerful", "powerful, strong"], soft: ["Soft and emotional", "soft, emotional, tender"], energetic: ["Energetic", "energetic, lively"] }
       };
+      SINGERS = {
+        "": ["Let the vocal style decide", ""],
+        popstar: ["Powerful pop superstar", "powerful pop vocals, belted high notes, runs"],
+        ballad: ["Emotional ballad singer", "emotional vocals, long sustained notes, vibrato"],
+        romantic: ["Smooth romantic singer", "smooth warm vocals, gentle slides"],
+        soul: ["Soul and R&B singer", "soulful R&B vocals, runs, falsetto"],
+        rock: ["Energetic rock singer", "raspy rock vocals, gritty belted high notes"],
+        dreamy: ["Dreamy atmospheric singer", "airy breathy ethereal vocals, floating falsetto"],
+        country: ["Country singer", "country vocals, light twang"],
+        gospel: ["Gospel singer", "rich gospel vocals, soaring runs"],
+        theatre: ["Musical theatre singer", "theatrical vocals, dramatic dynamics, full vibrato"],
+        acoustic: ["Soft acoustic singer", "soft close natural vocals, gentle audible breaths"],
+        anthem: ["Powerful anthem singer", "anthemic vocals, soaring sustained high notes"],
+        hope: ["Gentle inspirational singer", "warm gentle uplifting vocals"]
+      };
+      BACKING = { "": ["Let the style decide", ""], none: ["None, just the main singer", "single lead vocal, no backing vocals"], little: ["A little, in the chorus", "subtle backing harmonies in the chorus"], big: ["Big and layered", "layered backing vocals and rich harmonies in the chorus"], choir: ["A choir behind the big parts", "full choir backing in the final chorus"], answer: ["They answer the singer", "call-and-response backing vocals"] };
+      BUILDS = { "": ["Let the style decide", ""], grow: ["Start quietly, huge ending", "starts quietly, builds gradually to a huge final chorus"], big: ["Big from the start", "big arrangement from the start"], gentle: ["Gentle all the way", "gentle sparse arrangement throughout"], stop: ["Dramatic pause before the last chorus", "dramatic pause before a huge final chorus"] };
+      ROOMS = { "": ["Let the style decide", ""], hall: ["Big echo, like a concert hall", "spacious reverb and echo on the vocals"], close: ["Close and clear", "close intimate dry vocals"], studio: ["Polished studio", "polished vocals with light reverb"] };
       LENGTHS = { fit: "Fit my lyrics", 30: "30 seconds", 60: "1 minute", 90: "1 minute 30", 120: "2 minutes", 180: "3 minutes", 240: "4 minutes" };
       TEMPOS = { auto: ["Let the style decide", null], slow: ["Slow", 72], medium: ["Medium", 100], upbeat: ["Upbeat", 120], fast: ["Fast", 140] };
       ENERGY = { calm: ["Calm", "calm, gentle energy"], medium: ["Medium", "steady energy"], high: ["High", "high energy, driving"] };
@@ -20445,6 +20486,18 @@ ${s}`;
       musicUp = () => up2 && hasMusic();
       TAG2 = /^\s*\[[^\]\n]{1,40}\]\s*$/;
       sung = (t9) => t9.split("\n").filter((l) => !TAG2.test(l)).join(" ").replace(/[^\p{L}\p{N}' ]/gu, " ").split(/\s+/).filter(Boolean);
+      feel = (t9, s) => {
+        const how = {
+          ...s.build === "grow" && { "Verse 1": "soft", Bridge: "emotional", "Final Chorus": "powerful" },
+          ...s.build === "stop" && { "Final Chorus": "powerful" },
+          ...s.energy === "high" && { Chorus: "anthemic", "Final Chorus": "powerful" },
+          ...s.voice === "duet" && { "Verse 1": "female vocal", "Verse 2": "male vocal", Chorus: "duet", "Final Chorus": "duet" },
+          ...s.voice === "group" && { Chorus: "group vocals", "Final Chorus": "group vocals" }
+        };
+        return t9.replace(/^\[([^\]\n]+)\]$/gm, (all, n) => how[n] ? `[${n} - ${how[n]}]` : all);
+      };
+      beats = (l) => (l.toLowerCase().replace(/[^a-z' ]/g, " ").match(/[a-z']+/g) || []).reduce((n, w) => n + Math.max(1, (w.replace(/(?:[^laeiouy]es|[^laeiouydt]ed|[^laeiouy]e)$/, "x").match(/[aeiouy]+/g) || []).length), 0);
+      longLine = (t9) => t9.split("\n").find((l) => !TAG2.test(l) && beats(l) > 14) || "";
       fits = (t9) => {
         const w = sung(t9).length, parts = (t9.match(/^\s*\[[^\]\n]+\]\s*$/gm) || []).length, breaks = (t9.match(/\[(?:intro|instrumental|solo)\]\s*(?=\[|$)/gi) || []).length;
         return Math.min(240, Math.max(30, Math.round((w / 1.9 + parts * 3 + breaks * 5 + 8) / 5) * 5));
@@ -20452,11 +20505,13 @@ ${s}`;
       clock2 = (s) => `${Math.floor((s || 0) / 60)}:${String(Math.floor((s || 0) % 60)).padStart(2, "0")}`;
       COPY = /\b(?:sounds? like|in the (?:style|voice) of|style of|voice of|clone|imitat\w*|impression of|as sung by|impersonat\w*)\b/i;
       NO2 = /\b(porn\w*|child sex\w*|rape\w*|nazi|kill (?:all|the) \w+s)\b/i;
+      big = (t9) => t9[0].toUpperCase() + t9.slice(1);
+      describe = (s) => brief(s).text;
       STAGE2 = [[/queue/i, "Waiting for its turn"], [/load|init/i, "Waking up the singing brain"], [/lm|llm|plan|think|code|cot|metadata/i, "Planning the song"], [/decod|vae|sav|audio|encod/i, "Mixing the sound"], [/dit|diffus|generat|step|infer|sampl|music/i, "Singing and playing"]];
       stage2 = (t9) => STAGE2.find(([r]) => r.test(t9 || ""))?.[1] || "Making your song";
       makeSong = (s, { seed = Math.floor(Math.random() * 2 ** 31), steps: steps3 = 8, from = null, keep: keep2 = 0.6 } = {}, on3, signal) => alone(async () => {
         const seconds = from ? null : lengthOf(s), prompt = describe(s), bpm = TEMPOS[s.tempo]?.[1], began = Date.now();
-        const req = { prompt, lyrics: s.voice === "none" ? "[Instrumental]" : tidy3(s.lyrics), thinking: !from, use_format: false, use_cot_caption: false, use_cot_language: false, vocal_language: "en", audio_format: "mp3", batch_size: 1, inference_steps: steps3, use_random_seed: false, seed, ...seconds && { audio_duration: seconds }, ...bpm && !from && { bpm }, ...from && { task_type: "cover", audio_cover_strength: keep2 } };
+        const req = { prompt, lyrics: s.voice === "none" ? "[Instrumental]" : feel(tidy3(s.lyrics), s), thinking: !from, use_format: false, use_cot_caption: false, use_cot_language: false, vocal_language: "en", audio_format: "mp3", batch_size: 1, inference_steps: steps3, use_random_seed: false, seed, ...seconds && { audio_duration: seconds }, ...bpm && !from && { bpm }, ...from && { task_type: "cover", audio_cover_strength: keep2 } };
         let body = req;
         if (from) {
           body = new FormData();
@@ -20508,6 +20563,58 @@ ${s}`;
         const d = blobs.get(T.uploads.get(id2)?.blob);
         return d instanceof Blob ? d : new Blob([d], { type: "audio/mpeg" });
       };
+      TRIAL = { title: "Dream Big", genres: ["Anthemic pop", "Cinematic pop", "Pop rock"], mood: "Hopeful", voice: "male", vocal: "powerful", singer: "anthem", backing: "big", build: "grow", room: "studio", instruments: ["Grand piano", "Acoustic guitar", "Live drum kit", "String section"], length: "fit", tempo: "medium", energy: "high", extra: "solo piano introduction, modern pop drums", lyrics: `[Intro]
+
+[Verse 1]
+I was small beneath the sky
+Watching all the world go by
+Had a spark I tried to hide
+But it kept me warm inside
+
+[Pre-Chorus]
+And the night is turning gold
+There's a story to be told
+
+[Chorus]
+Dream big, let it shine
+Every star is yours and mine
+Dream big, hold on tight
+We can light up all the night
+(Dream big, dream big)
+
+[Verse 2]
+Every time I hit the ground
+I got up without a sound
+Now my feet know where to go
+And my heart begins to grow
+
+[Pre-Chorus]
+And the night is turning gold
+There's a story to be told
+
+[Chorus]
+Dream big, let it shine
+Every star is yours and mine
+Dream big, hold on tight
+We can light up all the night
+(Dream big, dream big)
+
+[Bridge]
+If you're lost, if you're low
+Take my hand and don't let go
+
+[Instrumental]
+
+[Final Chorus]
+Dream big, let it shine
+Every star is yours and mine
+Dream big, hold on tight
+We can light up all the night
+Dream big, never stop
+We will sing it from the top
+(Dream big, dream big)
+
+[Outro]` };
     }
   });
 
@@ -20695,7 +20802,10 @@ ${s}`;
     if (!VOCALS[s.voice]?.[s.vocal]) s.vocal = Object.keys(VOCALS[s.voice] || VOCALS.female)[0];
     const pending = store.pending;
     store.pending = null;
-    const keepDraft = () => {
+    const fits2 = h("p", { class: "small err", role: "status", hidden: true }), keepDraft = () => {
+      const l = s.genres.length ? brief(s).lost : [];
+      fits2.hidden = !l.length;
+      fits2.textContent = l.length ? `That is more than the singer can follow at once, so he will not be told about ${l.join(" or ")}. Take something off to fit it in.` : "";
       try {
         localStorage.setItem(DRAFT, JSON.stringify(s));
       } catch {
@@ -20856,23 +20966,34 @@ ${after}` : ""));
       draw2();
       return h("div", { class: "stack tightg picker" }, chosen, search2, tabs, none, list2);
     }
-    const vocal = h("div"), drawVocal = () => vocal.replaceChildren(...s.voice === "none" ? [] : [field("Vocal style", select(Object.entries(VOCALS[s.voice]).map(([k2, v]) => [k2, `${v[0]} ${s.voice} voice`]), s.vocal, (v) => {
+    const vocal = h("div"), drawVocal = () => vocal.replaceChildren(...!VOCALS[s.voice] || s.singer ? [] : [field("Vocal style", select(Object.entries(VOCALS[s.voice]).map(([k2, v]) => [k2, `${v[0]} ${s.voice} voice`]), s.vocal, (v) => {
       s.vocal = v;
       keepDraft();
     }))]);
     const voice = select(Object.entries(VOICES), s.voice, (v) => {
       s.voice = v;
-      if (v !== "none" && !VOCALS[v][s.vocal]) s.vocal = Object.keys(VOCALS[v])[0];
+      if (VOCALS[v] && !VOCALS[v][s.vocal]) s.vocal = Object.keys(VOCALS[v])[0];
       drawVocal();
+      drawSinger();
       info();
     });
+    const singer2 = h("div"), extras = h("div", { class: "picopts" }), pick3 = (label, list2, key, then) => field(label, select(Object.entries(list2).map(([k2, v]) => [k2, v[0]]), s[key], (v) => {
+      s[key] = v;
+      then?.();
+      keepDraft();
+    }));
+    const drawSinger = () => {
+      const sings = s.voice !== "none";
+      singer2.replaceChildren(...sings ? [pick3("Type of singer", SINGERS, "singer", drawVocal)] : []);
+      extras.replaceChildren(...sings ? [pick3("Backing singers", BACKING, "backing")] : [], pick3("How the song builds", BUILDS, "build"), ...sings ? [pick3("Sound of the voice", ROOMS, "room")] : []);
+    };
     const extra = h("input", { value: s.extra, maxlength: 200, placeholder: "For example: big singalong ending, claps, 80s sound", oninput: () => {
       s.extra = extra.value;
       keepDraft();
     } });
     const bar = h("progress", { max: 1, value: 0 }), say = h("p", { class: "small", role: "status" }), work = h("div", { class: "stack tightg", hidden: true }, bar, say), note3 = h("p", { class: "small err", role: "alert", hidden: true }), goRow = h("div", { class: "row" }), result = h("div", { class: "stack" });
-    const drawGo = () => goRow.replaceChildren(h("span", { class: "grow" }), stop ? btn("Stop", "stop", () => stop?.abort()) : btn("Generate music", "music", () => make({ ...s, genres: [...s.genres], instruments: [...s.instruments] }), "go big", { disabled: !musicUp(), title: musicUp() ? "" : "Set up the singing brain first" }));
-    async function make(set, { how = "new", of = null, seed, steps: steps3, from, keep: keep2 } = {}) {
+    const drawGo = () => goRow.replaceChildren(h("span", { class: "grow" }), stop ? btn("Stop", "stop", () => stop?.abort()) : btn("Generate music", "music", () => make({ ...s, genres: [...s.genres], instruments: [...s.instruments] }), "go big", { disabled: !musicUp(), title: musicUp() ? "" : "Set up the singing brain first" }), ...stop ? [] : [btn("Make 3 to choose from", "copy", () => makeThree({ ...s, genres: [...s.genres], instruments: [...s.instruments] }), "", { disabled: !musicUp(), title: "The same words and choices, sung three ways. It takes about three times as long." })]);
+    async function make(set, { how = "new", of = null, seed, steps: steps3, from, keep: keep2, part = "", add = false } = {}) {
       const bad = problemWith(set);
       note3.hidden = true;
       if (bad) {
@@ -20886,23 +21007,26 @@ ${after}` : ""));
       if (await folderState() === "ask") await allowFolder();
       work.hidden = false;
       bar.removeAttribute("value");
-      say.textContent = "Getting ready…";
+      say.textContent = `${part}Getting ready…`;
       drawGo();
       work.scrollIntoView({ block: "center", behavior: "smooth" });
       const t0 = Date.now();
       try {
         const r = await makeSong(set, { ...seed !== void 0 && { seed }, ...steps3 && { steps: steps3 }, ...from && { from, keep: keep2 } }, ({ text: text2, share: share2 }) => {
           bar.value = share2;
-          say.textContent = `${text2}. ${clock2((Date.now() - t0) / 1e3)} so far. Please keep this page open.`;
+          say.textContent = `${part}${text2}. ${clock2((Date.now() - t0) / 1e3)} so far. Please keep this page open.`;
         }, stop.signal);
         const name = set.title.trim() || sung(set.lyrics).slice(0, 5).join(" ") || `${set.genres[0]} music`, root = of?.song.root || of?.id || null, version2 = root ? Math.max(1, ...songs().filter((x2) => x2.song.root === root || x2.id === root).map((x2) => x2.song.version || 1)) + 1 : 1;
         const u = await upload(new File([r.blob], `${name}${version2 > 1 ? ` (version ${version2})` : ""}.mp3`, { type: "audio/mpeg" }), "music"), song = { title: name, version: version2, root, how, settings: set, seconds: r.seconds, took: r.took, seed: r.seed, prompt: r.prompt };
         await keepSong(u.id, song);
-        result.replaceChildren(card({ ...u, song }));
+        const done = { ...u, song };
+        if (add) result.append(card(done));
+        else result.replaceChildren(card(done));
         drawLibrary();
         drawFolder();
         result.scrollIntoView({ block: "center", behavior: "smooth" });
-        toast("Your song is ready. Press Play!");
+        if (!part) toast("Your song is ready. Press Play!");
+        return done;
       } catch (e) {
         if (e.name === "AbortError") toast("Stopped. The music program may still be finishing that one, so the next song might wait a moment.", "info");
         else {
@@ -20917,6 +21041,18 @@ ${after}` : ""));
         drawGo();
       }
     }
+    async function makeThree(set) {
+      let first = null, n = 0;
+      for (; n < 3; n++) {
+        const u = await make(set, { how: n ? "again" : "new", of: first, part: `Song ${n + 1} of 3. `, add: n > 0 });
+        if (!u) break;
+        first ||= u;
+      }
+      if (n > 1) {
+        result.firstElementChild?.scrollIntoView({ block: "center", behavior: "smooth" });
+        toast(`${n} songs are ready. Listen to each one and keep your favourite.`);
+      }
+    }
     const HOW = { new: "", again: "Another version", change: "New style or voice", care: "Made with more care" };
     function card(u, open3 = true) {
       const g = u.song, st2 = g.settings, ready2 = () => {
@@ -20924,16 +21060,16 @@ ${after}` : ""));
         toast('Open "Start Music" on your computer first, then press Look again.', "bad");
         return false;
       };
-      const ng = h("select", {}, Object.entries(STYLE_GROUPS).map(([n, l]) => h("optgroup", { label: n }, l.map((x2) => h("option", { value: x2, selected: x2 === st2.genres[0] }, x2))))), nv = select(Object.entries(VOICES).slice(0, 2), st2.voice === "none" ? "female" : st2.voice, () => drawNs()), nsBox = h("div");
+      const ng = h("select", {}, Object.entries(STYLE_GROUPS).map(([n, l]) => h("optgroup", { label: n }, l.map((x2) => h("option", { value: x2, selected: x2 === st2.genres[0] }, x2))))), nv = select(Object.entries(VOICES).slice(0, 2), VOCALS[st2.voice] ? st2.voice : "female", () => drawNs()), nsBox = h("div");
       let ns2;
       const drawNs = () => {
         ns2 = select(Object.entries(VOCALS[nv.value]).map(([k2, v]) => [k2, v[0]]), VOCALS[nv.value][st2.vocal] ? st2.vocal : Object.keys(VOCALS[nv.value])[0]);
         nsBox.replaceChildren(field("Vocal style", ns2));
       };
       drawNs();
-      const tune = h("input", { type: "checkbox", checked: true }), form = h("div", { class: "stack tightg changer", hidden: true }, h("div", { class: "picopts" }, field("Music style", ng), st2.voice !== "none" && field("Voice", nv), st2.voice !== "none" && nsBox), h("label", { class: "row tight" }, tune, h("span", {}, "Try to keep the same tune")), h("div", { class: "row" }, btn("Make this version", "music", () => {
+      const tune = h("input", { type: "checkbox", checked: true }), form = h("div", { class: "stack tightg changer", hidden: true }, h("div", { class: "picopts" }, field("Music style", ng), VOCALS[st2.voice] && field("Voice", nv), VOCALS[st2.voice] && nsBox), h("label", { class: "row tight" }, tune, h("span", {}, "Try to keep the same tune")), h("div", { class: "row" }, btn("Make this version", "music", () => {
         if (!ready2()) return;
-        make({ ...st2, genres: [ng.value], ...st2.voice !== "none" && { voice: nv.value, vocal: ns2.value } }, { how: "change", of: u, ...tune.checked && { from: soundOf(u.id) } });
+        make({ ...st2, genres: [ng.value], ...VOCALS[st2.voice] && { voice: nv.value, vocal: ns2.value, ...ns2.value !== st2.vocal && { singer: "" } } }, { how: "change", of: u, ...tune.checked && { from: soundOf(u.id) } });
       }, "go small"), h("span", { class: "soft small" }, "Your first version is kept.")));
       const words2 = h("details", {}, h("summary", {}, "Lyrics"), h("pre", { class: "words" }, st2.lyrics)), src = track(u.url, g.title);
       return h(
@@ -20945,7 +21081,7 @@ ${after}` : ""));
         h("div", { class: "row tight wraprow" }, btn("Download", "download", () => download(`/files/${u.id}/content`).catch(oops), "small"), h("a", { class: "btn small", href: `#/musicvideo?song=${u.id}` }, icon("video"), h("span", {}, "Make a video")), btn("Another version", "retry", () => ready2() && make(st2, { how: "again", of: u }), "small", { title: "The same words and choices, with a new tune" }), btn("Change style or voice", "edit", () => {
           form.hidden = !form.hidden;
         }, "small"), btn("Improve", "sparkle", () => ready2() && make(st2, { how: "care", of: u, seed: g.seed, steps: 20 }), "small", { title: "Makes it again more slowly and carefully. It may come out a little different." }), btn("Use these words", "pencil", () => {
-          Object.assign(s, structuredClone(st2));
+          Object.assign(s, structuredClone({ ...FRESH, ...st2 }));
           keepDraft();
           title3.value = s.title;
           extra.value = s.extra;
@@ -20979,7 +21115,7 @@ ${after}` : ""));
     }
     const folder2 = h("section", { class: "panel stack tightg songfolder", id: "songfolder" });
     async function drawFolder() {
-      const how = await folderState(), pick3 = busy2(async () => {
+      const how = await folderState(), pick4 = busy2(async () => {
         try {
           await chooseFolder();
         } catch (e) {
@@ -20989,11 +21125,11 @@ ${after}` : ""));
         await drawFolder();
       }), show2 = (ok2, text2, ...b) => folder2.replaceChildren(h("div", { class: "row" }, icon("folder", "pic"), h("h3", { class: "grow" }, "Song folder"), h("span", { class: `badge ${ok2 ? "ok" : "no"}` }, ok2 ? "On" : "Off")), h("p", { class: "soft", role: "status" }, text2), b.length > 0 && h("div", { class: "row" }, b));
       if (!canFolder) return show2(false, "Your songs are saved in this browser. This browser cannot copy them into a folder by itself, so press Download on any song you want to keep safe. Chrome and Edge on a computer can do it for you.");
-      if (how === "none") return show2(false, "Your songs are saved in this browser, but clearing the browser would remove them. Choose a folder on your computer and every song is copied there by itself.", btn("Choose a song folder", "folder", pick3, "go"));
+      if (how === "none") return show2(false, "Your songs are saved in this browser, but clearing the browser would remove them. Choose a folder on your computer and every song is copied there by itself.", btn("Choose a song folder", "folder", pick4, "go"));
       if (how === "ask") return show2(false, `Your browser needs your OK to use the "${folderName()}" folder again. If it offers "Allow on every visit", choose that.`, btn("Allow the folder", "check", busy2(async () => {
         if (!await allowFolder()) toast("The folder was not allowed, so new songs are only in this browser.", "info");
         await drawFolder();
-      }), "go"), btn("Choose another folder", "folder", pick3, "small"));
+      }), "go"), btn("Choose another folder", "folder", pick4, "small"));
       try {
         const { safe: safe2, back } = await copySongs(), many = (n) => `${n} song${n === 1 ? "" : "s"}`;
         show2(true, safe2 ? `${safe2 === 1 ? "Your song is" : `All ${safe2} songs are`} saved in the "${folderName()}" folder on this computer. New songs are copied there by themselves.` : `New songs will be copied into the "${folderName()}" folder on this computer.`, back > 0 && btn(`Bring back ${many(back)}`, "undo", busy2(async () => {
@@ -21002,14 +21138,14 @@ ${after}` : ""));
           await drawLibrary();
           await drawFolder();
           toast(`${many(n)} brought back.${lost ? ` ${many(lost)} could not be found in the folder.` : ""}`, lost ? "info" : "ok");
-        }), "go"), btn("Change folder", "folder", pick3, "small"), btn("Stop using it", "x", busy2(async () => {
+        }), "go"), btn("Change folder", "folder", pick4, "small"), btn("Stop using it", "x", busy2(async () => {
           await leaveFolder();
           await drawFolder();
           toast("Stopped. The songs already in the folder stay there.", "info");
         }), "small"));
       } catch (e) {
         console.warn("[songs]", e);
-        show2(false, `Claddy could not save into the "${folderName()}" folder. It may have been moved, renamed or be full. Your songs are still safe in this browser.`, btn("Try again", "retry", busy2(drawFolder), "go"), btn("Choose another folder", "folder", pick3, "small"));
+        show2(false, `Claddy could not save into the "${folderName()}" folder. It may have been moved, renamed or be full. Your songs are still safe in this browser.`, btn("Try again", "retry", busy2(drawFolder), "go"), btn("Choose another folder", "folder", pick4, "small"));
       }
     }
     const styleBox = h("div"), instBox = h("div"), opts = h("div", { class: "picopts" }), rebuild2 = () => {
@@ -21018,7 +21154,8 @@ ${after}` : ""));
       instBox.replaceChildren(picker(INSTRUMENT_GROUPS, "instruments", 5, "Instruments", "Search instruments, like flute or ukulele"));
       voice.value = s.voice;
       drawVocal();
-      opts.replaceChildren(field("Singing voice", voice), vocal, field("Mood", select(MOODS, s.mood, (v) => {
+      drawSinger();
+      opts.replaceChildren(field("Singing voice", voice), singer2, vocal, field("Mood", select(MOODS, s.mood, (v) => {
         s.mood = v;
         keepDraft();
       })), field("Speed", select(Object.entries(TEMPOS).map(([k2, v]) => [k2, v[0]]), s.tempo, (v) => {
@@ -21039,7 +21176,18 @@ ${after}` : ""));
       { class: "panel stack" },
       h("h2", {}, "Make a song"),
       field("Song title", title3),
-      h("div", { class: "stack tightg" }, h("h3", {}, "Lyrics"), h("div", { class: "chips", role: "group", "aria-label": "Add a part of the song" }, SECTIONS.map((p2) => h("button", { type: "button", class: "chip", onclick: () => addPart(p2) }, icon("plus"), p2))), lyrics, h("p", { class: "soft small" }, "Tip: put words in (brackets) for backing singers, like (ooh, ooh)."), count2, warn, h("div", { class: "row tight" }, btn("Lay out a full song", "lines", () => {
+      h("div", { class: "stack tightg" }, h("h3", {}, "Lyrics"), h("div", { class: "chips", role: "group", "aria-label": "Add a part of the song" }, SECTIONS.map((p2) => h("button", { type: "button", class: "chip", onclick: () => addPart(p2) }, icon("plus"), p2))), lyrics, h("p", { class: "soft small" }, "Tip: put words in (brackets) for backing singers, like (ooh, ooh)."), count2, warn, h("div", { class: "row tight" }, btn("Try the test song", "music", () => {
+        const was = structuredClone(s), load2 = (d) => {
+          Object.assign(s, structuredClone({ ...FRESH, ...d }));
+          title3.value = s.title;
+          extra.value = s.extra;
+          rebuild2();
+          setWords(s.lyrics);
+          info();
+        };
+        load2(TRIAL);
+        toast('"Dream Big" is ready to sing, with the settings chosen. Press Generate music, or Make 3 to choose from.', "ok", ["Undo", () => load2(was)]);
+      }, "small"), btn("Lay out a full song", "lines", () => {
         const old = s.lyrics;
         setWords(LAYOUT);
         lyrics.focus();
@@ -21053,8 +21201,10 @@ ${after}` : ""));
       } }, idea, helpB)),
       h("div", { class: "stack tightg" }, h("h3", {}, "Music style"), h("p", { class: "soft small" }, "Choose up to 3 to mix, like Pop + Dance."), styleBox),
       opts,
+      extras,
       h("div", { class: "stack tightg" }, h("h3", {}, "Instruments"), h("p", { class: "soft small" }, "Leave these empty and Claddy will choose."), instBox),
       field("Anything else about the sound", extra),
+      fits2,
       goRow,
       work,
       note3,
@@ -21087,8 +21237,8 @@ ${after}` : ""));
       init_store();
       init_ui();
       DRAFT = "claddy-song";
-      FRESH = { title: "", lyrics: "", genres: ["Pop"], mood: "Happy", voice: "female", vocal: "clear", instruments: [], length: "fit", tempo: "auto", energy: "medium", extra: "" };
-      voiceName = (s) => s.voice === "none" ? "Music only" : `${VOCALS[s.voice]?.[s.vocal]?.[0] || ""} ${s.voice}`.trim().replace(/^./, (c) => c.toUpperCase());
+      FRESH = { title: "", lyrics: "", genres: ["Pop"], mood: "Happy", voice: "female", vocal: "clear", singer: "", backing: "", build: "", room: "", instruments: [], length: "fit", tempo: "auto", energy: "medium", extra: "" };
+      voiceName = (s) => s.voice === "none" ? "Music only" : !VOCALS[s.voice] || SINGERS[s.singer]?.[1] ? [{ duet: "Duet", group: "Group", choir: "Choir", male: "Male", female: "Female" }[s.voice], s.singer && SINGERS[s.singer]?.[0]].filter(Boolean).join(", ") : `${VOCALS[s.voice]?.[s.vocal]?.[0] || ""} ${s.voice}`.trim().replace(/^./, (c) => c.toUpperCase());
       day = (t9) => new Date(t9).toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
       playing = null;
     }
@@ -22021,7 +22171,7 @@ ${r.snippet}`).join("\n\n")}`, { signal: ctl.signal, onText: (x2) => ans.replace
       "div",
       { class: "wrap narrow" },
       h("section", { class: "panel stack" }, h("h2", {}, "Appearance"), h("div", { class: "row" }, seg([["dark", "Dark", "moon"], ["light", "Light", "sun"]], document.documentElement.dataset.theme, (v) => setTheme(v), "Theme")), chk("reduceMotion", "Reduce animations", false)),
-      h("p", { class: "muted" }, "Claddy version: 1 January 2027, update 30"),
+      h("p", { class: "muted" }, "Claddy version: 1 January 2027, update 31"),
       h("section", { class: "panel stack" }, h("h2", {}, "Chat"), chk("sendOnEnter", "Press Enter to send (Shift + Enter for a new line)", true), field("What should Claddy know about you?", ins, "Used in chats, writing and building."), h("div", {}, btn("Save", "save", busy2(async () => {
         await saveSettings({ instructions: ins.value });
         toast("Saved");
@@ -22764,8 +22914,8 @@ Film idea: ${idea}`;
             warn();
           }
           changed();
-        }, ...props }), big = h("div"), warn = () => {
-          big.replaceChildren(...isStory(s) ? [h("div", { class: "notice" }, icon("info"), h("div", { class: "stack tightg" }, h("p", {}, "This looks like a whole story in one scene. Claddy paints best when each scene has one main thing in it."), h("div", { class: "row tight" }, btn("Split it into scenes", "scissors", () => {
+        }, ...props }), big2 = h("div"), warn = () => {
+          big2.replaceChildren(...isStory(s) ? [h("div", { class: "notice" }, icon("info"), h("div", { class: "stack tightg" }, h("p", {}, "This looks like a whole story in one scene. Claddy paints best when each scene has one main thing in it."), h("div", { class: "row tight" }, btn("Split it into scenes", "scissors", () => {
             if (stop) return toast("Please wait for the painting to finish, or press Stop.", "info");
             const l = board.scenes, k2 = l.indexOf(s), b = board, parts = splitScene(s);
             if (full(parts.length - 1)) return;
@@ -22811,7 +22961,7 @@ Film idea: ${idea}`;
               }]);
             })),
             field("What happens?", box2("what happens", "text", { rows: 3, maxlength: 600, placeholder: "For example: the dragon lands on the castle wall and roars" })),
-            big,
+            big2,
             field("What do they say?", box2("what they say", "said", { rows: 2, maxlength: 240, placeholder: "You can leave this empty" })),
             h("div", { class: "row tight" }, btn(src ? "Paint it again" : "Paint this scene", "sparkle", () => run([s]), "small go", { disabled: !!stop }), btn("Use my own picture", "upload", busy2(async () => {
               const [f] = await pickFiles("image/png,image/jpeg,image/webp");
